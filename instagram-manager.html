@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Instagram Manager: Setup SOP | AI Savvy Founders</title>
+<meta name="description" content="Download the free Claude Instagram Manager skill and set it up step by step: connect Instagram, schedule daily agents and use ten jobs from research to DMs. It drafts, you approve.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://resources.aisavvyfounders.com/instagram-manager">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Savvy Founders">
+<meta property="og:title" content="Claude Instagram Manager: Setup SOP | AI Savvy Founders">
+<meta property="og:description" content="Download the free Claude Instagram Manager skill and set it up step by step: connect Instagram, schedule daily agents and use ten jobs from research to DMs. It drafts, you approve.">
+<meta property="og:url" content="https://resources.aisavvyfounders.com/instagram-manager">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fg:#271512;--bg:#FFF9F1;--terracotta:#7A1F2B;
+  --card:#FFF7EF;--muted:#F3E9DF;--secondary:#F8E8DC;--accent:#FCDECD;
+  --border:#E8DBD1;--ring:#CA8E79;--primary:#3A211D;--muted-fg:#6D5851;
+  --orb-peach:#FFB285;--orb-coral:#FF8874;--orb-pink:#CA5794;--orb-rose:#F47A7D;--orb-glow:#FFA682;
+  --amber:#D4922A;--amber-bg:#FFF3E0;
+  --font-display:'Newsreader',serif;--font-body:'Manrope',sans-serif;--font-mono:'JetBrains Mono','Fira Code','Courier New',monospace;
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;--sp-8:64px;--sp-9:96px;
+  --radius-sm:8px;--radius-md:12px;--radius-lg:20px;--radius-pill:999px;
+  --sh-sm:0 1px 2px rgba(39,21,18,0.04);--sh-md:0 2px 8px rgba(39,21,18,0.06);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-weight:300;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--terracotta);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:var(--radius-pill);z-index:200}
+.skip:focus{left:16px}
+
+/* header */
+.header{position:sticky;top:0;z-index:100;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--sp-8);background:rgba(255,249,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.header-wordmark,.footer-wordmark{display:flex;align-items:center;gap:0.28em;font-family:var(--font-display);font-weight:500;font-size:17px;color:var(--fg);text-decoration:none}
+.header-wordmark:hover,.footer-wordmark:hover{text-decoration:none}
+.wm-brand{color:var(--terracotta)}
+.wm-suffix{color:var(--fg)}
+.header-doctype{font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--terracotta)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background-color:var(--muted);padding:var(--sp-9) var(--sp-8) var(--sp-8)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.35;pointer-events:none;background-image:
+  radial-gradient(ellipse 40% 50% at 12% 85%,var(--orb-peach) 0%,transparent 70%),
+  radial-gradient(ellipse 35% 45% at 80% 15%,var(--orb-coral) 0%,transparent 70%),
+  radial-gradient(ellipse 25% 35% at 88% 80%,var(--orb-rose) 0%,transparent 70%)}
+.hero-inner{position:relative;max-width:1068px;margin:0 auto}
+.eyebrow{font-weight:500;font-size:12px;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:var(--terracotta);margin-bottom:var(--sp-3)}
+.hero-title{font-family:var(--font-display);font-weight:400;font-size:clamp(32px,5vw,56px);line-height:1.1;max-width:820px;margin-bottom:var(--sp-4)}
+.hero-title em{font-style:italic}
+.hero-subtitle{font-weight:400;font-size:20px;line-height:1.55;max-width:680px;margin-bottom:var(--sp-5)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:var(--sp-5);font-size:13px;font-weight:500;color:var(--muted-fg)}
+.hero-meta span{display:inline-flex;align-items:center;gap:var(--sp-2)}
+.hero-meta svg{width:16px;height:16px;stroke:var(--ring)}
+
+/* layout */
+.page-layout{max-width:1068px;margin:0 auto;padding:var(--sp-8) 0;display:grid;grid-template-columns:240px 1fr;gap:var(--sp-7)}
+.content{min-width:0;max-width:780px}
+.toc{position:sticky;top:80px;align-self:start;max-height:calc(100vh - 100px);overflow-y:auto;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--sp-5) var(--sp-4)}
+.toc-title{font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--terracotta);margin:0 0 var(--sp-3) var(--sp-3)}
+.toc ol{list-style:none}
+.toc a{display:flex;gap:var(--sp-2);padding:6px var(--sp-3);border-left:2px solid transparent;font-size:13px;font-weight:400;line-height:1.4;color:var(--muted-fg);transition:color .2s,border-color .2s}
+.toc a:hover{color:var(--fg);text-decoration:none}
+.toc a.active{border-left-color:var(--terracotta);color:var(--fg);font-weight:500}
+.toc .toc-num{font-family:var(--font-display);font-weight:500;color:var(--terracotta);font-variant-numeric:tabular-nums;min-width:20px}
+.toc hr{border:0;border-top:1px solid var(--border);margin:var(--sp-3) var(--sp-3)}
+
+/* intro blocks */
+.section{margin-bottom:var(--sp-8)}
+.section-title{font-family:var(--font-display);font-weight:400;font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin-bottom:var(--sp-4)}
+.section-title em{font-style:italic}
+.lede{font-weight:400;font-size:19px;line-height:1.55;margin-bottom:var(--sp-5)}
+p{margin-bottom:var(--sp-4)}
+p:last-child{margin-bottom:0}
+strong{font-weight:500}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4);margin:var(--sp-5) 0}
+.info-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--sp-5);box-shadow:var(--sh-sm)}
+.info-card h3{display:flex;align-items:center;gap:var(--sp-2);font-family:var(--font-display);font-weight:400;font-size:22px;margin-bottom:var(--sp-3)}
+.info-card h3 svg{width:20px;height:20px;stroke:var(--terracotta);flex:none}
+.info-card ul{list-style:none}
+.info-card li{position:relative;padding-left:18px;margin-bottom:6px;font-size:16px}
+.info-card li::before{content:"";position:absolute;left:0;top:11px;width:7px;height:7px;border-radius:2px;background:var(--ring)}
+
+/* steps */
+.step{padding-top:var(--sp-5);margin-bottom:var(--sp-8);scroll-margin-top:80px}
+.step-divider{height:1px;background:var(--fg);margin-bottom:18px}
+.step-num{display:block;font-family:var(--font-display);font-weight:500;font-size:64px;line-height:1;color:var(--terracotta);font-variant-numeric:tabular-nums;margin-bottom:var(--sp-3)}
+.step-title{font-family:var(--font-display);font-style:italic;font-weight:400;font-size:28px;line-height:1.25;margin-bottom:var(--sp-4)}
+.substeps{list-style:none;counter-reset:sub;margin:var(--sp-4) 0}
+.substeps li{counter-increment:sub;position:relative;padding-left:36px;margin-bottom:var(--sp-3)}
+.substeps li::before{content:counter(sub,lower-alpha);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--secondary);color:var(--terracotta);font-family:var(--font-display);font-weight:500;font-size:15px;line-height:24px;text-align:center}
+
+/* inline refs */
+.ui-ref{display:inline;background:var(--secondary);padding:2px 8px;border-radius:6px;font-family:var(--font-mono);font-size:13px;color:var(--fg);white-space:normal;word-break:break-word}
+.kbd{display:inline-block;background:var(--fg);color:var(--bg);padding:2px 8px;border-radius:4px;font-family:var(--font-mono);font-size:12px;font-weight:500;min-width:24px;text-align:center;line-height:1.6}
+code.inline{font-family:var(--font-mono);font-size:14px;background:var(--muted);padding:1px 6px;border-radius:4px}
+
+/* callouts */
+.callout{border-left:3px solid var(--terracotta);background:var(--accent);border-radius:0 12px 12px 0;padding:20px 24px;margin:24px 0;font-size:16px}
+.callout-label{display:flex;align-items:center;gap:8px;font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;color:var(--muted-fg)}
+.callout-label svg{width:16px;height:16px;flex:none}
+.callout.tip .callout-label svg{stroke:var(--terracotta)}
+.callout.warning{border-left-color:var(--amber);background:var(--amber-bg)}
+.callout.warning .callout-label svg{stroke:var(--amber)}
+.callout.important{background:var(--secondary)}
+.callout.important .callout-label svg{stroke:var(--terracotta)}
+.callout.note{border-left-color:var(--ring);background:var(--card)}
+.callout.note .callout-label svg{stroke:var(--ring)}
+
+/* code */
+.code-block{position:relative;background:var(--primary);color:#F3E9DF;font-family:var(--font-mono);font-size:14px;line-height:1.6;padding:44px 24px 24px;border-radius:var(--radius-md);overflow-x:auto;white-space:pre;margin:16px 0 24px}
+.code-block code{display:block;white-space:pre;font-family:inherit}
+.code-top{position:absolute;top:10px;right:12px;left:24px;display:flex;justify-content:space-between;align-items:center}
+.lang-label{font-family:var(--font-body);font-size:11px;font-weight:500;color:var(--ring);text-transform:uppercase;letter-spacing:.08em}
+.copy-btn{display:inline-flex;align-items:center;gap:6px;background:transparent;color:var(--bg);border:1px solid rgba(255,249,241,.3);border-radius:var(--radius-pill);padding:4px 12px;font-family:var(--font-body);font-weight:500;font-size:12px;letter-spacing:.02em;cursor:pointer;transition:background .2s}
+.copy-btn:hover{background:rgba(255,249,241,.08)}
+.copy-btn svg{width:13px;height:13px;stroke:currentColor}
+.code-wrap{position:relative}
+
+/* tables */
+.table-wrap{overflow-x:auto;margin:24px 0;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--card)}
+.data-table{width:100%;border-collapse:collapse;font-size:15px}
+.data-table th{text-align:left;font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-fg);padding:12px 16px;border-bottom:2px solid var(--border);white-space:nowrap}
+.data-table td{padding:14px 16px;border-bottom:1px solid var(--border);font-weight:300;vertical-align:top}
+.data-table tr:last-child td{border-bottom:none}
+.data-table td:first-child{font-weight:500}
+
+/* link block */
+.link-block{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin:12px 0;color:var(--fg);transition:border-color .2s}
+.link-block:hover{border-color:var(--ring);text-decoration:none}
+.link-block svg{width:20px;height:20px;stroke:var(--terracotta);flex:none}
+.link-label{font-weight:500;font-size:13px;display:block}
+.link-url{font-family:var(--font-mono);font-size:14px;color:var(--terracotta);word-break:break-all}
+
+/* phase flow */
+.flow{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;margin:var(--sp-4) 0}
+.flow .pill{background:var(--secondary);border-radius:var(--radius-pill);padding:4px 14px;font-size:13px;font-weight:500}
+.flow svg{width:14px;height:14px;stroke:var(--ring)}
+
+/* faq */
+.faq-item{border-top:1px solid var(--border);padding:var(--sp-4) 0}
+.faq-item:last-child{border-bottom:1px solid var(--border)}
+.faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:var(--sp-4);font-family:var(--font-display);font-size:21px;line-height:1.35}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary svg{width:18px;height:18px;stroke:var(--terracotta);flex:none;margin-top:6px;transition:transform .2s}
+.faq-item[open] summary svg{transform:rotate(45deg)}
+.faq-item p{margin-top:var(--sp-3);font-size:16px}
+
+/* cta */
+.cta{background:var(--primary);color:var(--bg);border-radius:var(--radius-lg);padding:var(--sp-7) var(--sp-6);margin:var(--sp-8) 0 0}
+.cta .eyebrow{color:var(--ring)}
+.cta h2{font-family:var(--font-display);font-weight:400;font-size:clamp(26px,3.6vw,38px);line-height:1.15;margin-bottom:var(--sp-3)}
+.cta h2 em{font-style:italic}
+.cta p{color:var(--border);margin-bottom:var(--sp-6)}
+.download-block{display:flex;align-items:center;gap:var(--sp-4);background:var(--card);border:1px solid var(--border);border-radius:var(--radius-md);padding:var(--sp-4) var(--sp-5);margin:var(--sp-5) 0;flex-wrap:wrap}
+.download-block-icon{flex:none;width:44px;height:44px;border-radius:var(--radius-sm);background:var(--accent);display:flex;align-items:center;justify-content:center}
+.download-block-content{flex:1;min-width:200px}
+.download-block-title{font-weight:600;font-size:16px;margin:0}
+.download-block-meta{font-size:13px;color:var(--muted-fg);margin:2px 0 0}
+.btn-download{display:inline-flex;align-items:center;gap:8px;min-height:44px;background:var(--terracotta);color:var(--bg);border-radius:var(--radius-pill);padding:var(--sp-3) var(--sp-5);font-weight:500;font-size:14px}
+.btn-download:hover{text-decoration:none;opacity:.9}
+.btn-inverse{display:inline-flex;align-items:center;gap:8px;min-height:44px;background:var(--bg);color:var(--fg);border-radius:var(--radius-pill);padding:var(--sp-3) var(--sp-6);font-weight:500;font-size:13px;letter-spacing:.02em}
+.btn-inverse:hover{text-decoration:none;opacity:.9}
+
+/* version + footer */
+.version{font-size:14px;color:var(--muted-fg)}
+.footer{border-top:1px solid var(--border);margin-top:var(--sp-8);padding:var(--sp-7) var(--sp-8);display:flex;justify-content:space-between;align-items:center;gap:var(--sp-4);flex-wrap:wrap}
+.footer-meta{font-size:12px;font-weight:400;color:var(--muted-fg)}
+
+/* responsive */
+@media (max-width:1024px){
+  .header{padding:0 var(--sp-6)}
+  .hero{padding:var(--sp-8) var(--sp-6) var(--sp-7)}
+  .page-layout{grid-template-columns:1fr;padding:var(--sp-7) var(--sp-6);gap:var(--sp-6)}
+  .toc{position:static;max-height:none}
+  .content{max-width:none}
+}
+@media (max-width:768px){
+  body{font-size:16.5px}
+  .header{padding:0 var(--sp-4)}
+  .header-doctype{display:none}
+  .hero{padding:var(--sp-7) 20px var(--sp-6)}
+  .hero-subtitle{font-size:18px}
+  .hero-meta{flex-direction:column;gap:var(--sp-2)}
+  .page-layout{padding:var(--sp-6) 20px}
+  .info-grid{grid-template-columns:1fr}
+  .step-num{font-size:40px}
+  .step-title{font-size:24px}
+  .footer{padding:var(--sp-6) 20px}
+  .cta{padding:var(--sp-6) var(--sp-5)}
+}
+@media (max-width:480px){
+  .header-wordmark{font-size:15px}
+  .hero{padding:var(--sp-6) var(--sp-3) var(--sp-5)}
+  .hero-title{font-size:26px}
+  .hero-subtitle{font-size:16px}
+  body{font-size:16px}
+  .page-layout{padding:var(--sp-5) var(--sp-3)}
+  .callout{padding:16px 18px}
+  .code-block{padding:44px 16px 16px}
+  .footer{flex-direction:column;align-items:center;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+.code-block.prompt,.code-block.prompt code{white-space:pre-wrap;word-break:break-word}
+.link-block+.link-block{margin-top:8px}
+.check{list-style:none}.check li{position:relative;padding-left:32px;margin-bottom:10px}.check li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border:1.5px solid var(--ring);border-radius:5px;background:var(--card)}
+ul.plain{list-style:none;margin:var(--sp-4) 0}ul.plain li{position:relative;padding-left:18px;margin-bottom:6px}ul.plain li::before{content:"";position:absolute;left:0;top:11px;width:7px;height:7px;border-radius:2px;background:var(--ring)}
+.shot{margin:24px 0}.shot img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--card)}
+.shot figcaption{font-size:13px;color:var(--muted-fg);margin-top:8px}
+.toc ol ol{margin:0 0 var(--sp-2) var(--sp-3)}.toc ol ol a{font-size:12px;padding:3px var(--sp-3)}
+.sop-head{margin-bottom:var(--sp-6)}.sop-head .sub{font-weight:400;font-size:19px;line-height:1.55;margin-top:var(--sp-3)}
+.build-order{counter-reset:wk}
+.done{background:var(--primary);color:var(--bg);border-radius:var(--radius-lg);padding:var(--sp-5) var(--sp-6);margin:var(--sp-6) 0}.done .eyebrow{color:var(--ring)}.done p{margin:0}
+.check li{margin-bottom:8px}
+</style>
+<link rel="stylesheet" href="ai-fluent-banner.css">
+<!-- Vercel Web Analytics -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- AI Fluent offer banner -->
+<aside class="af-promo" aria-label="AI Fluent offer">
+  <div class="af-promo__ticker" aria-hidden="true"></div>
+  <div class="af-promo__body">
+    <span class="af-promo__badge"><i aria-hidden="true"></i>AI Fluent</span>
+    <div class="af-promo__copy">
+      <p class="af-promo__headline">You've read the guide. Now <em>build the agent.</em></p>
+      <p class="af-promo__sub">AI Fluent: 14 recorded lessons, lifetime access, starts 3 December.</p>
+    </div>
+    <a class="af-promo__cta" href="https://aisavvyfounders.com/ai-fluent-page" target="_blank" rel="noopener">
+      See what's inside
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</aside>
+<header class="header"><a class="header-wordmark" href="https://aisavvyfounders.com" aria-label="AI Savvy Founders home"><span class="wm-brand">AI Savvy</span><span class="wm-suffix">Founders</span></a><span class="header-doctype">SOP</span></header>
+<section class="hero" aria-labelledby="page-title"><div class="hero-inner">
+<p class="eyebrow">SOP &middot; Free skill</p>
+<h1 class="hero-title" id="page-title">Your Claude <em>Instagram Manager.</em></h1>
+<p class="hero-subtitle">You make the content. Claude does the research, scripts, edits, carousels, captions, comments and inbox. It drafts, you approve.</p>
+<p style="margin:0 0 var(--sp-5)"><a class="btn-download" href="claude-instagram-manager-v2.0.0.zip" download="claude-instagram-manager-v2.0.0.zip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download the skill (ZIP)</a></p>
+<div class="hero-meta"><span>30 to 45 minutes to set up</span><span>Beginner</span><span>Version 2.0.0</span></div>
+</div></section>
+<div class="page-layout">
+<nav class="toc" aria-label="Table of contents"><p class="toc-title">On this page</p><ol><li><a href="#overview"><span class="toc-num">&middot;</span>Overview and download</a></li><li><a href="#need"><span class="toc-num">00</span>What you need</a></li><li><a href="#step-1"><span class="toc-num">01</span>Install the skill</a></li><li><a href="#step-2"><span class="toc-num">02</span>Six setup stages</a></li><li><a href="#step-3"><span class="toc-num">03</span>Connect Instagram</a></li><li><a href="#step-4"><span class="toc-num">04</span>Schedule the agents</a></li><li><a href="#step-5"><span class="toc-num">05</span>Try every command</a></li><li><a href="#safety"><span class="toc-num">&middot;</span>Safety</a></li><li><a href="#troubleshooting"><span class="toc-num">&middot;</span>Troubleshooting</a></li></ol></nav>
+<main class="content" id="main">
+<section class="section" id="overview"><p class="eyebrow">Start here</p><h2 class="section-title">You make the content. <em>Claude does everything around it.</em></h2>
+<p class="lede">The Claude Instagram Manager is a free skill that gives Claude ten jobs: it learns your brand, researches your niche, reports on your reels, writes scripts, edits videos, designs carousels, writes captions, builds lead magnets, drafts comment replies and sorts your DMs.</p>
+<div class="callout important"><div class="callout-label">The rule: it drafts, you approve</div><p>Nothing posts, replies or sends without your yes. Scheduled runs only research, analyze and draft.</p></div>
+<div class="download-block"><div class="download-block-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A1F2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></div><div class="download-block-content"><p class="download-block-title">claude-instagram-manager-v2.0.0.zip</p><p class="download-block-meta">The Claude Instagram Manager skill &middot; ZIP &middot; about 42 KB &middot; do not unzip it</p></div><a class="btn-download" href="claude-instagram-manager-v2.0.0.zip" download="claude-instagram-manager-v2.0.0.zip">Download the skill</a></div>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>#</th><th>Job</th><th>What you get</th></tr></thead><tbody><tr><td>1</td><td>Brand brain</td><td>It knows who you help, what you sell and how you talk</td></tr><tr><td>2</td><td>Research</td><td>What your audience is asking this week, every morning</td></tr><tr><td>3</td><td>Analysis</td><td>Your reels ranked by shares and saves, every Monday</td></tr><tr><td>4</td><td>Scripting</td><td>Hooks and scripts in your voice, from your experience</td></tr><tr><td>5</td><td>Video editing</td><td>Pauses cut, captions, hook card</td></tr><tr><td>6</td><td>Carousels</td><td>Designed in your brand, exported as slides</td></tr><tr><td>7</td><td>Captions</td><td>Instagram, LinkedIn and Threads, saved as drafts</td></tr><tr><td>8</td><td>Lead magnets and funnels</td><td>The freebie, the keyword and the DM messages</td></tr><tr><td>9</td><td>Comment replies</td><td>Drafted in your voice, with buyers flagged</td></tr><tr><td>10</td><td>Inbox</td><td>DMs sorted and replies drafted</td></tr></tbody></table></div></section>
+<section class="section" id="need"><div class="step-divider"></div><span class="step-num" style="margin-top:18px">00</span><p class="eyebrow">Before you start</p><h2 class="section-title">What you <em>need</em></h2>
+<ul class="check"><li>A Claude plan that includes <strong>Claude Code</strong> (Pro or higher)</li><li>The <strong>Claude desktop app</strong>, using its Code tab (Claude Code in a terminal also works)</li><li>An Instagram <strong>Business or Creator</strong> account. Switching is free, in the Instagram app under <span class="ui-ref">Settings</span> then <span class="ui-ref">Account type and tools</span></li><li>About <strong>30 to 45 minutes</strong> for setup</li><li>For the video test: a short video of you talking, about 30 to 60 seconds</li></ul>
+<div class="callout tip"><div class="callout-label">Tip</div><p>If you are only trying it out, use a test account (Business or Creator) rather than your most important one.</p></div>
+<h3 class="section-title" style="font-size:22px">Free tools for video and carousels</h3>
+<p>Video editing and carousels need a few free tools on your computer: ffmpeg, Whisper, and Chrome or Edge. Setup checks for them and asks you before it installs anything. The other jobs need nothing installed.</p></section>
+<article class="step" id="step-1"><div class="step-divider"></div><span class="step-num">01</span><p class="eyebrow">Step 1</p><h2 class="step-title">Download and install the skill</h2><div class="download-block"><div class="download-block-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A1F2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></div><div class="download-block-content"><p class="download-block-title">claude-instagram-manager-v2.0.0.zip</p><p class="download-block-meta">The Claude Instagram Manager skill &middot; ZIP &middot; about 42 KB &middot; do not unzip it</p></div><a class="btn-download" href="claude-instagram-manager-v2.0.0.zip" download="claude-instagram-manager-v2.0.0.zip">Download the skill</a></div>
+<ol class="substeps"><li>Download the zip above. <strong>Do not unzip it.</strong></li><li>Open the Claude desktop app and go to the <span class="ui-ref">Code</span> tab.</li><li>Drag the zip into the chat.</li><li>Type the message below and send it.</li></ol>
+<div class="code-wrap"><pre class="code-block prompt"><div class="code-top"><span class="lang-label">Message</span><button class="copy-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy</span></button></div><code>Install this skill for me, then set up my Instagram manager.</code></pre></div>
+<p>Claude unzips it into the right place and starts the setup. From there, just follow Claude. It walks you through everything one step at a time, and you should not need to open any file yourself.</p>
+<h3 class="section-title" style="font-size:22px">Installing by hand (only if you need to)</h3>
+<p>Unzip it so the folder sits here:</p>
+<ul class="plain"><li><strong>Mac:</strong> <code class="inline">~/.claude/skills/claude-instagram-manager/</code></li><li><strong>Windows:</strong> <code class="inline">C:\Users\&lt;your name&gt;\.claude\skills\claude-instagram-manager\</code></li></ul>
+<p>Then open Claude Code and type:</p>
+<div class="code-wrap"><pre class="code-block prompt"><div class="code-top"><span class="lang-label">Message</span><button class="copy-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy</span></button></div><code>set up my Instagram manager</code></pre></div></article>
+<article class="step" id="step-2"><div class="step-divider"></div><span class="step-num">02</span><p class="eyebrow">Step 2</p><h2 class="step-title">Go through the six setup stages</h2><p>Claude asks one question at a time and checks each step as you go.</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Stage</th><th>What happens</th><th>About</th></tr></thead><tbody><tr><td>1. Quick checks</td><td>Your computer, your Instagram account type, and which free tools are missing</td><td>3 min</td></tr><tr><td>2. Workspace and brand brain</td><td>Creates your Instagram Manager folder (in Documents, unless you choose elsewhere), then interviews you about your work, offer, goal, topics, audience and voice. You add voice samples, brand colours and fonts</td><td>10 min</td></tr><tr><td>3. Connect your data</td><td>You pick how Claude reads your Instagram (Step 3 below)</td><td>10 min</td></tr><tr><td>4. Turn on the agents</td><td>Adds each command and test-runs it on your account</td><td>10 to 15 min</td></tr><tr><td>5. Schedule the daily agents</td><td>You choose which run on their own and when (Step 4 below)</td><td>5 min</td></tr><tr><td>6. Daily routine card</td><td>Claude writes a HOW-TO-USE file listing what you set up</td><td>2 min</td></tr></tbody></table></div>
+<p>You can stop at any time. To pick up where you left off, type:</p>
+<div class="code-wrap"><pre class="code-block prompt"><div class="code-top"><span class="lang-label">Message</span><button class="copy-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy</span></button></div><code>continue my Instagram manager setup</code></pre></div>
+<div class="callout warning"><div class="callout-label">Never paste passwords or keys</div><p>You log in on each tool's own page. Do not paste a password, API key or token into the chat. If you ever do, change it afterwards.</p></div></article>
+<article class="step" id="step-3"><div class="step-divider"></div><span class="step-num">03</span><p class="eyebrow">Step 3</p><h2 class="step-title">Connect your Instagram data</h2><p>There are three ways to connect. You can combine them. Setup only moves on once at least one passes its test.</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Option</th><th>Best if</th><th>What it can unlock</th></tr></thead><tbody><tr><td><strong>A. Composio</strong> (recommended)</td><td>You want it to just work and do not mind a free sign-up</td><td>Reels, views, saves, shares, comments, comment replies and, if Instagram allows it for your account, DMs</td></tr><tr><td><strong>B. Your scheduler</strong> (Buffer, Metricool or another)</td><td>You already use a scheduler</td><td>Saving captions and posts as drafts, plus whatever analytics the tool shares. This depends on whether it has a Claude connector</td></tr><tr><td><strong>C. Claude in Chrome</strong></td><td>You want no new sign-ups</td><td>Claude reads instagram.com in your own browser: dashboard, comments and the DM inbox. It is slower</td></tr></tbody></table></div>
+<p>A strong setup is Composio for data, a scheduler for drafts, and Claude in Chrome as the backup for anything the first cannot reach, often the DM inbox.</p>
+<h3 class="section-title" style="font-size:22px">How to tell it worked</h3>
+<ul class="plain"><li><strong>Composio:</strong> Claude shows your last 5 posts with their numbers. Check that they match what you see in the app.</li><li><strong>Scheduler:</strong> Claude lists your connected channels.</li><li><strong>Claude in Chrome:</strong> Claude reads your last 7 days of views, then counts unread DM threads without opening or replying to any. You log in to Instagram in Chrome yourself.</li></ul>
+<div class="callout note"><div class="callout-label">A limit of Instagram</div><p>Instagram does not share follows or profile visits for each reel, so your report cannot say that one reel won you a number of followers.</p></div></article>
+<article class="step" id="step-4"><div class="step-divider"></div><span class="step-num">04</span><p class="eyebrow">Step 4</p><h2 class="step-title">Schedule the daily agents</h2><div class="table-wrap"><table class="data-table"><thead><tr><th>Agent</th><th>Default time</th><th>What it leaves in your folder</th></tr></thead><tbody><tr><td>Research</td><td>Every day, 9am</td><td><code class="inline">research/&lt;date&gt;.md</code>: what is resonating and 3 topic ideas</td></tr><tr><td>Comments</td><td>Every day, 2pm</td><td><code class="inline">comments/&lt;date&gt;.md</code>: drafted replies, with buyers flagged</td></tr><tr><td>Inbox</td><td>Every day, 11pm</td><td><code class="inline">inbox/&lt;date&gt;.md</code>: DMs sorted, replies drafted, unanswered leads</td></tr><tr><td>Report</td><td>Mondays, 9am</td><td><code class="inline">reports/&lt;date&gt;.md</code>: last week's reels ranked</td></tr></tbody></table></div>
+<p>Start with <strong>research and inbox</strong>, and add the others after a week. Tell Claude if you want different times.</p>
+<div class="callout important"><div class="callout-label">Your computer has to be on</div><p>With scheduled tasks in the Claude desktop app, your computer must be on and the app open at the scheduled time. If a task uses Claude in Chrome, the computer must also be awake, with Chrome open and logged in to Instagram.</p></div>
+<p>Cloud routines can run with your laptop closed, but they cannot use Claude in Chrome or files on your computer, and the results stay in the cloud session, not your folder.</p>
+<p><strong>Check it the next morning:</strong> after the run times have passed, open your Instagram Manager folder and look for new files in <code class="inline">research</code> and <code class="inline">inbox</code>.</p></article>
+<article class="step" id="step-5"><div class="step-divider"></div><span class="step-num">05</span><p class="eyebrow">Step 5</p><h2 class="step-title">Try every command once</h2><p>Type <code class="inline">/ig-</code> in Claude Code to see the commands.</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Command</th><th>Use it to</th><th>You should get</th></tr></thead><tbody><tr><td><code class="inline">/ig-research</code></td><td>Find what to post about</td><td>A research brief with 3 topics</td></tr><tr><td><code class="inline">/ig-report</code></td><td>See how your reels are doing</td><td>A ranked report of your reels</td></tr><tr><td><code class="inline">/ig-script</code></td><td>Get a reel script from a topic</td><td>3 hooks, a script and an on-screen text plan</td></tr><tr><td><code class="inline">/ig-edit</code></td><td>Edit a raw video into a reel. Drop in a 30 to 60 second video of you talking</td><td>A captioned vertical reel with pauses cut</td></tr><tr><td><code class="inline">/ig-carousel</code></td><td>Make a carousel in your brand. Have 2 or 3 carousels you like ready</td><td>Numbered slide images</td></tr><tr><td><code class="inline">/ig-captions</code></td><td>Write captions</td><td>Instagram, LinkedIn and Threads versions</td></tr><tr><td><code class="inline">/ig-magnet</code></td><td>Create a freebie and its comment keyword</td><td>The resource, keyword, replies and DM flow</td></tr><tr><td><code class="inline">/ig-comments</code></td><td>Draft comment replies</td><td>Drafts, with possible buyers shown first</td></tr><tr><td><code class="inline">/ig-inbox</code></td><td>Sort your DMs</td><td>Leads, waiting replies, collabs and spam, with drafts</td></tr><tr><td><code class="inline">/ig-brain</code></td><td>Update who you are, your offer or your voice</td><td>Your updated brand files</td></tr><tr><td><code class="inline">/ig-setup</code></td><td>Run or finish setup</td><td>The setup wizard</td></tr></tbody></table></div>
+<p>You can also ask in normal words, such as "reply to my comments" or "make a carousel".</p>
+<div class="callout note"><div class="callout-label">What the video editor does not do</div><p>It cuts pauses, adds a zoom on every other cut, captions and a hook card. It does not add other motion graphics, music or B-roll. Add music in the Instagram app. Your original video is not changed.</p></div></article>
+<section class="section" id="safety"><div class="step-divider"></div><p class="eyebrow" style="margin-top:18px">Safety</p><h2 class="section-title">Nothing goes out <em>without your yes</em></h2>
+<p>These are the rules written into the skill:</p>
+<ul class="plain"><li><strong>Drafts only.</strong> It does not publish, schedule a live post, reply, send, follow, like or delete anything unless you say yes to that specific item.</li><li><strong>Scheduled runs never post or send.</strong> They draft and stop.</li><li><strong>One at a time.</strong> When you approve replies, they go out one by one. No bulk messaging, and no automated following or liking.</li><li><strong>It adapts, it does not copy.</strong> Other creators' posts are research only.</li><li><strong>Real numbers only.</strong> It should not invent views, results or testimonials.</li></ul>
+<div class="callout warning"><div class="callout-label">Your part</div><p>These are instructions Claude follows, so keep your own checks too. Read each permission request before you approve it, and keep tool permissions that send or post set to ask first where you can. Comments and DMs contain other people's details. Claude reads them through the tools you connect, and the skill saves its notes in your folder, so only connect accounts you are comfortable with.</p></div>
+<h3 class="section-title" style="font-size:22px">Quick safety check</h3>
+<ul class="check"><li>Run /ig-comments and confirm Claude asks which replies to post</li><li>Run /ig-inbox and confirm nothing is sent until you say so</li><li>The next morning, confirm scheduled runs left drafts only and nothing was posted or sent</li></ul></section>
+<section class="section" id="troubleshooting"><div class="step-divider"></div><p class="eyebrow" style="margin-top:18px">Troubleshooting</p><h2 class="section-title">If something <em>goes wrong</em></h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>What you see</th><th>What to do</th></tr></thead><tbody><tr><td>Setup stopped part way</td><td>Type "continue my Instagram manager setup".</td></tr><tr><td>A connector is not showing</td><td>Restart Claude Code, then type <code class="inline">/mcp</code> again.</td></tr><tr><td>The login window did not open</td><td>Copy the link from <code class="inline">/mcp</code> into your browser.</td></tr><tr><td>"Permission" or "scope" errors</td><td>Reconnect Instagram inside the tool and approve the read permissions.</td></tr><tr><td>No data for your reels</td><td>Your account is probably personal. Switch it to Business or Creator, then reconnect.</td></tr><tr><td>Still stuck after two tries</td><td>Ask Claude to use Claude in Chrome for now and carry on with setup.</td></tr><tr><td><code class="inline">ffmpeg</code> is not found after installing (Windows)</td><td>Close and reopen the terminal, or restart Claude Code.</td></tr><tr><td>The video cut sounds choppy</td><td>Ask Claude to cut the pauses more gently.</td></tr><tr><td>Carousels look generic</td><td>Give Claude 2 or 3 carousels you love as style inspiration.</td></tr><tr><td>No new file the next morning</td><td>Check your computer was on and the Claude app open at the run time, then ask Claude to show your scheduled tasks.</td></tr><tr><td>A reply cannot be sent by the tool</td><td>Instagram limits when business tools can reply. Copy the draft and send it from the Instagram app.</td></tr></tbody></table></div>
+<h3 class="section-title" style="font-size:22px">Download the skill again</h3>
+<div class="download-block"><div class="download-block-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A1F2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></div><div class="download-block-content"><p class="download-block-title">claude-instagram-manager-v2.0.0.zip</p><p class="download-block-meta">The Claude Instagram Manager skill &middot; ZIP &middot; about 42 KB &middot; do not unzip it</p></div><a class="btn-download" href="claude-instagram-manager-v2.0.0.zip" download="claude-instagram-manager-v2.0.0.zip">Download the skill</a></div>
+<p>New to Claude Code? See the <a href="/claude-code-starter">Claude Code starter guide</a>.</p>
+<div class="done"><p class="eyebrow">Remember</p><p>It drafts. You approve.</p></div></section>
+<aside class="cta"><p class="eyebrow">Want help setting it up?</p><h2>The AI Business <em>Audit.</em></h2><p>We set up the Claude workflows your business needs, with you.</p><a class="btn-inverse" href="https://audit.aisavvyfounders.com/book">Book a Call <span aria-hidden="true">&rarr;</span></a></aside>
+<section class="section" style="margin-top:var(--sp-7)"><p class="eyebrow">Version history</p><p class="version">Not affiliated with Instagram, Meta, Anthropic, Composio, Buffer or Metricool. Menus and plan limits can change. &middot; v1.0 &middot; 29 Nov 2026 &middot; For Claude Instagram Manager v2.0.0.</p></section>
+</main></div>
+<footer class="footer"><a class="footer-wordmark" href="https://aisavvyfounders.com"><span class="wm-brand">AI Savvy</span><span class="wm-suffix">Founders</span></a><span class="footer-meta">For founders worldwide &middot; &copy; <span id="year">2026</span></span></footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+document.querySelectorAll('.copy-btn').forEach(function(b){b.addEventListener('click',function(){var t=b.closest('pre').querySelector('code').innerText,l=b.querySelector('span');var d=function(){l.textContent='Copied';setTimeout(function(){l.textContent='Copy'},2000)};if(navigator.clipboard){navigator.clipboard.writeText(t).then(d)}});});
+var links=[].slice.call(document.querySelectorAll('.toc a')),map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.remove('active')});var l=map[e.target.id];if(l)l.classList.add('active')}})},{rootMargin:'-20% 0px -70% 0px'});Object.keys(map).forEach(function(i){var el=document.getElementById(i);if(el)o.observe(el)})}
+</script>
+</body></html>
