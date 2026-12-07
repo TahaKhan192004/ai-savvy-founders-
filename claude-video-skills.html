@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOP: Make Videos with Claude Skills | AI Savvy Founders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --fg: #271512;
+  --bg: #FFF9F1;
+  --terracotta: #7A1F2B;
+  --card: #FFF7EF;
+  --muted: #F3E9DF;
+  --secondary: #F8E8DC;
+  --accent: #FCDECD;
+  --border: #E8DBD1;
+  --ring: #CA8E79;
+  --primary: #3A211D;
+  --muted-fg: #6D5851;
+  --font-display: 'Newsreader', serif;
+  --font-body: 'Manrope', sans-serif;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px;
+  --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px;
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 20px; --radius-pill: 999px;
+  --sh-sm: 0 1px 2px rgba(39,21,18,0.04);
+  --sh-md: 0 2px 8px rgba(39,21,18,0.06);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--terracotta); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+/* Header */
+.topbar {
+  position: sticky; top: 0; z-index: 100; height: 56px;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--sp-6);
+}
+.wordmark { font-family: var(--font-display); font-weight: 500; font-size: 20px; color: var(--fg); letter-spacing: -0.01em; }
+.wordmark .dot { color: var(--terracotta); }
+.eyebrow {
+  font-family: var(--font-body); font-weight: 500; font-size: 12px; line-height: 1.4;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--terracotta);
+}
+
+/* Hero */
+.hero { background: var(--muted); border-bottom: 1px solid var(--border); padding: var(--sp-9) var(--sp-6) var(--sp-8); }
+.hero-inner { max-width: 1068px; margin: 0 auto; }
+.hero .eyebrow { margin-bottom: var(--sp-3); }
+.hero h1 {
+  font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 6vw, 72px);
+  line-height: 1.08; letter-spacing: -0.015em; max-width: 860px;
+}
+.hero h1 em { font-style: italic; }
+.hero .sub { font-weight: 400; font-size: 20px; line-height: 1.55; margin-top: var(--sp-4); max-width: 680px; }
+.meta { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); margin-top: var(--sp-5); font-size: 14px; color: var(--muted-fg); font-weight: 400; }
+.meta span::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ring); margin-right: 8px; vertical-align: middle; }
+
+/* Layout */
+.layout { max-width: 1068px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-9); display: grid; grid-template-columns: 240px minmax(0, 780px); gap: 48px; align-items: start; }
+.toc { position: sticky; top: 80px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--sp-5); box-shadow: var(--sh-sm); }
+.toc .eyebrow { margin-bottom: var(--sp-3); }
+.toc ol { list-style: none; }
+.toc a {
+  display: block; padding: 8px 0 8px 14px; border-left: 2px solid transparent;
+  color: var(--muted-fg); font-size: 14px; font-weight: 400; line-height: 1.4;
+}
+.toc a:hover { color: var(--fg); text-decoration: none; }
+.toc a.active { border-left-color: var(--terracotta); color: var(--fg); font-weight: 500; }
+.toc .n { font-family: var(--font-display); font-weight: 500; color: var(--terracotta); margin-right: 6px; font-variant-numeric: tabular-nums; }
+
+/* Intro cards */
+.intro { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); margin-bottom: var(--sp-8); }
+.intro .card:last-child { grid-column: 1 / -1; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--sp-5) var(--sp-6); box-shadow: var(--sh-sm); }
+.card .eyebrow { margin-bottom: var(--sp-2); }
+.card p { font-size: 16px; }
+.card p.eyebrow { font-size: 12px; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--sp-2); }
+.tag-pill { display: inline-block; background: var(--secondary); color: var(--fg); border-radius: var(--radius-pill); padding: 4px 16px; font-weight: 400; font-size: 13px; }
+
+/* Steps */
+.step { margin-bottom: var(--sp-8); scroll-margin-top: 80px; }
+.step-head { display: flex; align-items: baseline; gap: var(--sp-4); padding-top: var(--sp-5); border-top: 1px solid var(--fg); margin-bottom: var(--sp-4); }
+.step-num { font-family: var(--font-display); font-weight: 500; font-size: 64px; line-height: 1; color: var(--terracotta); font-variant-numeric: tabular-nums; }
+.step-title { font-family: var(--font-display); font-weight: 400; font-size: 32px; line-height: 1.2; }
+.step-lede { font-weight: 400; font-size: 18px; margin-bottom: var(--sp-4); }
+.substeps { list-style: lower-alpha; padding-left: 28px; display: grid; gap: var(--sp-3); margin: var(--sp-3) 0; }
+.substeps li { padding-left: 6px; }
+.substeps li::marker { font-family: var(--font-display); font-weight: 500; color: var(--terracotta); }
+
+h3.mini { font-family: var(--font-body); font-weight: 500; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-fg); margin: var(--sp-5) 0 var(--sp-2); }
+
+/* Code */
+.code-block {
+  position: relative; background: var(--primary); color: #F3E9DF;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace; font-size: 14px; line-height: 1.6;
+  padding: 40px 24px 20px; border-radius: var(--radius-md); overflow-x: auto; margin: 16px 0 24px;
+}
+.code-block pre { font-family: inherit; white-space: pre; }
+.code-block.prompt pre { white-space: pre-wrap; word-break: normal; overflow-wrap: anywhere; }
+.code-block .lang-label { position: absolute; top: 10px; left: 16px; font-family: var(--font-body); font-size: 11px; font-weight: 500; color: #CDB8AC; text-transform: uppercase; letter-spacing: 0.08em; }
+.copy-btn {
+  position: absolute; top: 8px; right: 10px; background: transparent; color: #F3E9DF;
+  border: 1px solid rgba(255,249,241,0.3); border-radius: var(--radius-pill); padding: 3px 14px;
+  font-family: var(--font-body); font-weight: 500; font-size: 12px; letter-spacing: 0.02em; cursor: pointer;
+}
+.copy-btn:hover { background: rgba(255,249,241,0.1); }
+
+.ui-ref { display: inline; background: var(--secondary); padding: 2px 8px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--fg); white-space: nowrap; }
+
+/* Links */
+.link-block { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 20px; margin: 12px 0; color: var(--fg); transition: border-color .2s; }
+.link-block:hover { border-color: var(--ring); text-decoration: none; }
+.link-block .link-label { font-weight: 500; font-size: 13px; white-space: nowrap; }
+.link-block .link-url { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--terracotta); word-break: break-all; }
+
+/* Callouts */
+.callout { border-left: 3px solid var(--terracotta); background: var(--accent); border-radius: 0 12px 12px 0; padding: 20px 24px; margin: 24px 0; }
+.callout p { font-size: 16px; }
+.callout p.callout-label { font-weight: 500; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; color: var(--muted-fg); }
+.callout.warning { border-left-color: #D4922A; background: #FFF3E0; }
+.callout.important { background: var(--secondary); }
+.callout.note { border-left-color: var(--ring); background: var(--card); }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 16px 0 24px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); }
+.data-table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 560px; }
+.data-table th { text-align: left; font-weight: 500; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-fg); padding: 12px 16px; border-bottom: 2px solid var(--border); }
+.data-table td { padding: 14px 16px; border-bottom: 1px solid var(--border); font-weight: 300; vertical-align: top; }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table td:first-child { font-weight: 400; }
+.data-table code { font-family: 'JetBrains Mono', monospace; font-size: 13px; background: var(--secondary); padding: 2px 8px; border-radius: 6px; word-break: break-word; }
+
+/* Checklist */
+.checklist { margin: 16px 0; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 8px 24px; }
+.checklist-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+.checklist-item:last-child { border-bottom: none; }
+.checklist-box { width: 22px; height: 22px; border: 2px solid var(--ring); border-radius: 6px; flex-shrink: 0; margin-top: 2px; transition: all .15s; position: relative; }
+.checklist-item.checked .checklist-box { background: var(--terracotta); border-color: var(--terracotta); }
+.checklist-item.checked .checklist-box::after { content: ""; position: absolute; left: 6px; top: 2px; width: 5px; height: 10px; border: solid var(--bg); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.checklist-item.checked .checklist-text { color: var(--muted-fg); }
+
+/* FAQ */
+.faq { border-top: 1px solid var(--border); padding: var(--sp-4) 0; }
+.faq:last-of-type { border-bottom: 1px solid var(--border); }
+.faq h3 { font-family: var(--font-display); font-weight: 400; font-style: italic; font-size: 22px; margin-bottom: var(--sp-2); }
+
+.section-title { font-family: var(--font-display); font-weight: 400; font-size: 32px; line-height: 1.2; margin: var(--sp-8) 0 var(--sp-4); }
+.section-eyebrow { margin-bottom: var(--sp-2); }
+
+/* Footer */
+.footer { border-top: 1px solid var(--border); padding: var(--sp-7) var(--sp-6); text-align: center; }
+.footer .wordmark { display: block; margin-bottom: 6px; }
+.footer p { font-size: 11px; font-weight: 400; color: var(--muted-fg); line-height: 1.6; }
+
+/* Responsive */
+@media (max-width: 1023px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); max-width: 780px; }
+  .toc { position: static; }
+}
+@media (max-width: 767px) {
+  body { font-size: 16px; }
+  .topbar { padding: 0 20px; }
+  .hero { padding: var(--sp-8) 20px var(--sp-7); }
+  .layout { padding: var(--sp-6) 20px var(--sp-8); }
+  .intro { grid-template-columns: 1fr; }
+  .step-num { font-size: 40px; }
+  .step-title { font-size: 26px; }
+  .hero .sub { font-size: 18px; }
+  .link-block { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .footer { padding: var(--sp-6) 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <span class="wordmark">AI Savvy Founders<span class="dot">.</span></span>
+  <span class="eyebrow">SOP</span>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">STANDARD OPERATING PROCEDURE</p>
+    <h1><em>Make</em> videos with Claude skills</h1>
+    <p class="sub">Pick an open-source video skill, install it, and take one video from brief to checked MP4.</p>
+    <div class="meta">
+      <span>About 8 minutes to read</span>
+      <span>Intermediate</span>
+      <span>Updated 7 December 2026</span>
+    </div>
+  </div>
+</section>
+
+<div class="layout">
+
+  <nav class="toc" aria-label="Table of contents">
+    <p class="eyebrow">Steps</p>
+    <ol>
+      <li><a href="#step-1" data-step="step-1"><span class="n">1</span>Pick the tool</a></li>
+      <li><a href="#step-2" data-step="step-2"><span class="n">2</span>Claude Code sets up</a></li>
+      <li><a href="#step-3" data-step="step-3"><span class="n">3</span>Install the skill</a></li>
+      <li><a href="#step-4" data-step="step-4"><span class="n">4</span>Brief Claude</a></li>
+      <li><a href="#step-5" data-step="step-5"><span class="n">5</span>Preview and render</a></li>
+      <li><a href="#step-6" data-step="step-6"><span class="n">6</span>Final check</a></li>
+      <li><a href="#help" data-step="help"><span class="n">+</span>Troubleshooting and FAQs</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <div class="intro">
+      <div class="card">
+        <p class="eyebrow">Purpose</p>
+        <p>Go from "I need a video" to a reviewed MP4 using a coding agent and one of ten open-source repositories.</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow">Who this is for</p>
+        <p>Creators and operators who can follow terminal setup steps and want Claude to build the video.</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow">Tools needed</p>
+        <div class="tag-row">
+          <span class="tag-pill">Claude Code or Codex</span>
+          <span class="tag-pill">Git</span>
+          <span class="tag-pill">Node.js 22+</span>
+          <span class="tag-pill">Python 3.10+</span>
+          <span class="tag-pill">FFmpeg</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 1 -->
+    <section class="step" id="step-1">
+      <div class="step-head"><span class="step-num">1</span><h2 class="step-title">Pick the tool by output</h2></div>
+      <p class="step-lede">Choose by what you need to end up with, not by popularity.</p>
+      <ol class="substeps">
+        <li>Decide whether you are editing footage you already have or building visuals from scratch.</li>
+        <li>Match your goal to a tool in the table.</li>
+      </ol>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Your goal</th><th>Start with</th></tr></thead>
+          <tbody>
+            <tr><td>Motion graphics, promos, kinetic text</td><td>HyperFrames or Bang Motion</td></tr>
+            <tr><td>Topic to full narrated video</td><td>OpenMontage or Anything2Explainer</td></tr>
+            <tr><td>Product promo from screenshots</td><td>Video Shotcraft</td></tr>
+            <tr><td>Voiceover-led explainer</td><td>Video Talkcraft</td></tr>
+            <tr><td>Edit a talking-head recording or reel</td><td>Herk Edit Kit or FFmpeg Skill</td></tr>
+            <tr><td>Cartoon story shorts</td><td>Animated Shorts</td></tr>
+            <tr><td>Custom React-based video</td><td>Remotion Skills</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Step 2 -->
+    <section class="step" id="step-2">
+      <div class="step-head"><span class="step-num">2</span><h2 class="step-title">Let Claude Code set up your workstation</h2></div>
+      <p class="step-lede">You do not install anything by hand. Claude Code checks your machine, installs what is missing and builds your video folder.</p>
+      <ol class="substeps">
+        <li>Open the Claude Code desktop app and start a new session in an empty folder, for example <code class="ui-ref">video-work</code>.</li>
+        <li>Find your chosen tool in the table below and copy its repository link.</li>
+        <li>Paste the setup prompt into the session and replace <code class="ui-ref">[repo link]</code> with that link.</li>
+        <li>Approve each command Claude Code asks to run. It will install anything missing from Git, Node.js 22 or newer, Python 3.10 or newer, and FFmpeg (which includes ffprobe).</li>
+        <li>If it asks you to restart the app after an install, restart it, open the same folder and type "continue".</li>
+        <li>Read the summary it gives you. Every tool should show a version number before you move on.</li>
+      </ol>
+      <h3 class="mini">Setup prompt</h3>
+      <div class="code-block prompt"><span class="lang-label">Prompt</span><button class="copy-btn" type="button">Copy</button><pre><code>Set up this machine for video production.
+1. Check whether Git, Node.js 22 or newer, Python 3.10 or newer, FFmpeg and ffprobe are installed, and show me the version of each.
+2. Install anything that is missing or too old. Tell me before each install.
+3. Create this folder structure in the current folder: project-name/input, project-name/references, project-name/working, project-name/output.
+4. Read the README at [repo link] and tell me its exact requirements and anything extra it needs.
+5. Do not edit or delete any existing files. Keep API keys out of prompts and Git commits.
+Finish with a short summary of what is ready and what still needs me.</code></pre></div>
+      <h3 class="mini">Folder layout Claude Code will create</h3>
+      <div class="code-block"><span class="lang-label">Folders</span><button class="copy-btn" type="button">Copy</button><pre><code>project-name/
+  input/        original footage, audio, logos, screenshots
+  references/   brand guide, examples, notes
+  working/      generated project and temporary assets
+  output/       approved final exports</code></pre></div>
+      <h3 class="mini">Repository links</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Tool</th><th>Repository link</th></tr></thead>
+          <tbody>
+            <tr><td>HyperFrames</td><td><a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener"><code>https://github.com/heygen-com/hyperframes</code></a></td></tr>
+            <tr><td>OpenMontage</td><td><a href="https://github.com/OpenMontageInc/OpenMontage" target="_blank" rel="noopener"><code>https://github.com/OpenMontageInc/OpenMontage</code></a></td></tr>
+            <tr><td>Video Shotcraft</td><td><a href="https://github.com/Vincentwei1021/video-shotcraft" target="_blank" rel="noopener"><code>https://github.com/Vincentwei1021/video-shotcraft</code></a></td></tr>
+            <tr><td>FFmpeg Skill</td><td><a href="https://github.com/kajisho5/ffmpeg-skill" target="_blank" rel="noopener"><code>https://github.com/kajisho5/ffmpeg-skill</code></a></td></tr>
+            <tr><td>Remotion Skills</td><td><a href="https://github.com/remotion-dev/skills" target="_blank" rel="noopener"><code>https://github.com/remotion-dev/skills</code></a></td></tr>
+            <tr><td>Animated Shorts</td><td><a href="https://github.com/mromidev/claude-animated-shorts" target="_blank" rel="noopener"><code>https://github.com/mromidev/claude-animated-shorts</code></a></td></tr>
+            <tr><td>Anything2Explainer</td><td><a href="https://github.com/Vincentwei1021/anything2explainer" target="_blank" rel="noopener"><code>https://github.com/Vincentwei1021/anything2explainer</code></a></td></tr>
+            <tr><td>Herk Edit Kit</td><td><a href="https://github.com/nateherkai/herk-edit-kit" target="_blank" rel="noopener"><code>https://github.com/nateherkai/herk-edit-kit</code></a></td></tr>
+            <tr><td>Bang Motion</td><td><a href="https://github.com/bangtutorial/bang-motion" target="_blank" rel="noopener"><code>https://github.com/bangtutorial/bang-motion</code></a></td></tr>
+            <tr><td>Video Talkcraft</td><td><a href="https://github.com/Vincentwei1021/video-talkcraft" target="_blank" rel="noopener"><code>https://github.com/Vincentwei1021/video-talkcraft</code></a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout important">
+        <p class="callout-label">&#128204; Important</p>
+        <p>Copy your original footage into <code class="ui-ref">input</code> and keep a separate backup. Tell Claude Code to write every result to <code class="ui-ref">output</code> so source files are never overwritten. Provider keys belong in the repository's private <code class="ui-ref">.env</code> file.</p>
+      </div>
+      <div class="callout note">
+        <p class="callout-label">&#128221; Note</p>
+        <p>On Windows, Claude Code will use PowerShell. Some tools are tested best on macOS or Linux, and Anything2Explainer lists full Windows rendering as not yet verified. Ask Claude Code to flag any platform limits it finds in the README.</p>
+      </div>
+    </section>
+
+    <!-- Step 3 -->
+    <section class="step" id="step-3">
+      <div class="step-head"><span class="step-num">3</span><h2 class="step-title">Have Claude Code install the skill</h2></div>
+      <p class="step-lede">Give Claude Code the repository link and let it run the install.</p>
+      <ol class="substeps">
+        <li>In the same Claude Code session, paste the install prompt below with your repository link filled in.</li>
+        <li>Check the commands it shows you against the table, then approve them.</li>
+        <li>Restart Claude Code if it asks, then confirm the new skill appears in the list it gives you.</li>
+        <li>For footage edits, open Claude Code in the folder that holds copies of your footage, not the repository folder.</li>
+      </ol>
+      <div class="code-block prompt"><span class="lang-label">Prompt</span><button class="copy-btn" type="button">Copy</button><pre><code>Install the skill from [repo link] using the install method in its README. Show me the exact commands before you run them. When it is done, list the skills you can see and confirm the new one is there.</code></pre></div>
+      <h3 class="mini">What Claude Code will usually run</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Tool</th><th>Install</th></tr></thead>
+          <tbody>
+            <tr><td>HyperFrames</td><td><code>npx skills add heygen-com/hyperframes</code></td></tr>
+            <tr><td>OpenMontage</td><td><code>git clone https://github.com/OpenMontageInc/OpenMontage.git</code>, then <code>cd OpenMontage</code> and <code>make setup</code></td></tr>
+            <tr><td>Video Shotcraft</td><td><code>npx skills add Vincentwei1021/video-shotcraft</code></td></tr>
+            <tr><td>FFmpeg Skill</td><td><code>npx ffmpeg-skill setup</code>, then <code>npx ffmpeg-skill doctor</code></td></tr>
+            <tr><td>Remotion Skills</td><td><code>npx skills add remotion-dev/skills</code></td></tr>
+            <tr><td>Animated Shorts</td><td>Clone into <code>~/.claude/skills/cartoon-3d-short/</code> and follow its README</td></tr>
+            <tr><td>Anything2Explainer</td><td>Clone the repo, then link it into <code>~/.claude/skills/</code> as its README describes</td></tr>
+            <tr><td>Herk Edit Kit</td><td>Clone the repo, then <code>npm ci</code> and <code>npm run setup</code></td></tr>
+            <tr><td>Bang Motion</td><td><code>/plugin marketplace add bangtutorial/bang-motion</code>, then <code>/plugin install bang-motion@bang-motion</code></td></tr>
+            <tr><td>Video Talkcraft</td><td><code>npx skills add Vincentwei1021/video-talkcraft</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout note">
+        <p class="callout-label">&#128221; Note</p>
+        <p>Claude Code reads the current README before installing, so its commands can differ from this table when a repository changes. Trust the README version.</p>
+      </div>
+    </section>
+
+    <!-- Step 4 -->
+    <section class="step" id="step-4">
+      <div class="step-head"><span class="step-num">4</span><h2 class="step-title">Brief Claude and approve the plan</h2></div>
+      <p class="step-lede">Nothing gets built until you approve the script and storyboard.</p>
+      <ol class="substeps">
+        <li>Gather the video length, platform, aspect ratio, audience, single message, brand assets and any script or URL.</li>
+        <li>Paste the prompt below into Claude Code with your details filled in.</li>
+        <li>Review the script, storyboard, asset list and any external costs it shows you.</li>
+        <li>Fix anything inaccurate, then reply with your approval.</li>
+      </ol>
+      <div class="code-block prompt"><span class="lang-label">Prompt</span><button class="copy-btn" type="button">Copy</button><pre><code>I want to create a [duration] video for [platform] in [aspect ratio]. The audience is [audience]. The single message is [message]. Use only the brand assets, screenshots, copy and claims I provide. Do not invent features, statistics or UI. Do not generate assets, render or overwrite any files yet. First show me the script, storyboard, asset list, dependencies and any external costs. Wait for my approval.</code></pre></div>
+      <div class="callout tip">
+        <p class="callout-label">&#128161; Tip</p>
+        <p>For voiceover videos, lock the script before the voice is generated. Later script edits mean retiming the whole video.</p>
+      </div>
+    </section>
+
+    <!-- Step 5 -->
+    <section class="step" id="step-5">
+      <div class="step-head"><span class="step-num">5</span><h2 class="step-title">Preview, revise and render</h2></div>
+      <p class="step-lede">Check a short pilot before you commit to the full render.</p>
+      <ol class="substeps">
+        <li>Ask Claude to build a short pilot of about 30 seconds first.</li>
+        <li>Preview it at the target aspect ratio, including on a phone-sized screen.</li>
+        <li>Run the lint or check step the installed skill recommends.</li>
+        <li>Render the full MP4 into your <code class="ui-ref">output</code> folder.</li>
+        <li>Request fixes one at a time using the prompt below, so approved scenes stay untouched.</li>
+      </ol>
+      <div class="code-block prompt"><span class="lang-label">Prompt</span><button class="copy-btn" type="button">Copy</button><pre><code>Keep the approved structure and visual direction. Change only [specific issue]. Do not redesign unrelated scenes. Preview the affected section and tell me what changed.</code></pre></div>
+    </section>
+
+    <!-- Step 6 -->
+    <section class="step" id="step-6">
+      <div class="step-head"><span class="step-num">6</span><h2 class="step-title">Final check before publishing</h2></div>
+      <p class="step-lede">Watch the full export yourself. Automated checks do not replace it.</p>
+      <div class="checklist" id="checklist">
+        <div class="checklist-item" data-key="c1"><span class="checklist-box"></span><span class="checklist-text">The opening seconds make the topic or benefit clear.</span></div>
+        <div class="checklist-item" data-key="c2"><span class="checklist-box"></span><span class="checklist-text">Facts, figures, names and product claims are verified.</span></div>
+        <div class="checklist-item" data-key="c3"><span class="checklist-box"></span><span class="checklist-text">Captions match the audio and stay readable on a phone.</span></div>
+        <div class="checklist-item" data-key="c4"><span class="checklist-box"></span><span class="checklist-text">Text sits inside platform-safe areas.</span></div>
+        <div class="checklist-item" data-key="c5"><span class="checklist-box"></span><span class="checklist-text">Voice and music are balanced, with no clipping or sync drift.</span></div>
+        <div class="checklist-item" data-key="c6"><span class="checklist-box"></span><span class="checklist-text">The file has the right aspect ratio, size, frame rate and duration.</span></div>
+        <div class="checklist-item" data-key="c7"><span class="checklist-box"></span><span class="checklist-text">Original footage is unchanged and the project reopens for edits.</span></div>
+        <div class="checklist-item" data-key="c8"><span class="checklist-box"></span><span class="checklist-text">Footage, music, fonts, logos and tool licenses are cleared for your use.</span></div>
+      </div>
+      <div class="callout warning">
+        <p class="callout-label">&#9888;&#65039; Warning</p>
+        <p>Check each LICENSE file before commercial use. Anything2Explainer lists PolyForm Noncommercial, OpenMontage lists AGPL-3.0, and Remotion has its own licensing terms.</p>
+      </div>
+    </section>
+
+    <!-- Help -->
+    <section id="help" class="step">
+      <p class="eyebrow section-eyebrow">TROUBLESHOOTING</p>
+      <h2 class="section-title" style="margin-top:0">When something breaks</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><td>Claude cannot find the skill</td><td>Check it sits in the right skills folder, restart the agent, then ask it to list the skills it can see.</td></tr>
+            <tr><td>Command not found</td><td>Install the missing tool, reopen the terminal and run the version check again.</td></tr>
+            <tr><td>Render fails or hangs</td><td>Check the Node version, free disk space and FFmpeg. Try the smallest demo project first.</td></tr>
+            <tr><td>Claude invents a feature or screen</td><td>Stop the build, supply the real screenshot or copy, and rebuild only that section.</td></tr>
+            <tr><td>Result looks like a slideshow</td><td>Ask for continuous camera movement and persistent scene elements, or try Bang Motion or Video Talkcraft.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="eyebrow section-eyebrow" style="margin-top:48px">FAQS</p>
+      <div class="faq">
+        <h3>Which tool should I try first?</h3>
+        <p>Use FFmpeg Skill if you already have footage. Start with HyperFrames if you are building visuals from scratch.</p>
+      </div>
+      <div class="faq">
+        <h3>Are these tools free?</h3>
+        <p>The repositories are free to download. Optional voice, image, video and stock-media services can add costs, so ask Claude to list them before it runs anything.</p>
+      </div>
+
+      <p class="eyebrow section-eyebrow" style="margin-top:48px">VERSION HISTORY</p>
+      <div class="callout note" style="margin-top:12px">
+        <p>v1.0, 7 December 2026. Condensed from the full Claude Video Skills SOP Playbook.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <span class="wordmark">AI Savvy Founders<span class="dot">.</span></span>
+  <p>Built in Dubai &middot; For founders worldwide</p>
+  <p>&copy; 2026</p>
+</footer>
+
+<script>
+(function () {
+  // Copy buttons
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.parentElement.querySelector('code').innerText;
+      var done = function () {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta); done();
+      }
+    });
+  });
+
+  // Checklist toggle with sessionStorage
+  var KEY = 'sop-video-skills-checklist';
+  var saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem(KEY) || '{}'); } catch (e) {}
+  document.querySelectorAll('.checklist-item').forEach(function (item) {
+    var k = item.getAttribute('data-key');
+    if (saved[k]) item.classList.add('checked');
+    item.addEventListener('click', function () {
+      item.classList.toggle('checked');
+      saved[k] = item.classList.contains('checked');
+      try { sessionStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+
+  // Active TOC tracking
+  var links = {};
+  document.querySelectorAll('.toc a').forEach(function (a) { links[a.getAttribute('data-step')] = a; });
+  var sections = document.querySelectorAll('.step[id]');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          Object.keys(links).forEach(function (k) { links[k].classList.remove('active'); });
+          if (links[en.target.id]) links[en.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
+    sections.forEach(function (s) { io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
