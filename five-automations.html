@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5 Weekly AI Automations With Claude Schedules: Setup SOP | AI Savvy Founders</title>
+<meta name="description" content="Step-by-step SOP to set up four Claude Schedules and one Claude Project: lead response monitor, weekly content intelligence, weekly performance report, client onboarding assistant and customer feedback analyser. Copy-paste prompts included.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="AI Savvy Founders">
+<meta property="og:type" content="article">
+<meta property="og:title" content="5 Weekly AI Automations With Claude Schedules: Setup SOP">
+<meta property="og:description" content="Four Claude Schedules and one Claude Project that handle lead replies, content research, reporting, client onboarding and customer feedback. Copy-paste prompts included.">
+<meta property="og:site_name" content="AI Savvy Founders">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="5 Weekly AI Automations With Claude Schedules: Setup SOP">
+<meta name="twitter:description" content="Set up once. Claude handles the repetitive work every week on your own tools.">
+<meta name="theme-color" content="#FFF9F1">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "5 Weekly AI Automations With Claude Schedules: Setup SOP",
+      "description": "Step-by-step SOP to set up four Claude Schedules and one Claude Project that handle lead replies, content research, business reporting, client onboarding and customer feedback.",
+      "dateModified": "2026-12-09",
+      "datePublished": "2026-12-09",
+      "inLanguage": "en",
+      "author": { "@type": "Organization", "name": "AI Savvy Founders", "url": "https://aisavvyfounders.com" },
+      "publisher": { "@type": "Organization", "name": "AI Savvy Founders", "url": "https://aisavvyfounders.com" }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to set up five weekly AI automations with Claude Schedules and a Claude Project",
+      "totalTime": "PT1H30M",
+      "tool": [
+        { "@type": "HowToTool", "name": "Claude with Scheduled tasks and Projects" },
+        { "@type": "HowToTool", "name": "Gmail connector" },
+        { "@type": "HowToTool", "name": "CRM connector" },
+        { "@type": "HowToTool", "name": "Apify" },
+        { "@type": "HowToTool", "name": "Composio" },
+        { "@type": "HowToTool", "name": "Task manager" }
+      ],
+      "step": [
+        { "@type": "HowToStep", "name": "Connect your tools", "text": "Connect Gmail, Google Calendar, Google Drive, your CRM, Apify, Composio and your task manager to Claude, then test each one." },
+        { "@type": "HowToStep", "name": "Fill in your business context", "text": "Write down your business name, offer, ideal client, tone of voice, booking link, CRM, task manager and report location so you can paste them into each prompt." },
+        { "@type": "HowToStep", "name": "Build the lead response monitor", "text": "Create a Claude Schedule that runs every 2 hours, finds leads waiting for a reply, drafts personalised replies and flags high-intent prospects." },
+        { "@type": "HowToStep", "name": "Build the weekly content intelligence schedule", "text": "Create a Claude Schedule that runs every Monday at 7am and delivers trends, competitor moves, audience questions and 10 content ideas with hooks." },
+        { "@type": "HowToStep", "name": "Build the weekly business performance report", "text": "Create a Claude Schedule that runs every Monday at 8am, pulls sales, CRM and marketing data and sends a report with recommended actions." },
+        { "@type": "HowToStep", "name": "Build the new client onboarding assistant as a Claude Project", "text": "Create a Claude Project with onboarding instructions and templates, then upload each signed contract to start the onboarding workflow." },
+        { "@type": "HowToStep", "name": "Build the customer feedback analyser", "text": "Create a Claude Schedule that runs every Friday at 3pm, collects feedback from emails, reviews and forms and suggests improvements." },
+        { "@type": "HowToStep", "name": "Test, tune and go live", "text": "Run each automation once, compare it with real data, adjust the prompt and review the outputs daily for the first two weeks." }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between a Claude Schedule and a Claude Project?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A Claude Schedule runs a saved prompt on a clock, for example every 2 hours or every Monday at 7am. A Claude Project is a workspace with standing instructions and files that you open when an event happens, such as a signed contract." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is the client onboarding assistant a Project and not a Schedule?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A signed contract arrives at no fixed time, so a clock-based schedule cannot catch it. A Project that you open when the contract lands, with the contract attached, fits the job." }
+        },
+        {
+          "@type": "Question",
+          "name": "Will these automations email my clients or leads without my approval?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Every prompt in this SOP creates Gmail drafts, documents and tasks only. The one email that sends is the weekly performance report, and it goes to your own address only." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use a different CRM or task manager?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Any CRM or task manager that has a Claude connector, or that is available through Composio, works. Replace the tool names in the square brackets of each prompt." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does each scheduled run remember the previous one?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Each scheduled run starts fresh, so every prompt in this SOP carries its own business context and its own rules." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+:root {
+  --fg: #271512;
+  --bg: #FFF9F1;
+  --terracotta: #7A1F2B;
+  --card: #FFF7EF;
+  --muted: #F3E9DF;
+  --secondary: #F8E8DC;
+  --accent: #FCDECD;
+  --border: #E8DBD1;
+  --ring: #CA8E79;
+  --primary: #3A211D;
+  --muted-fg: #6D5851;
+  --amber: #D4922A;
+  --amber-bg: #FFF3E0;
+
+  --font-display: 'Newsreader', serif;
+  --font-body: 'Manrope', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px;
+  --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px;
+
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 20px; --radius-xl: 28px; --radius-pill: 999px;
+
+  --sh-sm: 0 1px 2px rgba(39,21,18,0.04);
+  --sh-md: 0 2px 8px rgba(39,21,18,0.06);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+a { color: var(--terracotta); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+.skip-link {
+  position: absolute; left: -9999px; top: 8px;
+  background: var(--primary); color: var(--bg);
+  padding: var(--sp-2) var(--sp-4); border-radius: var(--radius-pill); z-index: 200;
+  font-weight: 500; font-size: 13px;
+}
+.skip-link:focus { left: var(--sp-4); }
+
+.icon { width: 1em; height: 1em; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+/* ---------- Header ---------- */
+.header {
+  position: sticky; top: 0; z-index: 100; height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--sp-8);
+  background: var(--bg); border-bottom: 1px solid var(--border);
+}
+.header-wordmark {
+  display: flex; align-items: center; gap: 0.28em;
+  font-family: var(--font-display); font-weight: 500; font-size: 19px;
+}
+.header-wordmark:hover { text-decoration: none; }
+.header-wordmark .wm-brand { color: var(--terracotta); }
+.header-wordmark .wm-suffix { color: var(--fg); }
+.eyebrow {
+  font-family: var(--font-body); font-weight: 500; font-size: 12px; line-height: 1.4;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--terracotta);
+}
+.eyebrow--dark { color: var(--ring); }
+.header-doctype { color: var(--terracotta); }
+
+/* ---------- Hero ---------- */
+.hero { background: var(--muted); padding: var(--sp-9) var(--sp-8) var(--sp-8); border-bottom: 1px solid var(--border); }
+.hero-inner { max-width: 1068px; margin: 0 auto; }
+.hero .eyebrow { margin-bottom: var(--sp-3); }
+.hero-title {
+  font-family: var(--font-display); font-weight: 400; line-height: 1.08;
+  font-size: clamp(32px, 5vw, 64px); max-width: 16ch; margin-bottom: var(--sp-4);
+}
+.hero-title em { font-style: italic; }
+.hero-subtitle { font-size: 20px; font-weight: 400; line-height: 1.5; max-width: 62ch; margin-bottom: var(--sp-5); }
+.hero-meta { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); font-size: 14px; font-weight: 400; color: var(--muted-fg); }
+.hero-meta span { display: inline-flex; align-items: center; gap: var(--sp-2); }
+
+/* ---------- Layout ---------- */
+.page-layout {
+  max-width: 1196px; margin: 0 auto;
+  padding: var(--sp-8) var(--sp-8) var(--sp-9);
+  display: grid; grid-template-columns: 240px minmax(0, 780px); gap: var(--sp-7);
+  justify-content: center;
+}
+.content { min-width: 0; }
+
+/* ---------- TOC ---------- */
+.toc {
+  position: sticky; top: 80px; align-self: start;
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: var(--sp-5); max-height: calc(100vh - 104px); overflow-y: auto;
+}
+.toc .eyebrow { margin-bottom: var(--sp-3); }
+.toc ol { list-style: none; }
+.toc a {
+  display: flex; gap: 10px; padding: 7px 0 7px 12px; border-left: 2px solid var(--border);
+  color: var(--muted-fg); font-size: 14px; font-weight: 400; line-height: 1.4;
+}
+.toc a:hover { text-decoration: none; color: var(--fg); }
+.toc a.active { border-left-color: var(--terracotta); color: var(--fg); }
+.toc .toc-num { font-family: var(--font-display); font-weight: 500; color: var(--terracotta); min-width: 18px; font-variant-numeric: tabular-nums; }
+
+/* ---------- Sections and steps ---------- */
+.section, .step { padding-top: var(--sp-8); }
+.content > :first-child { padding-top: 0; }
+
+.step-head, .section-head { border-top: 1px solid var(--fg); padding-top: var(--sp-5); margin-bottom: var(--sp-5); }
+.step-head { display: flex; gap: var(--sp-5); align-items: flex-start; }
+.step-num {
+  font-family: var(--font-display); font-weight: 500; font-size: 64px; line-height: 0.95;
+  color: var(--terracotta); font-variant-numeric: tabular-nums; min-width: 78px;
+}
+.step-head .eyebrow, .section-head .eyebrow { margin-bottom: var(--sp-2); }
+h2.step-title, h2.section-title {
+  font-family: var(--font-display); font-weight: 400; line-height: 1.15;
+  font-size: clamp(26px, 3.6vw, 38px);
+}
+h2.step-title em, h2.section-title em { font-style: italic; }
+.step-lede { font-size: 18px; font-weight: 400; line-height: 1.55; margin-bottom: var(--sp-4); }
+h3.sub-title { font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1.3; margin: var(--sp-6) 0 var(--sp-3); }
+h3.sub-title em { font-style: italic; }
+.content p { margin-bottom: var(--sp-4); }
+.content strong { font-weight: 500; }
+
+/* ---------- Action lists (a, b, c) ---------- */
+.actions { list-style: none; counter-reset: act; margin: var(--sp-4) 0 var(--sp-5); }
+.actions > li {
+  counter-increment: act; position: relative;
+  padding: var(--sp-4) 0 var(--sp-4) 44px; border-bottom: 1px solid var(--border);
+}
+.actions > li:last-child { border-bottom: none; }
+.actions > li::before {
+  content: counter(act, lower-alpha); position: absolute; left: 0; top: 14px;
+  font-family: var(--font-display); font-weight: 500; font-size: 22px; color: var(--terracotta); width: 30px;
+}
+.act-title { display: block; font-weight: 500; margin-bottom: 2px; }
+.actions p { margin-bottom: var(--sp-2); }
+.actions ul, .plain-list { margin: var(--sp-2) 0 var(--sp-2) 20px; }
+.actions li li, .plain-list li { padding: 2px 0; }
+.plain-list { margin-left: 20px; margin-bottom: var(--sp-4); }
+
+/* ---------- Tags ---------- */
+.tag-row { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: var(--sp-3) 0 var(--sp-5); }
+.tag-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--secondary); color: var(--fg); border-radius: var(--radius-pill);
+  padding: var(--sp-1) var(--sp-4); font-family: var(--font-body); font-weight: 400; font-size: 12px; line-height: 1.6;
+}
+.tag-pill--dark { background: var(--primary); color: var(--bg); }
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: var(--sp-5); box-shadow: var(--sh-sm); margin: var(--sp-5) 0;
+}
+.card .eyebrow { margin-bottom: var(--sp-2); }
+.card p:last-child { margin-bottom: 0; }
+
+.auto-list { display: grid; gap: var(--sp-4); margin: var(--sp-5) 0; }
+.auto-card {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--sp-4);
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: var(--sp-5); color: var(--fg); transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.auto-card:hover { border-color: var(--ring); box-shadow: var(--sh-md); text-decoration: none; }
+.auto-num { font-family: var(--font-display); font-weight: 500; font-size: 48px; line-height: 1; color: var(--terracotta); font-variant-numeric: tabular-nums; }
+.auto-title { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 24px; line-height: 1.3; margin-bottom: var(--sp-2); }
+.auto-body { font-size: 16px; margin-bottom: var(--sp-3); }
+.auto-card .tag-row { margin: 0; }
+
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); margin: var(--sp-5) 0; }
+.facts .card { margin: 0; }
+
+/* ---------- Settings list ---------- */
+.settings { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md); margin: var(--sp-4) 0 var(--sp-5); }
+.settings dl { display: grid; grid-template-columns: 150px minmax(0, 1fr); }
+.settings dt, .settings dd { padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.settings dt { font-weight: 500; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-fg); padding-top: 15px; }
+.settings dd { font-size: 16px; }
+.settings dt:nth-last-of-type(1), .settings dd:last-of-type { border-bottom: none; }
+
+/* ---------- Code and prompt blocks ---------- */
+.code-block { background: var(--primary); color: var(--muted); border-radius: var(--radius-md); margin: var(--sp-4) 0 var(--sp-5); overflow: hidden; }
+.code-head {
+  display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3);
+  padding: 10px 14px 10px 24px; border-bottom: 1px solid rgba(255,249,241,0.12);
+}
+.lang-label { font-family: var(--font-body); font-size: 11px; font-weight: 500; color: var(--ring); text-transform: uppercase; letter-spacing: 0.08em; }
+.copy-btn {
+  background: transparent; color: var(--bg); border: 1px solid rgba(255,249,241,0.3); border-radius: var(--radius-pill);
+  padding: 6px 16px; font-family: var(--font-body); font-weight: 500; font-size: 12px; letter-spacing: 0.02em; cursor: pointer; min-height: 32px;
+}
+.copy-btn:hover { background: rgba(255,249,241,0.08); }
+.code-block pre { margin: 0; padding: var(--sp-5); overflow-x: auto; }
+.code-block code { display: block; font-family: var(--font-mono); font-size: 14px; line-height: 1.65; color: var(--muted); white-space: pre; }
+.code-block--prompt code { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.ui-ref {
+  display: inline; background: var(--secondary); padding: 2px 8px; border-radius: 6px;
+  font-family: var(--font-mono); font-size: 13px; color: var(--fg); white-space: nowrap;
+}
+
+/* ---------- Links ---------- */
+.link-block {
+  display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px 20px; margin: 12px 0; color: var(--fg); transition: border-color 0.2s;
+}
+.link-block:hover { border-color: var(--ring); text-decoration: none; }
+.link-block .link-url { font-family: var(--font-mono); font-size: 14px; color: var(--terracotta); word-break: break-all; }
+.link-block .link-label { font-weight: 500; font-size: 13px; }
+.link-block .icon { color: var(--terracotta); font-size: 20px; }
+
+/* ---------- Callouts ---------- */
+.callout {
+  display: flex; gap: var(--sp-4); border-left: 3px solid var(--terracotta); background: var(--accent);
+  border-radius: 0 12px 12px 0; padding: 20px 24px; margin: 24px 0;
+}
+.callout .icon { font-size: 20px; margin-top: 2px; color: var(--terracotta); }
+.callout-body { min-width: 0; }
+.callout-label { font-weight: 500; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; color: var(--muted-fg); }
+.callout p { margin-bottom: var(--sp-2); font-size: 16px; }
+.callout p:last-child { margin-bottom: 0; }
+.callout--warning { border-left-color: var(--amber); background: var(--amber-bg); }
+.callout--warning .icon { color: var(--amber); }
+.callout--important { background: var(--secondary); }
+.callout--note { border-left-color: var(--ring); background: var(--card); }
+.callout--note .icon { color: var(--ring); }
+
+/* ---------- Tables ---------- */
+.table-wrap { overflow-x: auto; margin: 24px 0; -webkit-overflow-scrolling: touch; }
+.data-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px; }
+.data-table th {
+  text-align: left; font-weight: 500; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted-fg); padding: 12px 16px; border-bottom: 2px solid var(--border); white-space: nowrap;
+}
+.data-table td { padding: 14px 16px; border-bottom: 1px solid var(--border); font-weight: 300; vertical-align: top; }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table td:first-child { font-weight: 500; }
+
+/* ---------- Checklist ---------- */
+.checklist { margin: var(--sp-4) 0 var(--sp-5); }
+.checklist-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+.checklist-item:last-child { border-bottom: none; }
+.cl-input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.checklist-box {
+  width: 22px; height: 22px; border: 2px solid var(--ring); border-radius: 6px; flex-shrink: 0; margin-top: 3px;
+  transition: all 0.15s; position: relative; background: var(--bg);
+}
+.cl-input:checked + .checklist-box { background: var(--terracotta); border-color: var(--terracotta); }
+.cl-input:checked + .checklist-box::after {
+  content: ''; position: absolute; left: 6px; top: 2px; width: 5px; height: 10px;
+  border: solid var(--bg); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.cl-input:focus-visible + .checklist-box { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+/* ---------- Buttons ---------- */
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-5); }
+.btn-primary, .btn-cream {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  border: none; border-radius: var(--radius-pill); padding: var(--sp-3) var(--sp-6);
+  font-family: var(--font-body); font-weight: 500; font-size: 13px; letter-spacing: 0.02em; cursor: pointer; transition: opacity 0.2s ease;
+}
+.btn-primary { background: var(--terracotta); color: var(--bg); }
+.btn-cream { background: var(--bg); color: var(--fg); }
+.btn-primary:hover, .btn-cream:hover { opacity: 0.88; text-decoration: none; }
+
+/* ---------- FAQ ---------- */
+.faq-item { padding: var(--sp-4) 0; border-bottom: 1px solid var(--border); }
+.faq-item:last-child { border-bottom: none; }
+.faq-item h3 { font-family: var(--font-display); font-weight: 400; font-size: 22px; line-height: 1.3; margin-bottom: var(--sp-2); }
+.faq-item p { margin-bottom: 0; }
+
+/* ---------- CTA ---------- */
+.cta { background: var(--primary); color: var(--bg); border-radius: var(--radius-xl); padding: var(--sp-7); margin-top: var(--sp-8); }
+.cta h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.15; color: var(--bg); margin: var(--sp-3) 0 var(--sp-4); }
+.cta h2 em { font-style: italic; }
+.cta p { color: var(--muted); margin-bottom: 0; }
+
+/* ---------- Footer ---------- */
+.footer { border-top: 1px solid var(--border); padding: var(--sp-7) var(--sp-8); text-align: left; max-width: 1196px; margin: 0 auto; }
+.footer .header-wordmark { margin-bottom: var(--sp-2); }
+.footer-caption { font-size: 12px; font-weight: 400; color: var(--muted-fg); line-height: 1.5; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .page-layout { grid-template-columns: minmax(0, 1fr); padding: var(--sp-7) var(--sp-6) var(--sp-8); gap: var(--sp-6); }
+  .toc { position: static; max-height: none; }
+  .hero { padding: var(--sp-8) var(--sp-6) var(--sp-7); }
+  .header { padding: 0 var(--sp-6); }
+  .footer { padding: var(--sp-7) var(--sp-6); }
+}
+@media (max-width: 768px) {
+  .header { padding: 0 var(--sp-4); }
+  .header-doctype { display: none; }
+  .hero { padding: var(--sp-7) var(--sp-4) var(--sp-6); }
+  .hero-meta { flex-direction: column; gap: var(--sp-2); }
+  .hero-subtitle { font-size: 18px; }
+  .page-layout { padding: var(--sp-6) var(--sp-5) var(--sp-8); }
+  .step-num { font-size: 40px; min-width: 48px; }
+  .step-head { gap: var(--sp-4); }
+  .facts { grid-template-columns: minmax(0, 1fr); }
+  .settings dl { grid-template-columns: minmax(0, 1fr); }
+  .settings dt { border-bottom: none; padding-bottom: 0; }
+  .cta { padding: var(--sp-6) var(--sp-5); }
+  .footer { padding: var(--sp-6) var(--sp-5); }
+  .auto-card { grid-template-columns: 44px minmax(0, 1fr); padding: var(--sp-4); }
+  .auto-num { font-size: 36px; }
+}
+@media (max-width: 480px) {
+  .header-wordmark { font-size: 15px; }
+  .hero { padding: var(--sp-6) var(--sp-3) var(--sp-5); }
+  .hero-title { font-size: 26px; }
+  .hero-subtitle { font-size: 16px; }
+  body { font-size: 16px; }
+  .page-layout { padding: var(--sp-5) var(--sp-4) var(--sp-7); }
+  .actions > li { padding-left: 36px; }
+  .code-block code { font-size: 13px; }
+  .code-block pre { padding: var(--sp-4); }
+  .code-head { padding-left: var(--sp-4); }
+  .callout { padding: 16px; gap: var(--sp-3); }
+  .footer { text-align: center; }
+  .footer .header-wordmark { justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 3h6l-1 7 3 3v2H7v-2l3-3-1-7z"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 12l10 5 10-5"/><path d="M2 17l10 5 10-5"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v4"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="header">
+  <a class="header-wordmark" href="#top" aria-label="AI Savvy Founders"><span class="wm-brand">AI Savvy</span><span class="wm-suffix">Founders</span></a>
+  <span class="eyebrow header-doctype">SOP</span>
+</header>
+
+<section class="hero" id="top" aria-labelledby="page-title">
+  <div class="hero-inner">
+    <p class="eyebrow">Standard Operating Procedure</p>
+    <h1 class="hero-title" id="page-title">Five weekly automations, <em>built</em> once.</h1>
+    <p class="hero-subtitle">Four Claude Schedules and one Claude Project that handle lead replies, content research, business reporting, client onboarding and customer feedback on your own tools.</p>
+    <div class="hero-meta">
+      <span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Setup time: about 90 minutes</span>
+      <span><svg class="icon" aria-hidden="true"><use href="#i-gauge"/></svg>Level: Intermediate</span>
+      <span><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Updated: 9 December 2026</span>
+    </div>
+  </div>
+</section>
+
+<div class="page-layout">
+
+  <nav class="toc" aria-label="Table of contents">
+    <p class="eyebrow">In this SOP</p>
+    <ol>
+      <li><a href="#overview"><span class="toc-num">&#8226;</span><span>Overview</span></a></li>
+      <li><a href="#step-1"><span class="toc-num">1</span><span>Connect your tools</span></a></li>
+      <li><a href="#step-2"><span class="toc-num">2</span><span>Fill in your business context</span></a></li>
+      <li><a href="#step-3"><span class="toc-num">3</span><span>Automation 1: Lead response monitor</span></a></li>
+      <li><a href="#step-4"><span class="toc-num">4</span><span>Automation 2: Content intelligence</span></a></li>
+      <li><a href="#step-5"><span class="toc-num">5</span><span>Automation 3: Performance report</span></a></li>
+      <li><a href="#step-6"><span class="toc-num">6</span><span>Automation 4: Client onboarding Project</span></a></li>
+      <li><a href="#step-7"><span class="toc-num">7</span><span>Automation 5: Feedback analyser</span></a></li>
+      <li><a href="#step-8"><span class="toc-num">8</span><span>Test, tune and go live</span></a></li>
+      <li><a href="#troubleshooting"><span class="toc-num">&#8226;</span><span>Troubleshooting</span></a></li>
+      <li><a href="#faq"><span class="toc-num">&#8226;</span><span>FAQ</span></a></li>
+    </ol>
+  </nav>
+
+  <main class="content" id="main">
+
+    <!-- ================= OVERVIEW ================= -->
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="section-head">
+        <p class="eyebrow">Overview</p>
+        <h2 class="section-title" id="overview-title">What you are <em>setting up</em></h2>
+      </div>
+
+      <p class="step-lede">This SOP puts five recurring jobs on autopilot. Each one reads from your connected apps, does the thinking, and leaves a draft, a document or a task for you to act on.</p>
+
+      <div class="callout callout--tip">
+        <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg>
+        <div class="callout-body">
+          <p class="callout-label">Quick answer</p>
+          <p>Automations 1, 2, 3 and 5 are Claude Schedules. You paste a prompt, pick a time, and Claude runs it on your connected tools. Automation 4 is a Claude Project, because a signed contract arrives at no fixed time.</p>
+        </div>
+      </div>
+
+      <div class="facts">
+        <div class="card">
+          <p class="eyebrow">Who this is for</p>
+          <p>Founders and small teams who already use Gmail, a CRM and a task manager and want the repetitive work handled each week.</p>
+        </div>
+        <div class="card">
+          <p class="eyebrow">Tools needed</p>
+          <p>A Claude plan with Scheduled tasks and Projects, Gmail, Google Drive or Notion, a CRM, an Apify account, a Composio account and a task manager.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-title">The five <em>automations</em></h3>
+      <div class="auto-list">
+        <a class="auto-card" href="#step-3">
+          <span class="auto-num">01</span>
+          <div>
+            <h4 class="auto-title">Lead response monitor</h4>
+            <p class="auto-body">Finds new enquiries, spots leads waiting for a reply, drafts personalised responses and flags high-intent prospects.</p>
+            <div class="tag-row"><span class="tag-pill"><svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg>Claude Schedule</span><span class="tag-pill">Every 2 hours</span></div>
+          </div>
+        </a>
+        <a class="auto-card" href="#step-4">
+          <span class="auto-num">02</span>
+          <div>
+            <h4 class="auto-title">Weekly content intelligence</h4>
+            <p class="auto-body">Researches industry trends, monitors competitors, collects audience questions and delivers 10 content ideas with ready-to-use hooks.</p>
+            <div class="tag-row"><span class="tag-pill"><svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg>Claude Schedule</span><span class="tag-pill">Every Monday, 7am</span></div>
+          </div>
+        </a>
+        <a class="auto-card" href="#step-5">
+          <span class="auto-num">03</span>
+          <div>
+            <h4 class="auto-title">Weekly business performance report</h4>
+            <p class="auto-body">Pulls sales, CRM and marketing data, tracks revenue, leads, conversions and bottlenecks, then sends a report with recommended actions.</p>
+            <div class="tag-row"><span class="tag-pill"><svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg>Claude Schedule</span><span class="tag-pill">Every Monday, 8am</span></div>
+          </div>
+        </a>
+        <a class="auto-card" href="#step-6">
+          <span class="auto-num">04</span>
+          <div>
+            <h4 class="auto-title">New client onboarding assistant</h4>
+            <p class="auto-body">Turns a signed contract into an onboarding workflow: client folders, a welcome email, organised documents and project tasks.</p>
+            <div class="tag-row"><span class="tag-pill tag-pill--dark"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Claude Project</span><span class="tag-pill">Whenever a contract is signed</span></div>
+          </div>
+        </a>
+        <a class="auto-card" href="#step-7">
+          <span class="auto-num">05</span>
+          <div>
+            <h4 class="auto-title">Customer feedback analyser</h4>
+            <p class="auto-body">Collects feedback from emails, reviews and forms, finds recurring complaints and frustrations, and suggests improvements.</p>
+            <div class="tag-row"><span class="tag-pill"><svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg>Claude Schedule</span><span class="tag-pill">Every Friday, 3pm</span></div>
+          </div>
+        </a>
+      </div>
+
+      <div class="callout callout--important">
+        <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+        <div class="callout-body">
+          <p class="callout-label">Important</p>
+          <p>Every prompt in this SOP creates drafts, documents and tasks only. Nothing is sent to a client or lead without you. The single email that sends is the weekly report, and it goes to your own address.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STEP 1 ================= -->
+    <section class="step" id="step-1" aria-labelledby="step-1-title">
+      <div class="step-head">
+        <span class="step-num">01</span>
+        <div>
+          <p class="eyebrow">Setup · 20 minutes</p>
+          <h2 class="step-title" id="step-1-title">Connect your <em>tools</em></h2>
+        </div>
+      </div>
+      <p class="step-lede">Schedules can only use what is connected before they run. Connect everything once, then test each connection.</p>
+
+      <ol class="actions">
+        <li>
+          <span class="act-title">Open your connectors in Claude</span>
+          <p>Open Claude, go to Settings and find the Connectors section. Keep it open for the next steps.</p>
+          <a class="link-block" href="https://claude.ai" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span><span class="link-label">Claude</span><br><span class="link-url">claude.ai</span></span></a>
+        </li>
+        <li>
+          <span class="act-title">Connect Gmail</span>
+          <p>Sign in with the inbox that receives your enquiries and client emails. Used by Automations 1, 2, 3, 4 and 5.</p>
+        </li>
+        <li>
+          <span class="act-title">Connect Google Calendar and Google Drive</span>
+          <p>Calendar proposes kickoff times in Automation 4. Drive stores the client folders and reports. If you keep reports in Notion, connect Notion here instead.</p>
+        </li>
+        <li>
+          <span class="act-title">Connect your CRM</span>
+          <ol style="list-style: decimal; margin: 8px 0 8px 20px;">
+            <li>Look for your CRM in the connector list (for example GoHighLevel or HubSpot).</li>
+            <li>If it is not listed, connect it through Composio in the next step.</li>
+          </ol>
+        </li>
+        <li>
+          <span class="act-title">Connect Composio</span>
+          <p>Composio links the apps that have no direct connector: payments, ad platforms, analytics, forms and most task managers.</p>
+          <ol style="list-style: decimal; margin: 8px 0 8px 20px;">
+            <li>Create or open your Composio account.</li>
+            <li>Add the apps you use: payments, ads, analytics, forms and your task manager.</li>
+          </ol>
+          <a class="link-block" href="https://composio.dev" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span><span class="link-label">Composio</span><br><span class="link-url">composio.dev</span></span></a>
+        </li>
+        <li>
+          <span class="act-title">Connect Apify</span>
+          <p>Apify scrapes competitor posts and customer reviews for Automations 2 and 5. Sign in to your Apify account, then add Apify as a connector.</p>
+          <a class="link-block" href="https://apify.com" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span><span class="link-label">Apify</span><br><span class="link-url">apify.com</span></span></a>
+        </li>
+        <li>
+          <span class="act-title">Connect your task manager</span>
+          <p>Use Notion, Asana, ClickUp, Linear, Trello or Monday. Use the direct connector if one exists, or add it through Composio.</p>
+        </li>
+        <li>
+          <span class="act-title">Test every connection</span>
+          <p>Start a normal chat in Claude and send these two requests, one after the other:</p>
+          <div class="code-block code-block--prompt">
+            <div class="code-head"><span class="lang-label">Test prompt</span><button class="copy-btn" type="button" aria-label="Copy test prompt">Copy</button></div>
+            <pre><code>List the subject lines of my 5 most recent Gmail threads.
+Then list the 5 most recent contacts in my CRM and the 5 most recent tasks in my task manager.</code></pre>
+          </div>
+          <p>If anything fails, reconnect that connector before moving on.</p>
+        </li>
+      </ol>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Connector</th><th>What it does here</th><th>Used in</th></tr></thead>
+          <tbody>
+            <tr><td>Gmail</td><td>Reads enquiries and feedback, creates reply drafts, sends the weekly report to you</td><td>1, 2, 3, 4, 5</td></tr>
+            <tr><td>CRM</td><td>New leads, pipeline stages, deal status and notes</td><td>1, 2, 3, 4, 5</td></tr>
+            <tr><td>Apify</td><td>Scrapes competitor posts, community questions and reviews</td><td>2, 5</td></tr>
+            <tr><td>Composio</td><td>Bridges payments, ads, analytics, forms and task managers</td><td>1, 2, 3, 4, 5</td></tr>
+            <tr><td>Task manager</td><td>Receives tasks with owners and due dates</td><td>1, 2, 3, 4, 5</td></tr>
+            <tr><td>Google Drive or Notion</td><td>Stores reports, digests and client folders</td><td>2, 3, 4, 5</td></tr>
+            <tr><td>Google Calendar</td><td>Proposes kickoff call slots</td><td>4</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= STEP 2 ================= -->
+    <section class="step" id="step-2" aria-labelledby="step-2-title">
+      <div class="step-head">
+        <span class="step-num">02</span>
+        <div>
+          <p class="eyebrow">Setup · 10 minutes</p>
+          <h2 class="step-title" id="step-2-title">Fill in your business <em>context</em></h2>
+        </div>
+      </div>
+      <p class="step-lede">Every scheduled run starts fresh and remembers nothing from your chats. Each prompt therefore carries your business details inside it. Write them down once so you can paste them quickly.</p>
+
+      <ol class="actions">
+        <li>
+          <span class="act-title">Open a blank note</span>
+          <p>Use any notes app. Copy the field names from the table below into it.</p>
+        </li>
+        <li>
+          <span class="act-title">Write your answer next to each field</span>
+          <p>Keep every answer to one line.</p>
+        </li>
+        <li>
+          <span class="act-title">Replace the matching square brackets in each prompt</span>
+          <p>When you paste a prompt, swap every <span class="ui-ref">[FIELD NAME]</span> for your answer. Fields that belong to one automation are listed inside that step.</p>
+        </li>
+      </ol>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Field</th><th>What to write</th></tr></thead>
+          <tbody>
+            <tr><td>[BUSINESS NAME]</td><td>Your brand name</td></tr>
+            <tr><td>[WHAT YOU SELL]</td><td>Your core offers in one line</td></tr>
+            <tr><td>[IDEAL CLIENT]</td><td>Who you serve, in one line</td></tr>
+            <tr><td>[TONE OF VOICE]</td><td>Three or four words plus one sentence that sounds like you</td></tr>
+            <tr><td>[BOOKING LINK]</td><td>The link you send to book a call</td></tr>
+            <tr><td>[YOUR EMAIL]</td><td>The address that receives your weekly report</td></tr>
+            <tr><td>[CRM NAME]</td><td>For example GoHighLevel or HubSpot</td></tr>
+            <tr><td>[TASK MANAGER]</td><td>The tool and the project or list where tasks should land</td></tr>
+            <tr><td>[REPORT LOCATION]</td><td>The Google Drive folder or Notion page where reports are saved</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout--tip">
+        <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg>
+        <div class="callout-body">
+          <p class="callout-label">Tip</p>
+          <p>Add two real replies you have written to clients under a heading called TONE EXAMPLES at the bottom of Automation 1 and Automation 5. Drafts start sounding like you from the first run.</p>
+        </div>
+      </div>
+
+      <div class="callout callout--note">
+        <svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>
+        <div class="callout-body">
+          <p class="callout-label">Note</p>
+          <p>Scheduled tasks use the connectors you connected in Step 1. If a task asks for approval during a run, it can stop and wait. Open the task settings and choose automatic approval if your plan offers it. These prompts only read data and create drafts, documents and tasks, so that setting fits them.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STEP 3 ================= -->
+    <section class="step" id="step-3" aria-labelledby="step-3-title">
+      <div class="step-head">
+        <span class="step-num">03</span>
+        <div>
+          <p class="eyebrow">Automation 1 · Claude Schedule</p>
+          <h2 class="step-title" id="step-3-title">Lead response <em>monitor</em></h2>
+        </div>
+      </div>
+      <p class="step-lede">Every 2 hours, Claude finds new enquiries, spots leads still waiting for a reply, drafts a personalised response in your voice and flags the high-intent prospects.</p>
+
+      <div class="settings">
+        <dl>
+          <dt>Task name</dt><dd>Lead Response Monitor</dd>
+          <dt>Frequency</dt><dd>Every 2 hours</dd>
+          <dt>Connectors</dt><dd>Gmail, CRM, task manager</dd>
+          <dt>Leaves behind</dt><dd>Gmail drafts, tasks for high-intent leads, a short summary</dd>
+        </dl>
+      </div>
+
+      <ol class="actions">
+        <li>
+          <span class="act-title">Create a new scheduled task</span>
+          <p>In Claude, open Scheduled tasks and choose the option to create a new one.</p>
+        </li>
+        <li>
+          <span class="act-title">Name it and set the frequency</span>
+          <p>Use the name and frequency from the settings box above. Set the time zone to your own.</p>
+        </li>
+        <li>
+          <span class="act-title">Paste the prompt</span>
+          <p>Copy the prompt below into the task's prompt box.</p>
+          <div class="code-block code-block--prompt">
+            <div class="code-head"><span class="lang-label">Prompt · Lead response monitor</span><button class="copy-btn" type="button" aria-label="Copy prompt for lead response monitor">Copy</button></div>
+            <pre><code>You are the lead response monitor for [BUSINESS NAME]. We sell [WHAT YOU SELL] to [IDEAL CLIENT].
+
+Run this check now.
+
+SOURCES
+1. Gmail: search the inbox for threads from the last 24 hours.
+2. CRM ([CRM NAME]): list new contacts, form submissions, new opportunities and conversations from the last 24 hours that have no reply from us.
+3. Any messaging inbox connected here, such as website chat or Instagram and LinkedIn DMs: include unanswered messages from the last 24 hours.
+
+WHAT COUNTS AS A LEAD
+A new enquiry from a person or company asking about our services, pricing, availability, a quote or a call. Ignore newsletters, receipts, vendor pitches, automated notifications and anything from my own team.
+
+STEPS
+1. Build a list of leads that have waited more than 2 hours for a reply from us.
+2. Skip any lead that already has a Gmail draft or an open task from an earlier run. Check the Gmail label "Lead-Drafted" and the open tasks in [TASK MANAGER] before creating anything.
+3. Score the intent of each remaining lead.
+   High: asks about price, timeline or booking, mentions a deadline, or has written twice.
+   Medium: asks a general question about the service.
+   Low: vague interest with no clear need.
+4. Write a personalised reply as a Gmail DRAFT in the same thread. Never send anything.
+   - Tone: [TONE OF VOICE]
+   - Mention one specific detail from their message.
+   - Answer the question they asked within the first two sentences.
+   - End with one next step and this link: [BOOKING LINK]
+   - Keep it under 120 words. No em dashes.
+5. Apply the Gmail label "Lead-Drafted" to every thread you drafted a reply for.
+6. For each High intent lead, create a task in [TASK MANAGER] titled "Reply today: [lead name]" with today as the due date. Put the lead's message and your suggested next step in the description.
+
+OUTPUT
+Finish with a short summary: how many leads were waiting, how many drafts you created, and the names of the High intent leads with one line on why each is high intent.
+If no leads are waiting, say so in one line and create nothing.
+
+TONE EXAMPLES
+[Paste two real replies you have written to leads]</code></pre>
+          </div>
+        </li>
+        <li>
+          <span class="act-title">Fill in the square brackets</span>
+          <p>Use your Step 2 sheet for every field. This automation has no extra fields.</p>
+        </li>
+        <li>
+          <span class="act-title">Save the task and run it once</span>
+          <p>Run it manually straight away instead of waiting two hours.</p>
+        </li>
+        <li>
+          <span class="act-title">Check the result</span>
+          <ol style="list-style: decimal; margin: 8px 0 8px 20px;">
+            <li>Open Gmail Drafts and confirm each draft sits inside the original thread.</li>
+            <li>Confirm the label "Lead-Drafted" was applied.</li>
+            <li>Confirm each High intent lead has a task due today.</li>
+          </ol>
+        </li>
+      </ol>
+
+      <div class="callout callout--warning">
+        <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+        <div class="callout-body">
+          <p class="callout-label">Warning</p>
+          <p>Keep the line "Never send anything" in the prompt. It is what keeps this automation in draft mode.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STEP 4 ================= -->
+    <section class="step" id="step-4" aria-labelledby="step-4-title">
+      <div class="step-head">
+        <span class="step-num">04</span>
+        <div>
+          <p class="eyebrow">Automation 2 · Claude Schedule</p>
+          <h2 class="step-title" id="step-4-title">Weekly content <em>intelligence</em></h2>
+        </div>
+      </div>
+      <p class="step-lede">Every Monday at 7am, Claude researches industry trends, checks what your competitors posted, gathers the questions your audience asks and hands you 10 content ideas with ready-to-use hooks.</p>
+
+      <div class="settings">
+        <dl>
+          <dt>Task name</dt><dd>Weekly Content Intelligence</dd>
+          <dt>Frequency</dt><dd>Every Monday at 7:00am</dd>
+          <dt>Connectors</dt><dd>Apify, Gmail, CRM, Google Drive or Notion, task manager</dd>
+          <dt>Leaves behind</dt><dd>One document with trends, competitor moves, audience questions and 10 ideas, plus 3 tasks</dd>
+        </dl>
+      </div>
+
+      <ol class="actions">
+        <li>
+          <span class="act-title">Create a new scheduled task</span>
+          <p>Open Scheduled tasks and create a new one.</p>
+        </li>
+        <li>
+          <span class="act-title">Name it and set the frequency</span>
+          <p>Use the settings box above. Set the time zone to your own.</p>
+        </li>
+        <li>
+          <span class="act-title">Paste the prompt</span>
+          <div class="code-block code-block--prompt">
+            <div class="code-head"><span class="lang-label">Prompt · Weekly content intelligence</span><button class="copy-btn" type="button" aria-label="Copy prompt for weekly content intelligence">Copy</button></div>
+            <pre><code>You are the content strategist for [BUSINESS NAME]. We help [IDEAL CLIENT] with [WHAT YOU SELL]. Our voice: [TONE OF VOICE]. Our main platforms: [CONTENT PLATFORMS].
+
+Produce this week's content intelligence report.
+
+RESEARCH
+1. Industry trends: search the web for news and discussions from the last 7 days about [YOUR TOPICS]. Pick the 5 that matter most to [IDEAL CLIENT] and note the source of each.
+2. Competitors: use Apify to pull the latest 10 posts and their engagement from these accounts: [COMPETITOR HANDLES OR URLS]. For each competitor record their top performing post this week, the format, the hook, and the topic they did not cover.
+3. Audience questions: search the last 7 days of my Gmail, CRM notes and any connected social comments or DMs for questions people asked us. Also collect questions from [COMMUNITY SOURCES] using Apify or web search. List the 10 questions that repeat most or sound most urgent, in the audience's own words.
+
+OUTPUT
+Create a document titled "Content Intelligence, week of [Monday's date]" in [REPORT LOCATION] with these sections:
+- This week in one paragraph
+- 5 trends, each with its source and why it matters to our audience
+- Competitor moves and the gap we can own
+- 10 audience questions, worded as they were asked
+- 10 content ideas. For each one give a working title, the format (reel, carousel, post or email), the hook as the first line, the angle, and the audience question it answers.
+
+HOOK RULES
+- Speak to one person in plain language.
+- Open with a specific situation, number or claim.
+- Keep each hook under 15 words.
+- No em dashes and no hype words.
+
+Then create tasks in [TASK MANAGER] for the 3 strongest ideas, due Wednesday, with the hook in the description.
+
+If a source cannot be reached, name it and continue with the rest. Never invent statistics, quotes or posts.</code></pre>
+          </div>
+        </li>
+        <li>
+          <span class="act-title">Fill in the square brackets</span>
+          <p>Use your Step 2 sheet, then add these fields:</p>
+          <ul>
+            <li>[CONTENT PLATFORMS]: where you publish, for example Instagram and LinkedIn</li>
+            <li>[YOUR TOPICS]: the subjects you want trend research on</li>
+            <li>[COMPETITOR HANDLES OR URLS]: 3 to 5 accounts you watch</li>
+            <li>[COMMUNITY SOURCES]: groups, forums or subreddits where your audience asks questions</li>
+          </ul>
+        </li>
+        <li>
+          <span class="act-title">Save the task and run it once</span>
+          <p>Run it manually and let it finish. Apify scraping can take a few minutes.</p>
+        </li>
+        <li>
+          <span class="act-title">Check the result</span>
+          <ol style="list-style: decimal; margin: 8px 0 8px 20px;">
+            <li>Open the document in [REPORT LOCATION] and confirm all five sections are there.</li>
+            <li>Open two competitor posts from the report and confirm they are real.</li>
+            <li>Confirm the 3 tasks were created.</li>
+          </ol>
+        </li>
+      </ol>
+
+      <div class="callout callout--tip">
+        <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg>
+        <div class="callout-body">
+          <p class="callout-label">Tip</p>
+          <p>The prompt caps scraping at the latest 10 posts per account. That keeps each Apify run quick and your usage low.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STEP 5 ================= -->
+    <section class="step" id="step-5" aria-labelledby="step-5-title">
+      <div class="step-head">
+        <span class="step-num">05</span>
+        <div>
+          <p class="eyebrow">Automation 3 · Claude Schedule</p>
+          <h2 class="step-title" id="step-5-title">Weekly business performance <em>report</em></h2>
+        </div>
+      </div>
+      <p class="step-lede">Every Monday at 8am, Claude pulls data from your sales, CRM and marketing tools, tracks revenue, leads, conversions and bottlenecks, then sends you a report with recommended actions.</p>
+
+      <div class="settings">
+        <dl>
+          <dt>Task name</dt><dd>Weekly Performance Report</dd>
+          <dt>Frequency</dt><dd>Every Monday at 8:00am</dd>
+          <dt>Connectors</dt><dd>CRM, payments and marketing tools through Composio, Google Drive or Notion, Gmail, task manager</dd>
+          <dt>Leaves behind</dt><dd>One report document, an email to you, and 3 action tasks</dd>
+        </dl>
+      </div>
+
+      <ol class="actions">
+        <li>
+          <span class="act-title">Create a new scheduled task</span>
+          <p>Open Scheduled tasks and create a new one.</p>
+        </li>
+        <li>
+          <span class="act-title">Name it and set the frequency</span>
+          <p>Use the settings box above. The 8am slot sits one hour after Automation 2, so the two never compete.</p>
+        </li>
+        <li>
+          <span class="act-title">Paste the prompt</span>
+          <div class="code-block code-block--prompt">
+            <div class="code-head"><span class="lang-label">Prompt · Weekly performance report</span><button class="copy-btn" type="button" aria-label="Copy prompt for weekly performance report">Copy</button></div>
+            <pre><code>You are my business analyst for [BUSINESS NAME]. Build the weekly performance report for the 7 days that ended yesterday. Compare it with the previous 7 days and with the 4 week average.
+
+DATA SOURCES
+Use only what is connected, and say clearly when a source is missing or fails.
+- Sales and payments: [PAYMENT TOOL] for revenue, refunds and new customers.
+- CRM ([CRM NAME]): new leads, leads by source, opportunities by stage, deals won and lost, and deals stuck in one stage for more than [STALL DAYS] days.
+- Marketing: [MARKETING TOOLS] for spend, clicks, sign-ups and cost per lead.
+- Targets: [TARGETS SHEET OR NUMBERS], if available.
+
+METRICS TO REPORT
+Revenue, new leads, lead to call rate, call to close rate, average deal value, ad spend, cost per lead, best performing lead source and worst performing lead source.
+
+ANALYSIS
+1. Show each metric for this week, last week, the change in percent and the 4 week average.
+2. Find the bottleneck: the pipeline stage with the biggest drop in conversion or the longest wait.
+3. List up to 5 specific deals or leads that need attention this week, with the reason for each.
+4. Recommend exactly 3 actions for this week. Each action needs an owner, a due date and the effect you expect.
+
+OUTPUT
+1. Create a document titled "Weekly Performance, week ending [date]" in [REPORT LOCATION]. Start with a one paragraph summary, then a table of metrics, then the bottleneck, then the 3 actions.
+2. Email the summary and the document link to [YOUR EMAIL] only. Send it to no one else.
+3. Create one task per recommended action in [TASK MANAGER].
+
+RULES
+Use real numbers from the sources only. When a number is unavailable, write "not available" and name the source. Do not estimate. No em dashes.</code></pre>
+          </div>
+        </li>
+        <li>
+          <span class="act-title">Fill in the square brackets</span>
+          <p>Use your Step 2 sheet, then add these fields:</p>
+          <ul>
+            <li>[PAYMENT TOOL]: for example Stripe</li>
+            <li>[MARKETING TOOLS]: for example Meta Ads, Google Analytics and your email platform</li>
+            <li>[STALL DAYS]: the number of days after which a deal counts as stuck, for example 7</li>
+            <li>[TARGETS SHEET OR NUMBERS]: a sheet link or your weekly targets typed out</li>
+          </ul>
+        </li>
+        <li>
+          <span class="act-title">Save the task and run it once</span>
+          <p>Run it manually and let it finish.</p>
+        </li>
+        <li>
+          <span class="act-title">Check the result</span>
+          <ol style="list-style: decimal; margin: 8px 0 8px 20px;">
+            <li>Compare revenue and new leads in the report with the numbers in your payment tool and CRM.</li>
+            <li>Confirm every missing source is named in the report.</li>
+            <li>Confirm the email reached [YOUR EMAIL] and the 3 tasks exist.</li>
+          </ol>
+        </li>
+      </ol>
+
+      <div class="callout callout--important">
+        <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+        <div class="callout-body">
+          <p class="callout-label">Important</p>
+          <p>If you want to review the report before it reaches your inbox, change "Email the summary" to "Create a Gmail draft of the summary" in the prompt.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STEP 6 ================= -->
+    <section class="step" id="step-6" aria-labelledby="step-6-title">
+      <div class="step-head">
+        <span class="step-num">06</span>
+        <div>
+          <p class="eyebrow">Automation 4 · Claude Project</p>
+          <h2 class="step-title" id="step-6-title">New client onboarding <em>assistant</em></h2>
+        </div>
+      </div>
+      <p class="step-lede">When a contract is signed, you upload it and Claude turns it into an onboarding workflow: client folders, a welcome email, organised documents and project tasks.</p>
+
+      <div class="callout callout--note">
+        <svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>
+        <div class="callout-body">
+          <p class="callout-label">Why a Project</p>
+          <p>A schedule fires on a clock, and a signed contract arrives at no fixed time. A Project that holds your onboarding rules and templates, and that you open when the contract lands, fits the job.</p>
+        </div>
+      </div>
+
+      <div class="settings">
+        <dl>
+          <dt>Project name</dt><dd>Client Onboarding</dd>
+          <dt>Starts when</dt><dd>You open a new chat in the Project and attach a signed contract</dd>
+          <dt>Connectors</dt><dd>Gmail, Google Drive, Google Calendar, task manager, CRM</dd>
+          <dt>Leaves behind</dt><dd>Client folder, welcome email draft, task list, CRM note and a checklist of what was created</dd>
+        </dl>
+      </div>
+
+      <h3 class="sub-title">Part A: Create the <em>Project</em></h3>
+      <ol class="actions">
+        <li>
+          <span class="act-title">Create a new Project in Claude</span>
+          <p>Name it <span class="ui-ref">Client Onboarding</span>.</p>
+        </li>
+        <li>
+          <span class="act-title">Paste the Project instructions</span>
+          <p>Open the Project's instructions box and paste the text below.</p>
+          <div class="code-block code-block--prompt">
+            <div class="code-head"><span class="lang-label">Project instructions</span><button class="copy-btn" type="button" aria-label="Copy project instructions">Copy</button></div>
+            <pre><code>You are the onboarding assistant for [BUSINESS NAME]. Every time I upload a signed contract, you turn it into a complete client onboarding.
+
+WHEN I SEND A CONTRACT
+1. Read the contract and extract: client name, company, contact person and email, services sold, price and payment terms, start date, deliverables, deadlines and any special conditions. Show the extraction as a short table and flag anything unclear or missing.
+2. Match the services to the templates in the project files (service scopes, task templates, welcome email template). If no template matches, say so and propose a plan.
+3. Present the full onboarding plan and wait for my approval before you create anything. The plan lists the folder structure, the welcome email, the document checklist, the tasks with owners and due dates, and the kickoff call options.
+4. After I approve, do the following with the connected tools:
+   a. Google Drive: create the client folder using the structure in the project files and file the signed contract in the Contracts subfolder.
+   b. Gmail: create a welcome email DRAFT to the client contact using our template, with the next steps and the documents we need from them. Never send it.
+   c. [TASK MANAGER]: create a project for the client and add the tasks from the template, with due dates counted from the start date in the contract.
+   d. [CRM NAME]: move the deal to Won and add a note with the contract summary, if the CRM is connected.
+   e. Google Calendar: find three kickoff call slots in the next 5 working days and add them to the welcome email draft.
+5. Finish with a checklist of everything you created, with links, and a list of anything that needs my manual attention.
+
+RULES
+- Voice for client messages: [TONE OF VOICE].
+- Never send an email, never delete anything and never change an existing client's folder.
+- Use only facts from the contract. When a detail is missing, ask me.
+- No em dashes.</code></pre>
+          </div>
+        </li>
+        <li>
+          <span class="act-title">Upload your project files</span>
+          <p>Add these files to the Project's knowledge. They are what makes every client onboarding consistent.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>File</th><th>What goes inside</th></tr></thead>
+              <tbody>
+                <tr><td>Service scopes</td><td>One section per service: what is included, deliverables and typical timeline</td></tr>
+                <tr><td>Task templates</td><td>Per service: task name, owner role and days after the start date</td></tr>
+                <tr><td>Welcome email template</td><td>Your standard welcome message with space for next steps and kickoff times</td></tr>
+                <tr><td>Document request checklist</td><td>What you need from each new client, such as logins, brand files and access</td></tr>
+                <tr><td>Folder structure</td><td>The sub-folders every client folder must contain (sample below)</td></tr>
+                <tr><td>Brand voice note</td><td>How you write to clients, with two or three sample emails</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="code-block">
+            <div class="code-head"><span class="lang-label">Sample · Folder structure</span><button class="copy-btn" type="button" aria-label="Copy sample folder structure">Copy</button></div>
+            <pre><code>Client Name/
+  01 Contracts/
+  02 Onboarding/
+  03 Deliverables/
+  04 Reports/
+  05 Admin/</code></pre>
+          </div>
+        </li>
+        <li>
+          <span class="act-title">Confirm the connectors are on</span>
+          <p>Inside the Project chat, make sure Gmail, Google Drive, Google Calendar, your task manager and your CRM are enabled.</p>
+        </li>
+      </ol>
+
+      <h3 class="sub-title">Part B: Run it for <em>each client</em></h3>
+      <ol class="actions">
+        <li>
+          <span class="act-title">Open a new chat inside the Project</span>
+          <p>Start one chat per client so each onboarding stays separate.</p>
+        </li>
+        <li>
+          <span class="act-title">Attach the signed contract and send the starter message</span>
+          <div class="code-block code-block--prompt">
+            <div class="code-head"><span class="lang-label">Starter message</span><button class="copy-btn" type="button" aria-label="Copy starter message">Copy</button></div>
+            <pre><code>New client signed. Contract attached. Run the onboarding.</code></pre>
+          </div>
+        </li>
+        <li>
+          <span class="act-title">Review the extraction and the plan</span>
+          <p>Check the contract details Claude pulled out, then read the onboarding plan.</p>
+        </li>
+        <li>
+          <span class="act-title">Approve the plan</span>
+          <p>Reply <span class="ui-ref">Approved</span>, or ask for changes first. Claude creates the folder, the draft, the tasks, the CRM note and the calendar options only after your approval.</p>
+        </li>
+        <li>
+          <span class="act-title">Send the welcome email yourself</span>
+          <p>Open the draft in Gmail, read it once and send it.</p>
+        </li>
+      </ol>
+
+      <div class="callout callout--tip">
+        <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg>
+        <div class="callout-body">
+          <p class="callout-label">Tip</p>
+          <p>Test the Project with a sample contract for a fictional client before you use a real one. Set up an email alert from your e-signature tool or CRM so you get a cue the moment a contract is signed.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STEP 7 ================= -->
+    <section class="step" id="step-7" aria-labelledby="step-7-title">
+      <div class="step-head">
+        <span class="step-num">07</span>
+        <div>
+          <p class="eyebrow">Automation 5 · Claude Schedule</p>
+          <h2 class="step-title" id="step-7-title">Customer feedback <em>analyser</em></h2>
+        </div>
+      </div>
+      <p class="step-lede">Every Friday at 3pm, Claude collects feedback from emails, reviews and forms, finds recurring complaints and frustrations, and suggests improvements.</p>
+
+      <div class="settings">
+        <dl>
+          <dt>Task name</dt><dd>Customer Feedback Analyser</dd>
+          <dt>Frequency</dt><dd>Every Friday at 3:00pm</dd>
+          <dt>Connectors</dt><dd>Gmail, Apify, forms through Composio, CRM, Google Drive or Notion, task manager</dd>
+          <dt>Leaves behind</dt><dd>A feedback digest, 3 improvement tasks and Gmail drafts for frustrated customers</dd>
+        </dl>
+      </div>
+
+      <ol class="actions">
+        <li>
+          <span class="act-title">Create a new scheduled task</span>
+          <p>Open Scheduled tasks and create a new one.</p>
+        </li>
+        <li>
+          <span class="act-title">Name it and set the frequency</span>
+          <p>Use the settings box above. Set the time zone to your own.</p>
+        </li>
+        <li>
+          <span class="act-title">Paste the prompt</span>
+          <div class="code-block code-block--prompt">
+            <div class="code-head"><span class="lang-label">Prompt · Customer feedback analyser</span><button class="copy-btn" type="button" aria-label="Copy prompt for customer feedback analyser">Copy</button></div>
+            <pre><code>You are the customer feedback analyst for [BUSINESS NAME]. Analyse everything customers told us in the last 7 days.
+
+SOURCES
+1. Gmail: search the last 7 days for customer replies, support emails and messages that mention [FEEDBACK KEYWORDS]. Exclude newsletters and internal mail.
+2. Reviews: use Apify to collect new reviews from [REVIEW SOURCES] posted in the last 7 days. Limit the run to the latest 50 reviews per source.
+3. Forms and surveys: read new responses from [FORM TOOL OR SHEET].
+4. CRM notes: read notes and conversation tags from the last 7 days in [CRM NAME].
+
+STEPS
+1. Combine all feedback into one list. Keep the source, date and customer name for each item.
+2. Group the items into themes. For each theme, count the mentions and the number of different customers who raised it.
+3. Mark a theme as RECURRING when 3 or more customers raise it, or when one customer raises it twice.
+4. Identify frustration signals: repeated contact about the same issue, words such as "still", "again" or "waiting", a refund request, or a mention of cancelling.
+5. Pull the best praise lines for marketing use. Quote them exactly and mark permission to reuse as unknown unless the customer stated it.
+6. Suggest improvements. For each recurring complaint give a fix, an effort rating (low, medium or high) and an impact rating (low, medium or high).
+
+OUTPUT
+1. Create a document titled "Customer Feedback Digest, week of [Monday's date]" in [REPORT LOCATION] with these sections: summary, top themes with counts, recurring complaints with 2 short examples each, frustration alerts, praise worth reusing, and suggested improvements.
+2. Create a task in [TASK MANAGER] for each of the top 3 improvements.
+3. For each customer who shows a frustration signal, create a Gmail DRAFT with a short, personal reply that acknowledges the issue and offers a specific next step. Never send it.
+4. Contact no one and post nothing publicly.
+
+RULES
+Use only real feedback found in the sources. When a source is empty, say so and continue. Tone for drafts: [TONE OF VOICE]. No em dashes.
+
+TONE EXAMPLES
+[Paste two real replies you have written to unhappy customers]</code></pre>
+          </div>
+        </li>
+        <li>
+          <span class="act-title">Fill in the square brackets</span>
+          <p>Use your Step 2 sheet, then add these fields:</p>
+          <ul>
+            <li>[FEEDBACK KEYWORDS]: words customers use in feedback, for example issue, refund, confused, love, slow</li>
+            <li>[REVIEW SOURCES]: your Google Maps listing, Trustpilot page or other review page links</li>
+            <li>[FORM TOOL OR SHEET]: the form or sheet that collects survey responses</li>
+          </ul>
+        </li>
+        <li>
+          <span class="act-title">Save the task and run it once</span>
+          <p>Run it manually and let it finish.</p>
+        </li>
+        <li>
+          <span class="act-title">Check the result</span>
+          <ol style="list-style: decimal; margin: 8px 0 8px 20px;">
+            <li>Open the digest and spot-check two themes against the original emails or reviews.</li>
+            <li>Confirm each drafted reply sits in Gmail Drafts and nothing was sent.</li>
+            <li>Confirm the 3 improvement tasks exist.</li>
+          </ol>
+        </li>
+      </ol>
+
+      <div class="callout callout--note">
+        <svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>
+        <div class="callout-body">
+          <p class="callout-label">Note</p>
+          <p>Friday at 3pm gives you time to act on a frustrated customer before the weekend. Move the slot if your team works a different week.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STEP 8 ================= -->
+    <section class="step" id="step-8" aria-labelledby="step-8-title">
+      <div class="step-head">
+        <span class="step-num">08</span>
+        <div>
+          <p class="eyebrow">Launch · 20 minutes</p>
+          <h2 class="step-title" id="step-8-title">Test, tune and <em>go live</em></h2>
+        </div>
+      </div>
+      <p class="step-lede">The first run shows you what to adjust. Spend a short time on each output now and the automations stay useful for months.</p>
+
+      <ol class="actions">
+        <li>
+          <span class="act-title">Compare each first output with real data</span>
+          <p>Open the source app next to the output and confirm the numbers, names and links match.</p>
+        </li>
+        <li>
+          <span class="act-title">Adjust the prompt where the output missed</span>
+          <ol style="list-style: decimal; margin: 8px 0 8px 20px;">
+            <li>Drafts sound off: add two more real replies under TONE EXAMPLES.</li>
+            <li>Too many low-value leads or items: tighten the definition of a lead or a theme.</li>
+            <li>Report too long: add a line such as "Keep the summary under 150 words".</li>
+          </ol>
+        </li>
+        <li>
+          <span class="act-title">Review the outputs every day for two weeks</span>
+          <p>A two-minute daily check shows you which rules to tighten. After two weeks, move to a weekly check.</p>
+        </li>
+        <li>
+          <span class="act-title">Tick off the go-live checklist below</span>
+          <p>Your ticks stay while this page is open in your browser.</p>
+        </li>
+      </ol>
+
+      <div class="card">
+        <p class="eyebrow">Go-live checklist</p>
+        <div class="checklist">
+          <label class="checklist-item"><input class="cl-input" type="checkbox" data-key="c1"><span class="checklist-box"></span><span>Gmail, Calendar, Drive, CRM, Apify, Composio and task manager are connected and tested</span></label>
+          <label class="checklist-item"><input class="cl-input" type="checkbox" data-key="c2"><span class="checklist-box"></span><span>Business context sheet is complete</span></label>
+          <label class="checklist-item"><input class="cl-input" type="checkbox" data-key="c3"><span class="checklist-box"></span><span>Automation 1 runs every 2 hours and produced correct drafts</span></label>
+          <label class="checklist-item"><input class="cl-input" type="checkbox" data-key="c4"><span class="checklist-box"></span><span>Automation 2 is set for Monday 7am and the first document looked right</span></label>
+          <label class="checklist-item"><input class="cl-input" type="checkbox" data-key="c5"><span class="checklist-box"></span><span>Automation 3 is set for Monday 8am and the numbers match my tools</span></label>
+          <label class="checklist-item"><input class="cl-input" type="checkbox" data-key="c6"><span class="checklist-box"></span><span>Automation 4 Project has instructions, files and a successful test with a sample contract</span></label>
+          <label class="checklist-item"><input class="cl-input" type="checkbox" data-key="c7"><span class="checklist-box"></span><span>Automation 5 is set for Friday 3pm and the first digest looked right</span></label>
+          <label class="checklist-item"><input class="cl-input" type="checkbox" data-key="c8"><span class="checklist-box"></span><span>Daily review reminder is in my calendar for the next 14 days</span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TROUBLESHOOTING ================= -->
+    <section class="section" id="troubleshooting" aria-labelledby="ts-title">
+      <div class="section-head">
+        <p class="eyebrow">Troubleshooting</p>
+        <h2 class="section-title" id="ts-title">When something <em>stalls</em></h2>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Problem</th><th>Likely cause</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><td>A run stops and waits</td><td>An action needs approval and nobody is there to give it</td><td>Open the task settings and choose automatic approval if your plan offers it, or approve the run once</td></tr>
+            <tr><td>The output says a source is missing</td><td>A connector expired or was disconnected</td><td>Reconnect it in Connectors, then run the task once</td></tr>
+            <tr><td>Duplicate drafts or tasks</td><td>The label or open-task check was removed from the prompt</td><td>Restore steps 2 and 5 of Automation 1 and confirm the label "Lead-Drafted" exists in Gmail</td></tr>
+            <tr><td>Numbers look wrong</td><td>Wrong date range or the wrong data source</td><td>Add an explicit date range and ask the prompt to name the source of every metric</td></tr>
+            <tr><td>Apify run is slow or costly</td><td>Too many posts or reviews requested</td><td>Lower the limit in the prompt, for example to 5 posts per account</td></tr>
+            <tr><td>Drafts do not sound like you</td><td>No voice examples in the prompt</td><td>Add two or three real replies under TONE EXAMPLES</td></tr>
+            <tr><td>Project creates nothing</td><td>You have not replied with approval, or a connector is off in the chat</td><td>Reply Approved and check that every connector is enabled in the Project chat</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="section-title" id="faq-title">Questions <em>answered</em></h2>
+      </div>
+
+      <div class="faq-item">
+        <h3>What is the difference between a Claude Schedule and a Claude Project?</h3>
+        <p>A Claude Schedule runs a saved prompt on a clock, for example every 2 hours or every Monday at 7am. A Claude Project is a workspace with standing instructions and files that you open when an event happens, such as a signed contract.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why is the client onboarding assistant a Project and not a Schedule?</h3>
+        <p>A signed contract arrives at no fixed time, so a clock-based schedule cannot catch it. A Project that you open when the contract lands, with the contract attached, fits the job.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Will these automations email my clients or leads without my approval?</h3>
+        <p>No. Every prompt in this SOP creates Gmail drafts, documents and tasks only. The one email that sends is the weekly performance report, and it goes to your own address only.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I use a different CRM or task manager?</h3>
+        <p>Yes. Any CRM or task manager that has a Claude connector, or that is available through Composio, works. Replace the tool names in the square brackets of each prompt.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does each scheduled run remember the previous one?</h3>
+        <p>No. Each scheduled run starts fresh, so every prompt in this SOP carries its own business context and its own rules.</p>
+      </div>
+    </section>
+
+    <!-- ================= VERSION HISTORY ================= -->
+    <section class="section" id="version" aria-labelledby="version-title">
+      <div class="section-head">
+        <p class="eyebrow">Version history</p>
+        <h2 class="section-title" id="version-title">What <em>changed</em></h2>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Version</th><th>Date</th><th>Change</th></tr></thead>
+          <tbody>
+            <tr><td>1.0</td><td>9 December 2026</td><td>First release: four Claude Schedules and one Claude Project</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <aside class="cta" aria-labelledby="cta-title">
+        <p class="eyebrow eyebrow--dark">Want this built for you?</p>
+        <h2 id="cta-title">We set up these five automations on <em>your</em> tools.</h2>
+        <p>Book a call and we will map the right automations to your business and connect them with you.</p>
+        <div class="btn-row">
+          <a class="btn-cream" href="https://audit.aisavvyfounders.com/book" target="_blank" rel="noopener">Book a call &rarr;</a>
+        </div>
+      </aside>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <a class="header-wordmark" href="#top" aria-label="AI Savvy Founders"><span class="wm-brand">AI Savvy</span><span class="wm-suffix">Founders</span></a>
+  <p class="footer-caption">Built for founders worldwide &middot; 2026</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* Copy buttons */
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy') ? resolve() : reject(); } catch (e) { reject(e); }
+      document.body.removeChild(ta);
+    });
+  }
+
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var code = btn.closest('.code-block').querySelector('code');
+      copyText(code.textContent).then(function () {
+        btn.textContent = 'Copied';
+      }, function () {
+        btn.textContent = 'Press Ctrl+C';
+      }).then(function () {
+        setTimeout(function () { btn.textContent = 'Copy'; }, 2000);
+      });
+    });
+  });
+
+  /* Active TOC tracking */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if ('IntersectionObserver' in window && targets.length) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id); });
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+    targets.forEach(function (t) { observer.observe(t); });
+  }
+
+  /* Checklist persistence for the current browser session */
+  var boxes = document.querySelectorAll('.cl-input');
+  boxes.forEach(function (box) {
+    var key = 'asf-sop-automations-' + box.getAttribute('data-key');
+    try { if (sessionStorage.getItem(key) === '1') { box.checked = true; } } catch (e) {}
+    box.addEventListener('change', function () {
+      try { sessionStorage.setItem(key, box.checked ? '1' : '0'); } catch (e) {}
+    });
+  });
+})();
+</script>
+</body>
+</html>
