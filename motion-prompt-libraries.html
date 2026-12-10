@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 5 Claude Motion Prompt Libraries | AI Savvy Founders</title>
+<meta name="description" content="Five libraries where you can copy Claude motion graphics prompts, plus a simple way to make them yours. Quick reference from AI Savvy Founders.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fg:#271512; --bg:#FFF9F1; --terracotta:#7A1F2B;
+  --card:#FFF7EF; --muted:#F3E9DF; --secondary:#F8E8DC; --accent:#FCDECD;
+  --border:#E8DBD1; --ring:#CA8E79; --primary:#3A211D; --muted-fg:#6D5851;
+  --orb-peach:#FFB285; --orb-coral:#FF8874; --orb-pink:#CA5794; --orb-rose:#F47A7D; --orb-glow:#FFA682;
+  --font-display:'Newsreader',Georgia,serif; --font-body:'Manrope',system-ui,sans-serif;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px; --sp-9:96px;
+  --radius-sm:8px; --radius-md:12px; --radius-lg:20px; --radius-pill:999px;
+  --sh-sm:0 1px 2px rgba(39,21,18,.04); --sh-md:0 2px 8px rgba(39,21,18,.06); --sh-lg:0 4px 20px rgba(39,21,18,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-weight:300;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--terracotta);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-radius:4px}
+
+/* header */
+.topbar{position:sticky;top:0;z-index:100;height:56px;background:var(--bg);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 var(--sp-6)}
+.wordmark{font-family:var(--font-display);font-size:22px;font-weight:500;color:var(--fg);letter-spacing:-.01em}
+.wordmark i{font-style:normal;color:var(--terracotta)}
+.eyebrow{font-family:var(--font-body);font-weight:500;font-size:12px;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:var(--terracotta)}
+
+/* hero */
+.hero{background-color:var(--bg);background-image:
+  radial-gradient(ellipse 40% 50% at 12% 85%,rgba(255,178,133,.55) 0%,transparent 70%),
+  radial-gradient(ellipse 35% 45% at 80% 15%,rgba(255,136,116,.35) 0%,transparent 70%),
+  radial-gradient(ellipse 30% 40% at 55% 70%,rgba(202,87,148,.18) 0%,transparent 70%),
+  radial-gradient(ellipse 22% 30% at 92% 80%,rgba(244,122,125,.25) 0%,transparent 70%);
+  border-bottom:1px solid var(--border);padding:var(--sp-9) var(--sp-6) var(--sp-8)}
+.hero-inner{max-width:1068px;margin:0 auto}
+.hero h1{font-family:var(--font-display);font-weight:400;font-size:clamp(40px,7vw,80px);line-height:1.08;letter-spacing:-.02em;margin:var(--sp-3) 0 var(--sp-4);max-width:860px}
+.hero h1 em{font-style:italic}
+.hero .lede{font-weight:400;font-size:20px;line-height:1.55;max-width:640px}
+.meta{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5);margin-top:var(--sp-5);font-size:13px;font-weight:400;color:var(--muted-fg)}
+.meta span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--ring);margin-right:8px;vertical-align:middle}
+
+/* layout */
+.shell{max-width:1068px;margin:0 auto;padding:var(--sp-8) var(--sp-6) var(--sp-9);display:grid;grid-template-columns:240px minmax(0,780px);gap:48px}
+.toc{position:sticky;top:96px;align-self:start;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--sp-5);box-shadow:var(--sh-sm)}
+.toc .eyebrow{margin-bottom:var(--sp-3)}
+.toc ol{list-style:none}
+.toc a{display:block;color:var(--fg);font-size:14px;font-weight:400;padding:8px 0 8px 14px;border-left:2px solid var(--border);transition:border-color .2s,color .2s}
+.toc a:hover{text-decoration:none;border-left-color:var(--ring)}
+.toc a.active{border-left-color:var(--terracotta);color:var(--terracotta)}
+.toc .n{font-family:var(--font-display);font-weight:500;font-variant-numeric:tabular-nums;color:var(--terracotta);margin-right:8px}
+
+main{min-width:0}
+section.block{margin-bottom:var(--sp-9)}
+section.block>.eyebrow{margin-bottom:var(--sp-3)}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(30px,4.4vw,44px);line-height:1.15;letter-spacing:-.015em;margin-bottom:var(--sp-4)}
+h2 em{font-style:italic}
+.intro{font-weight:400;font-size:19px;line-height:1.55;margin-bottom:var(--sp-6);max-width:640px}
+
+/* steps */
+.step{display:grid;grid-template-columns:72px 1fr;gap:var(--sp-4);padding:var(--sp-5) 0;border-top:1px solid var(--fg)}
+.step:last-child{border-bottom:1px solid var(--border)}
+.step .num{font-family:var(--font-display);font-weight:500;font-size:64px;line-height:1;color:var(--terracotta);font-variant-numeric:tabular-nums}
+.step h3{font-family:var(--font-display);font-style:italic;font-weight:400;font-size:26px;line-height:1.3;margin-bottom:6px}
+.step p{font-size:17px}
+
+/* library cards */
+.lib{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--sp-6);box-shadow:var(--sh-sm);margin-bottom:var(--sp-5);transition:box-shadow .2s,border-color .2s}
+.lib:hover{box-shadow:var(--sh-md);border-color:var(--ring)}
+.lib-top{display:flex;align-items:baseline;gap:var(--sp-4);flex-wrap:wrap}
+.lib .num{font-family:var(--font-display);font-weight:500;font-size:44px;line-height:1;color:var(--terracotta);font-variant-numeric:tabular-nums}
+.lib h3{font-family:var(--font-display);font-weight:400;font-size:30px;line-height:1.2}
+.tag-pill{display:inline-block;background:var(--secondary);color:var(--fg);border-radius:var(--radius-pill);padding:4px 16px;font-size:12px;font-weight:400;margin-left:auto}
+.lib p{margin:var(--sp-3) 0 var(--sp-4)}
+.lib ul{list-style:none;margin:0 0 var(--sp-4)}
+.lib li{position:relative;padding:6px 0 6px 22px;border-top:1px solid var(--border);font-size:16px}
+.lib li:first-child{border-top:none}
+.lib li::before{content:"";position:absolute;left:2px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--ring)}
+.link-block{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px 18px;color:var(--fg);transition:border-color .2s}
+.link-block:hover{border-color:var(--ring);text-decoration:none}
+.link-block .link-url{font-family:'JetBrains Mono','Fira Code','Courier New',monospace;font-size:14px;color:var(--terracotta);word-break:break-all;flex:1}
+.link-block .go{font-weight:500;font-size:13px;letter-spacing:.02em;white-space:nowrap}
+.copy-btn{font-family:var(--font-body);font-weight:500;font-size:12px;letter-spacing:.02em;background:transparent;color:var(--fg);border:1px solid var(--border);border-radius:var(--radius-pill);padding:6px 14px;cursor:pointer;white-space:nowrap}
+.copy-btn:hover{border-color:var(--ring)}
+
+/* table */
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card)}
+.data-table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+.data-table th{text-align:left;font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-fg);padding:14px 18px;border-bottom:2px solid var(--border)}
+.data-table td{padding:14px 18px;border-bottom:1px solid var(--border);font-weight:300;vertical-align:top}
+.data-table tr:last-child td{border-bottom:none}
+.data-table td:first-child{font-family:var(--font-display);font-weight:500;font-size:18px;white-space:nowrap}
+
+/* callout + code */
+.callout{border-left:3px solid var(--terracotta);background:var(--accent);border-radius:0 12px 12px 0;padding:20px 24px;margin:var(--sp-6) 0}
+.callout-label{font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;color:var(--muted-fg)}
+.callout.note{background:var(--card);border-left-color:var(--ring)}
+.code-block{position:relative;background:var(--primary);color:var(--muted);font-family:'JetBrains Mono','Fira Code','Courier New',monospace;font-size:14px;line-height:1.7;padding:44px 24px 24px;border-radius:12px;overflow-x:auto;margin:var(--sp-4) 0 var(--sp-3);white-space:pre}
+.code-block .lang{position:absolute;top:12px;left:24px;font-family:var(--font-body);font-size:11px;font-weight:500;color:var(--ring);text-transform:uppercase;letter-spacing:.08em}
+.code-block .copy-btn{position:absolute;top:8px;right:12px;color:var(--bg);border-color:rgba(255,249,241,.3);padding:4px 12px}
+.code-block .copy-btn:hover{background:rgba(255,249,241,.08)}
+
+/* checklist */
+.checklist-item{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.checklist-item:last-child{border-bottom:none}
+.checklist-box{width:22px;height:22px;border:2px solid var(--border);border-radius:6px;flex-shrink:0;margin-top:2px;transition:all .15s;position:relative;background:var(--bg)}
+.checklist-item.checked .checklist-box{background:var(--terracotta);border-color:var(--terracotta)}
+.checklist-item.checked .checklist-box::after{content:"";position:absolute;left:5px;top:1px;width:6px;height:11px;border:solid var(--bg);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.checklist-item.checked .checklist-text{color:var(--muted-fg);text-decoration:line-through;text-decoration-color:var(--ring)}
+
+/* CTA */
+.cta{background:var(--primary);color:var(--bg);border-radius:var(--radius-lg);padding:var(--sp-8) var(--sp-7)}
+.cta .eyebrow{color:var(--ring)}
+.cta h2{color:var(--bg);margin:var(--sp-3) 0 var(--sp-4)}
+.cta p{color:var(--border);max-width:520px;margin-bottom:var(--sp-6)}
+.btn-inverse{display:inline-block;background:var(--bg);color:var(--fg);border-radius:var(--radius-pill);padding:12px 32px;font-weight:500;font-size:13px;letter-spacing:.02em}
+.btn-inverse:hover{opacity:.9;text-decoration:none}
+
+footer{border-top:1px solid var(--border);padding:var(--sp-7) var(--sp-6);text-align:center}
+footer .wordmark{font-size:20px}
+footer p{font-size:11px;font-weight:400;color:var(--muted-fg);margin-top:6px}
+
+@media (max-width:1023px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:var(--sp-6)}
+  .toc{position:static}
+}
+@media (max-width:767px){
+  .topbar{padding:0 20px}
+  .hero{padding:var(--sp-8) 20px var(--sp-7)}
+  .shell{padding:var(--sp-7) 20px var(--sp-8)}
+  .step{grid-template-columns:44px 1fr}
+  .step .num{font-size:40px}
+  .lib{padding:var(--sp-5)}
+  .tag-pill{margin-left:0}
+  .cta{padding:var(--sp-7) var(--sp-5)}
+  .link-block{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+<link rel="stylesheet" href="ai-fluent-banner.css">
+<style>
+/* shared banner stylesheet still shows the old start date */
+.af-promo__ticker::before{content:"✦ AI Fluent ✦ 14 recorded lessons ✦ Lifetime access ✦ Starts 5 January ✦ AI Fluent ✦ 14 recorded lessons ✦ Lifetime access ✦ Starts 5 January ✦ AI Fluent ✦ 14 recorded lessons ✦ Lifetime access ✦ Starts 5 January ✦ AI Fluent ✦ 14 recorded lessons ✦ Lifetime access ✦ Starts 5 January ✦ AI Fluent ✦ 14 recorded lessons ✦ Lifetime access ✦ Starts 5 January ✦ AI Fluent ✦ 14 recorded lessons ✦ Lifetime access ✦ Starts 5 January "}
+</style>
+<!-- Vercel Web Analytics -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<!-- AI Fluent offer banner -->
+<aside class="af-promo" aria-label="AI Fluent offer">
+  <div class="af-promo__ticker" aria-hidden="true"></div>
+  <div class="af-promo__body">
+    <span class="af-promo__badge"><i aria-hidden="true"></i>AI Fluent</span>
+    <div class="af-promo__copy">
+      <p class="af-promo__headline">You've read the guide. Now <em>build the agent.</em></p>
+      <p class="af-promo__sub">AI Fluent: 14 recorded lessons, lifetime access, $97. Starts 5 January.</p>
+    </div>
+    <a class="af-promo__cta" href="https://aisavvyfounders.com/ai-fluent-page-page" target="_blank" rel="noopener">
+      See what's inside
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</aside>
+
+<header class="topbar">
+  <span class="wordmark">AI Savvy Founders<i>.</i></span>
+  <span class="eyebrow">Quick reference</span>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Claude motion prompts</div>
+    <h1>Five libraries to <em>copy</em> your motion prompts from.</h1>
+    <p class="lede">Over a thousand Claude motion prompts, sitting in five places. Open one, copy a prompt, change the words, render your own.</p>
+    <div class="meta">
+      <span>5 libraries</span>
+      <span>5 minute read</span>
+      <span>Beginner friendly</span>
+      <span>Updated December 2026</span>
+    </div>
+  </div>
+</div>
+
+<div class="shell">
+
+  <nav class="toc" aria-label="On this page">
+    <div class="eyebrow">On this page</div>
+    <ol>
+      <li><a href="#how" data-sec="how"><span class="n">01</span>How it works</a></li>
+      <li><a href="#libraries" data-sec="libraries"><span class="n">02</span>The five libraries</a></li>
+      <li><a href="#which" data-sec="which"><span class="n">03</span>Which one first</a></li>
+      <li><a href="#brand" data-sec="brand"><span class="n">04</span>Make it yours</a></li>
+      <li><a href="#check" data-sec="check"><span class="n">05</span>Before you render</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <section class="block" id="how">
+      <div class="eyebrow">Start here</div>
+      <h2>Copy it, change it, <em>render</em> it.</h2>
+      <p class="intro">Claude does not make video pixels. It writes code that draws every frame, and the prompt is the brief for that code. A good prompt from someone else is the fastest way to a good result.</p>
+
+      <div class="step">
+        <div class="num">1</div>
+        <div><h3>Open a library</h3><p>Pick any of the five below. Each one shows the video next to the prompt that made it.</p></div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div><h3>Copy a prompt you like</h3><p>Choose a video that is close to what you want to make. Copy the whole prompt, not a piece of it.</p></div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <div><h3>Paste it into Claude Code</h3><p>Open a new folder in Claude Code and paste the prompt as it is. Let it build the first version before you touch anything.</p></div>
+      </div>
+      <div class="step">
+        <div class="num">4</div>
+        <div><h3>Swap in your own details</h3><p>Change the words, the colours and the format. Use the brand add-on further down this page.</p></div>
+      </div>
+      <div class="step">
+        <div class="num">5</div>
+        <div><h3>Render and check the frames</h3><p>Ask Claude to export the MP4, then look at a few stills before you post.</p></div>
+      </div>
+    </section>
+
+    <section class="block" id="libraries">
+      <div class="eyebrow">The list</div>
+      <h2>The five <em>libraries</em>.</h2>
+      <p class="intro">All five are free to open. Counts change as the libraries grow, so treat them as a guide.</p>
+
+      <article class="lib">
+        <div class="lib-top"><span class="num">01</span><h3>Motif</h3><span class="tag-pill">Prompt next to video</span></div>
+        <p>A free archive of Claude made motion graphics. Every video credits its creator and links to the original post.</p>
+        <ul>
+          <li>900+ videos that come with the prompt behind them</li>
+          <li>Best for browsing and finding a style you like</li>
+        </ul>
+        <div class="link-block">
+          <a class="link-url" href="https://createmotion.io" target="_blank" rel="noopener">createmotion.io</a>
+          <button class="copy-btn" data-copy="https://createmotion.io">Copy link</button>
+        </div>
+      </article>
+
+      <article class="lib">
+        <div class="lib-top"><span class="num">02</span><h3>Scenes</h3><span class="tag-pill">Copy. Swap. Render.</span></div>
+        <p>Finished motion graphics where each piece comes with its prompt and code. Edit the text, numbers and colours in plain English, then render.</p>
+        <ul>
+          <li>300+ scenes sorted by type, such as 3D and explainers</li>
+          <li>Best when you want a head start, not a blank page</li>
+        </ul>
+        <div class="link-block">
+          <a class="link-url" href="https://scenes.design" target="_blank" rel="noopener">scenes.design</a>
+          <button class="copy-btn" data-copy="https://scenes.design">Copy link</button>
+        </div>
+      </article>
+
+      <article class="lib">
+        <div class="lib-top"><span class="num">03</span><h3>Motion Graphics</h3><span class="tag-pill">Ranked by views</span></div>
+        <p>A ranked library of motion graphics made with Claude, Codex and other tools, sorted by views on X and YouTube.</p>
+        <ul>
+          <li>180 videos in the ranking</li>
+          <li>50 of them include the creator's own prompt</li>
+          <li>Best for seeing what already works with an audience</li>
+        </ul>
+        <div class="link-block">
+          <a class="link-url" href="https://motion-graphics.org" target="_blank" rel="noopener">motion-graphics.org</a>
+          <button class="copy-btn" data-copy="https://motion-graphics.org">Copy link</button>
+        </div>
+      </article>
+
+      <article class="lib">
+        <div class="lib-top"><span class="num">04</span><h3>Codearia</h3><span class="tag-pill">Into Claude Code</span></div>
+        <p>The Motion Prompt Library inside Codearia Academy. Clips built in code, with the prompt behind each one, ready to take into Claude Code.</p>
+        <ul>
+          <li>300+ clips, with filters for genre and free or Pro</li>
+          <li>Open the Workshop tab, then Motion Prompts</li>
+          <li>Best for watching how a clip moves before you copy it</li>
+        </ul>
+        <div class="link-block">
+          <a class="link-url" href="https://academy.codearia.com" target="_blank" rel="noopener">academy.codearia.com</a>
+          <button class="copy-btn" data-copy="https://academy.codearia.com">Copy link</button>
+        </div>
+      </article>
+
+      <article class="lib">
+        <div class="lib-top"><span class="num">05</span><h3>Awesome</h3><span class="tag-pill">Sorted by saves</span></div>
+        <p>Prompts people actually used to make videos with Claude, copied word for word from each creator's own post.</p>
+        <ul>
+          <li>334 prompts from 302 creators</li>
+          <li>Previews, original posts, and notes on tools and cost</li>
+          <li>Best for exact wording you can trust</li>
+        </ul>
+        <div class="link-block">
+          <a class="link-url" href="https://li-evan.github.io/awesome-opus-5.5-video-prompts/" target="_blank" rel="noopener">li-evan.github.io/awesome-opus-5.5-video-prompts</a>
+          <button class="copy-btn" data-copy="https://li-evan.github.io/awesome-opus-5.5-video-prompts/">Copy link</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="block" id="which">
+      <div class="eyebrow">Quick pick</div>
+      <h2>Which one to open <em>first</em>.</h2>
+      <p class="intro">Start from what you need today, not from the biggest list.</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Library</th><th>Open it when</th></tr></thead>
+          <tbody>
+            <tr><td>Motif</td><td>You want to browse and see the prompt beside the finished video.</td></tr>
+            <tr><td>Scenes</td><td>You want a finished scene you can edit in plain English.</td></tr>
+            <tr><td>Motion Graphics</td><td>You want proof of what gets views before you build.</td></tr>
+            <tr><td>Codearia</td><td>You want to watch how a clip moves, then take it into Claude Code.</td></tr>
+            <tr><td>Awesome</td><td>You want the creator's exact words, with the original post to check.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" id="brand">
+      <div class="eyebrow">Make it yours</div>
+      <h2>Add your brand to <em>any</em> prompt.</h2>
+      <p class="intro">Paste the library prompt first. Then send this as a follow up and fill in the four lines.</p>
+
+      <div class="code-block"><span class="lang">Follow up prompt</span><button class="copy-btn" data-copy-target="brand-prompt">Copy</button><span id="brand-prompt">Keep the motion and timing of this video exactly as it is.
+Change only these things:
+Text: write your headline here
+Colours: write your brand colours here
+Font: write your brand font here
+Format: 1080 x 1920, 15 seconds
+Before the final render, export a contact sheet of stills so I can check
+for overlaps and cut off text. Then render the MP4 and tell me where it is saved.</span></div>
+
+      <div class="callout">
+        <div class="callout-label">Tip</div>
+        <p>Make one change at a time. If you swap text, colours and format together and something breaks, you will not know which change did it.</p>
+      </div>
+    </section>
+
+    <section class="block" id="check">
+      <div class="eyebrow">Checklist</div>
+      <h2>Before you <em>render</em>.</h2>
+      <p class="intro">Tap each line as you go. It saves while this tab is open.</p>
+
+      <div id="checklist">
+        <div class="checklist-item" role="checkbox" aria-checked="false" tabindex="0"><span class="checklist-box"></span><span class="checklist-text">I copied the full prompt, start to end</span></div>
+        <div class="checklist-item" role="checkbox" aria-checked="false" tabindex="0"><span class="checklist-box"></span><span class="checklist-text">I ran it once untouched to see the first version</span></div>
+        <div class="checklist-item" role="checkbox" aria-checked="false" tabindex="0"><span class="checklist-box"></span><span class="checklist-text">I changed the text to my own words</span></div>
+        <div class="checklist-item" role="checkbox" aria-checked="false" tabindex="0"><span class="checklist-box"></span><span class="checklist-text">I set my brand colours and font</span></div>
+        <div class="checklist-item" role="checkbox" aria-checked="false" tabindex="0"><span class="checklist-box"></span><span class="checklist-text">The format matches where it will be posted</span></div>
+        <div class="checklist-item" role="checkbox" aria-checked="false" tabindex="0"><span class="checklist-box"></span><span class="checklist-text">I checked the stills for overlaps and cut off text</span></div>
+        <div class="checklist-item" role="checkbox" aria-checked="false" tabindex="0"><span class="checklist-box"></span><span class="checklist-text">I credited the original creator if I kept their idea</span></div>
+      </div>
+
+      <div class="callout note" style="margin-top:32px">
+        <div class="callout-label">Note</div>
+        <p>These libraries collect other people's work. Use them to learn the structure and build your own piece, and credit the creator when you stay close to their idea.</p>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="eyebrow">Next step</div>
+      <h2>Want this set up for <em>your</em> brand?</h2>
+      <p>We build motion, content and automation systems for founders. Book a call and we will map out what to build first.</p>
+      <a class="btn-inverse" href="https://audit.aisavvyfounders.com/book" target="_blank" rel="noopener">Book a call →</a>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <span class="wordmark">AI Savvy Founders<i>.</i></span>
+  <p>Built in Dubai · For founders worldwide · <span id="yr">2026</span></p>
+</footer>
+
+<script>
+(function(){
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // copy buttons
+  document.querySelectorAll('.copy-btn').forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = b.getAttribute('data-copy');
+      if(!t){ var el = document.getElementById(b.getAttribute('data-copy-target')); t = el ? el.innerText : ''; }
+      var done = function(){ var o = b.textContent; b.textContent = 'Copied'; setTimeout(function(){ b.textContent = o; }, 2000); };
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done, done); }
+      else { var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); done(); }
+    });
+  });
+
+  // checklist with session persistence
+  var items = document.querySelectorAll('.checklist-item');
+  var saved = [];
+  try{ saved = JSON.parse(sessionStorage.getItem('asf-motion-check') || '[]'); }catch(e){}
+  function persist(){
+    var s = []; items.forEach(function(el,i){ if(el.classList.contains('checked')) s.push(i); });
+    try{ sessionStorage.setItem('asf-motion-check', JSON.stringify(s)); }catch(e){}
+  }
+  function toggle(el){ var on = el.classList.toggle('checked'); el.setAttribute('aria-checked', on ? 'true' : 'false'); persist(); }
+  items.forEach(function(el,i){
+    if(saved.indexOf(i) > -1){ el.classList.add('checked'); el.setAttribute('aria-checked','true'); }
+    el.addEventListener('click', function(){ toggle(el); });
+    el.addEventListener('keydown', function(e){ if(e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); toggle(el); } });
+  });
+
+  // active TOC tracking
+  var links = document.querySelectorAll('.toc a');
+  var map = {}; links.forEach(function(a){ map[a.getAttribute('data-sec')] = a; });
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(a){ a.classList.remove('active'); });
+          var a = map[en.target.id]; if(a) a.classList.add('active');
+        }
+      });
+    }, {rootMargin:'-20% 0px -65% 0px'});
+    Object.keys(map).forEach(function(id){ var s = document.getElementById(id); if(s) io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
