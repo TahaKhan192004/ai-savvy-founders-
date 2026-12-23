@@ -8,28 +8,16 @@
 // "freebie-optin" being newly added, so each person gets the email once.
 //
 // Env vars: GHL_PRIVATE_TOKEN, GHL_LOCATION_ID
+// Optional: KV_REST_API_URL + KV_REST_API_TOKEN (Upstash Redis) turn on the rate limit
 // Optional: GHL_FIELD_FIRST_RESOURCE_ID, GHL_FIELD_OPTIN_SOURCE_ID (custom field ids from GHL;
 //           the API needs the id, the field key alone is not enough)
 
+const { allowedOrigin, redis, clientIp, hashIp } = require('./_lib');
+
 const GHL = 'https://services.leadconnectorhq.com';
 const TAGS = ['freebie-optin', 'website-lead'];
-const ALLOWED_HOSTS = ['resources.aisavvyfounders.com', 'aisavvyfounders.com', 'www.aisavvyfounders.com', 'localhost', '127.0.0.1'];
 const MIN_FORM_MS = 1500;
-
-function hostOf(value) {
-  try { return new URL(value).hostname; } catch (e) { return ''; }
-}
-
-function allowedOrigin(req) {
-  const origin = req.headers.origin || '';
-  const host = hostOf(origin) || hostOf(req.headers.referer || '');
-  if (!host) return null;
-  const previews = [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL].filter(Boolean);
-  if (ALLOWED_HOSTS.includes(host) || previews.includes(host)) {
-    return origin || ('https://' + host);
-  }
-  return null;
-}
+const RATE_LIMIT = 5; // submissions per address per minute
 
 const clean = (v, max) => String(v || '').replace(/[^A-Za-z0-9._\-\/ ]/g, '').trim().slice(0, max);
 
@@ -67,6 +55,12 @@ module.exports = async function handler(req, res) {
   // Bots: a filled honeypot, or a form that was open for less than 1.5 seconds.
   // Pretend it worked and do nothing.
   if (body.hp || (Number(body.t) || 0) < MIN_FORM_MS) return res.status(200).json({ ok: true });
+
+  // Rate limit: 5 submissions per address per minute. Fails open if Redis is down.
+  // Only a one-way hash of the address is stored, and it expires after 60 seconds.
+  const rlKey = 'rl:c:' + hashIp(clientIp(req));
+  const rl = await redis([['INCR', rlKey], ['EXPIRE', rlKey, '60', 'NX']]);
+  if (rl && Number(rl[0]) > RATE_LIMIT) return res.status(429).json({ ok: false, retry: true });
 
   const email = String(body.email || '').toLowerCase().trim();
   const firstName = String(body.firstName || '').trim().split(/\s+/)[0].slice(0, 60);

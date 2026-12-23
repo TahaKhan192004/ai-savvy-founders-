@@ -17,7 +17,7 @@
   };
 
   var state = { q: '', category: '', type: '', difficulty: '', sort: 'newest' };
-  var data = null, list = [], catByslug = {}, popularity = null, popularOk = false;
+  var data = null, list = [], catByslug = {}, popularity = null, popularOk = false, wantPopular = false;
   var today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Dubai' });
   var lastVisit = null, firstName = '';
 
@@ -63,7 +63,9 @@
     state.type = TYPE_NAMES[p.get('type')] ? p.get('type') : '';
     state.difficulty = LEVELS.indexOf(p.get('difficulty')) > -1 ? p.get('difficulty') : '';
     state.sort = SORTS[p.get('sort')] ? p.get('sort') : 'newest';
-    if (state.sort === 'popular' && !popularOk) state.sort = 'newest';
+    // A shared ?sort=popular link waits for the view data. If it never arrives, Newest is used.
+    wantPopular = state.sort === 'popular';
+    if (wantPopular && !popularOk) state.sort = 'newest';
   }
   function writeUrl() {
     var p = new URLSearchParams(location.search);
@@ -315,6 +317,7 @@
       clearTimeout(to);
       if (!p || typeof p !== 'object') return;
       popularity = p; popularOk = true;
+      if (wantPopular) state.sort = 'popular';
       var ranked = list.filter(visible).filter(function (r) { return p[r.slug] && p[r.slug].total >= 10; })
         .sort(function (a, b) { return (p[b.slug].d30 || 0) - (p[a.slug].d30 || 0); }).slice(0, 5);
       ranked.forEach(function (r) { popularTop[r.slug] = true; });
