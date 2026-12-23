@@ -1,0 +1,2380 @@
+{
+  "categories": [
+    {
+      "slug": "claude-setup",
+      "name": "Claude Setup and Basics",
+      "blurb": "First-time setup, files, instructions, handoffs",
+      "order": 1
+    },
+    {
+      "slug": "claude-code",
+      "name": "Claude Code",
+      "blurb": "Set up and use Claude Code",
+      "order": 2
+    },
+    {
+      "slug": "prompts",
+      "name": "Prompts and Cheat Codes",
+      "blurb": "Prompt packs and shortcuts",
+      "order": 3
+    },
+    {
+      "slug": "ai-agents",
+      "name": "AI Employees and Agents",
+      "blurb": "Agents and AI team setups",
+      "order": 4
+    },
+    {
+      "slug": "automation",
+      "name": "Automation and Connectors",
+      "blurb": "MCP, GHL, Apify, Composio, lead tools",
+      "order": 5
+    },
+    {
+      "slug": "content-social",
+      "name": "Content and Social",
+      "blurb": "Reels, carousels, captions, humanizing text",
+      "order": 6
+    },
+    {
+      "slug": "design-web",
+      "name": "Design and Websites",
+      "blurb": "Landing pages, brand, motion, visuals",
+      "order": 7
+    },
+    {
+      "slug": "marketing-sales",
+      "name": "Marketing and Sales",
+      "blurb": "Marketing skills, competitor work, sales prep",
+      "order": 8
+    },
+    {
+      "slug": "free-tools",
+      "name": "Free Tools and Apps",
+      "blurb": "Free stacks and small apps",
+      "order": 9
+    },
+    {
+      "slug": "planning",
+      "name": "Planning and Productivity",
+      "blurb": "Yearly plans, decluttering, routines",
+      "order": 10
+    },
+    {
+      "slug": "learning",
+      "name": "Courses and Videos",
+      "blurb": "Courses, talks, video lists, replays",
+      "order": 11
+    }
+  ],
+  "resources": [
+    {
+      "slug": "5-marketing-prompts",
+      "title": "5 marketing prompts that replace \"act like an expert\"",
+      "description": "\"Act like a marketing expert\" gives Claude nothing to work with. These 5 prompts force in your real numbers, content, and objections instead, so the output is specific enough to act on.",
+      "type": "cheatsheet",
+      "label": "PROMPT PACK",
+      "category": "prompts",
+      "difficulty": "Beginner",
+      "meta": "10 min",
+      "tags": [
+        "claude",
+        "marketing",
+        "content",
+        "prompts",
+        "replace",
+        "like"
+      ],
+      "date_added": "2026-10-12",
+      "category_source": "auto"
+    },
+    {
+      "slug": "action-taker-vs-perfectionist",
+      "title": "Action taker vs perfectionist",
+      "description": "Same Claude, same hour in the day. One founder ships a working AI system before lunch. The other is still perfecting it. The habits that separate the two, and when to actually slow down.",
+      "type": "guide",
+      "label": "MINDSET",
+      "category": "planning",
+      "difficulty": "All levels",
+      "meta": "5 min read",
+      "tags": [
+        "claude",
+        "action",
+        "taker",
+        "perfectionist"
+      ],
+      "date_added": "2026-10-12",
+      "category_source": "auto"
+    },
+    {
+      "slug": "10-systems",
+      "title": "10 systems you can build right now",
+      "description": "Ten complete AI systems, each one built from Claude plus one or two connectors, mapped to a documented SOP already on this site. Pick one, follow the setup, ship it.",
+      "type": "guide",
+      "label": "ROUND-UP",
+      "category": "ai-agents",
+      "difficulty": "All levels",
+      "meta": "15-45 min each",
+      "tags": [
+        "claude",
+        "systems",
+        "right"
+      ],
+      "date_added": "2026-10-11",
+      "category_source": "auto"
+    },
+    {
+      "slug": "meta-ads",
+      "title": "Connect Meta Ads and Higgsfield to Claude",
+      "description": "Connect Meta Ads and Higgsfield to Claude as custom connectors, check your ad performance in plain English, and build ad campaigns as paused drafts. No coding.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "automation",
+      "difficulty": "Beginner",
+      "meta": "7 min",
+      "tags": [
+        "claude",
+        "meta ads",
+        "higgsfield",
+        "connect"
+      ],
+      "date_added": "2026-10-09",
+      "category_source": "auto"
+    },
+    {
+      "slug": "web-design",
+      "title": "5 skills that turn Claude into a premium web designer",
+      "description": "A cheat sheet of five Claude skills, Taste, Impeccable, Playwright CLI, Emil Design Eng, and 3D Front-End, that stop AI websites from looking generic.",
+      "type": "cheatsheet",
+      "label": "CHEAT SHEET",
+      "category": "design-web",
+      "difficulty": "All levels",
+      "meta": "5 min read",
+      "tags": [
+        "claude",
+        "design",
+        "skills",
+        "turn",
+        "premium",
+        "designer"
+      ],
+      "date_added": "2026-09-18",
+      "category_source": "auto"
+    },
+    {
+      "slug": "upwork",
+      "title": "Automate your Upwork job search with Claude",
+      "description": "Step-by-step SOP for connecting Claude to Upwork with a scheduled task that finds matching jobs, checks client hire rate, and drafts proposals for your approval.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "automation",
+      "difficulty": "Beginner",
+      "meta": "10 min",
+      "tags": [
+        "claude",
+        "automate",
+        "upwork",
+        "search"
+      ],
+      "date_added": "2026-09-11",
+      "category_source": "auto"
+    },
+    {
+      "slug": "top-skills",
+      "title": "Top 11 Claude and Codex skills by GitHub stars",
+      "description": "The 11 most-starred Claude and Codex skill repos, with the GitHub source link, what each skill does, when to use it, the benefits, and a step-by-step install SOP.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "claude-code",
+      "difficulty": "Beginner",
+      "meta": "10 min/skill",
+      "tags": [
+        "claude",
+        "skill",
+        "github",
+        "codex",
+        "skills",
+        "stars"
+      ],
+      "date_added": "2026-10-05",
+      "category_source": "auto"
+    },
+    {
+      "slug": "three things to setup",
+      "title": "Three things to do the moment you open Claude",
+      "description": "The three-step setup most new Claude users skip entirely, done right in about fifteen minutes: memory, imported context, and the free training that actually helps.",
+      "type": "guide",
+      "label": "SETUP GUIDE",
+      "category": "claude-setup",
+      "difficulty": "Beginner",
+      "meta": "15 min",
+      "tags": [
+        "claude",
+        "free",
+        "three",
+        "things",
+        "moment",
+        "open"
+      ],
+      "date_added": "2026-08-24",
+      "category_source": "auto"
+    },
+    {
+      "slug": "tech-stack",
+      "title": "The business tech stack setup blueprint",
+      "description": "A practical setup blueprint for the AI Savvy Founders business tech stack: Google Workspace, Notion, GoHighLevel, Stripe, Asana, Slack, Instagram, ManyChat, Claude Code, and Vercel.",
+      "type": "guide",
+      "label": "SETUP GUIDE",
+      "category": "planning",
+      "difficulty": "Beginner",
+      "meta": "60 min",
+      "tags": [
+        "claude code",
+        "gohighlevel",
+        "instagram",
+        "slack",
+        "business",
+        "tech"
+      ],
+      "date_added": "2026-09-17",
+      "category_source": "auto"
+    },
+    {
+      "slug": "supabase",
+      "title": "Build a working quiz with Claude Code + Supabase",
+      "description": "Step-by-step SOP for non-technical founders to build a lead-generation quiz using Claude Code and Supabase. No quiz software, no monthly fee, full ownership of every answer.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "claude-code",
+      "difficulty": "Beginner",
+      "meta": "30 min",
+      "tags": [
+        "claude code",
+        "supabase",
+        "lead",
+        "working",
+        "quiz"
+      ],
+      "date_added": "2026-08-14",
+      "category_source": "auto"
+    },
+    {
+      "slug": "spreadsheet to dashboard",
+      "title": "Turn a spreadsheet into an interactive dashboard",
+      "description": "A step by step SOP for converting any CSV into a polished, interactive analytics dashboard artifact in Claude, using our master prompt.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "design-web",
+      "difficulty": "Beginner",
+      "meta": "15-20 min",
+      "tags": [
+        "claude",
+        "prompt",
+        "dashboard",
+        "turn",
+        "spreadsheet",
+        "interactive"
+      ],
+      "date_added": "2026-09-23",
+      "category_source": "auto"
+    },
+    {
+      "slug": "setup",
+      "title": "Set up Claude like a pro",
+      "description": "A four step setup guide for Claude on day one: the desktop app, memory settings, connected tools, and your first project.",
+      "type": "guide",
+      "label": "SETUP GUIDE",
+      "category": "claude-setup",
+      "difficulty": "Beginner",
+      "meta": "10 min",
+      "tags": [
+        "claude",
+        "like",
+        "setup"
+      ],
+      "date_added": "2026-08-27",
+      "category_source": "auto"
+    },
+    {
+      "slug": "revenue",
+      "title": "The 3-Prompt Income Sequence",
+      "description": "A step-by-step guide to running the 3-prompt income sequence in Claude: find your fastest path to your income goal, turn it into a 30-day plan, then compound it into recurring revenue.",
+      "type": "guide",
+      "label": "SETUP GUIDE",
+      "category": "prompts",
+      "difficulty": "Beginner",
+      "meta": "25 min",
+      "tags": [
+        "claude",
+        "prompt",
+        "plan",
+        "income",
+        "sequence"
+      ],
+      "date_added": "2026-08-25",
+      "category_source": "auto"
+    },
+    {
+      "slug": "repurposing",
+      "title": "The Repurposing Machine",
+      "description": "Build a Claude agent that repurposes your saved posts to LinkedIn every day, reading from a Google Sheet, publishing through Buffer, written in your voice.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "content-social",
+      "difficulty": "Beginner",
+      "meta": "45 min",
+      "tags": [
+        "claude",
+        "agent",
+        "linkedin",
+        "voice",
+        "repurposing",
+        "machine"
+      ],
+      "date_added": "2026-08-19",
+      "category_source": "auto"
+    },
+    {
+      "slug": "prompt-builder",
+      "title": "Install the Prompt Builder skill",
+      "description": "Step-by-step guide to download, install, and start using the Prompt Builder skill in Claude. Fix weak prompts and get better AI outputs in minutes.",
+      "type": "guide",
+      "label": "SETUP GUIDE",
+      "category": "claude-setup",
+      "difficulty": "Beginner",
+      "meta": "5 min",
+      "tags": [
+        "claude",
+        "skill",
+        "prompt",
+        "install",
+        "builder"
+      ],
+      "date_added": "2026-08-14",
+      "category_source": "auto"
+    },
+    {
+      "slug": "orbs",
+      "title": "Add Thinking Orbs to your AI app",
+      "description": "Standard operating procedure for installing Thinking Orbs, the open source animation library that replaces generic AI loading spinners with states matched to the task.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "design-web",
+      "difficulty": "Beginner",
+      "meta": "15 min",
+      "tags": [
+        "open source",
+        "animation",
+        "thinking",
+        "orbs"
+      ],
+      "date_added": "2026-09-27",
+      "category_source": "auto"
+    },
+    {
+      "slug": "morning-breif sop",
+      "title": "Build a daily Morning Brief agent with Claude",
+      "description": "A step-by-step SOP for building a Claude-powered Morning Brief agent that checks Calendar, Asana, Gmail, and Slack every morning and sends one clean briefing to your DMs.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "ai-agents",
+      "difficulty": "Intermediate",
+      "meta": "45 min",
+      "tags": [
+        "claude",
+        "agent",
+        "slack",
+        "daily",
+        "morning",
+        "brief"
+      ],
+      "date_added": "2026-09-10",
+      "category_source": "auto"
+    },
+    {
+      "slug": "markdown",
+      "title": "MarkItDown MCP setup for Claude Desktop",
+      "description": "Install Microsoft's MarkItDown MCP server for Claude Desktop. Convert PDFs, Word docs, Excel sheets, and PowerPoints to clean Markdown automatically. Cut token usage by up to 70%.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "automation",
+      "difficulty": "Beginner",
+      "meta": "5 min",
+      "tags": [
+        "claude",
+        "mcp",
+        "markitdown",
+        "setup",
+        "desktop"
+      ],
+      "date_added": "2026-08-14",
+      "category_source": "auto"
+    },
+    {
+      "slug": "maps-scrapper",
+      "title": "Google Maps Scraper Kit setup",
+      "description": "A beginner-friendly setup guide for the Google Maps Scraper Kit. No coding required: Claude Code runs the setup for you while you type plain English instructions.",
+      "type": "guide",
+      "label": "SETUP GUIDE",
+      "category": "automation",
+      "difficulty": "Beginner",
+      "meta": "20 min",
+      "tags": [
+        "claude code",
+        "google",
+        "maps",
+        "scraper",
+        "setup"
+      ],
+      "date_added": "2026-09-14",
+      "category_source": "auto"
+    },
+    {
+      "slug": "launch",
+      "title": "Website launch readiness checklist",
+      "description": "A 20-point standard operating procedure for auditing a website before launch, with copy-paste AI prompts for each check.",
+      "type": "checklist",
+      "label": "CHECKLIST",
+      "category": "marketing-sales",
+      "difficulty": "Beginner",
+      "meta": "90-120 min",
+      "tags": [
+        "website",
+        "checklist",
+        "launch",
+        "readiness"
+      ],
+      "date_added": "2026-09-15",
+      "category_source": "auto"
+    },
+    {
+      "slug": "jev",
+      "title": "Connect Jev to Claude and save tokens",
+      "description": "Step-by-step SOP to connect Jev, the fast decision model by TypeSafe, to Claude through OpenRouter, so Claude only spends tokens on work that needs real thinking.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "claude-code",
+      "difficulty": "Beginner",
+      "meta": "10 min",
+      "tags": [
+        "claude",
+        "connect",
+        "save",
+        "tokens"
+      ],
+      "date_added": "2026-10-07",
+      "category_source": "auto"
+    },
+    {
+      "slug": "gumloop",
+      "title": "Connect Google Sheets to Claude via Gumloop MCP",
+      "description": "Give Claude direct read and write access to your Google Sheets. No code, no API keys, no middleware you have to maintain.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "automation",
+      "difficulty": "Beginner",
+      "meta": "10 min",
+      "tags": [
+        "claude",
+        "mcp",
+        "gumloop",
+        "connect",
+        "google",
+        "sheets"
+      ],
+      "date_added": "2026-08-14",
+      "category_source": "auto"
+    },
+    {
+      "slug": "guide-mirofish",
+      "title": "Simulate your launch with MiroFish",
+      "description": "A step-by-step guide to using MiroFish, an AI simulation tool, to test how a virtual crowd reacts to your launch, then turn objections into real customer tests.",
+      "type": "guide",
+      "label": "SETUP GUIDE",
+      "category": "marketing-sales",
+      "difficulty": "Beginner",
+      "meta": "30 min",
+      "tags": [
+        "simulate",
+        "launch",
+        "mirofish"
+      ],
+      "date_added": "2026-09-30",
+      "category_source": "auto"
+    },
+    {
+      "slug": "guide-humanizer",
+      "title": "Install the Humanizer skill",
+      "description": "What the Humanizer skill does and how to install it in Claude and ChatGPT in under five minutes. Rewrite AI-sounding drafts so they read like you wrote them.",
+      "type": "guide",
+      "label": "SETUP GUIDE",
+      "category": "content-social",
+      "difficulty": "Beginner",
+      "meta": "5 min",
+      "tags": [
+        "claude",
+        "skill",
+        "chatgpt",
+        "install",
+        "humanizer"
+      ],
+      "date_added": "2026-09-17",
+      "category_source": "auto"
+    },
+    {
+      "slug": "everyday-business",
+      "title": "Deploy the right AI agent for your business",
+      "description": "Step-by-step SOP for deploying AI agents in restaurants, gyms, e-commerce, auto repair, real estate, financial advice, agencies and clinics.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "ai-agents",
+      "difficulty": "Beginner",
+      "meta": "20 min read",
+      "tags": [
+        "agent",
+        "deploy",
+        "right",
+        "business"
+      ],
+      "date_added": "2026-09-29",
+      "category_source": "auto"
+    },
+    {
+      "slug": "daily-mvp",
+      "title": "Daily MVP, automate your morning briefing",
+      "description": "A step by step SOP for building a Claude scheduled task that reads your calendar, tasks, inbox, and Slack every morning and DMs you the three things that need you.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "ai-agents",
+      "difficulty": "Beginner",
+      "meta": "10-15 min",
+      "tags": [
+        "claude",
+        "slack",
+        "daily",
+        "automate",
+        "morning",
+        "briefing"
+      ],
+      "date_added": "2026-08-29",
+      "category_source": "auto"
+    },
+    {
+      "slug": "custom-gpt",
+      "title": "Convert Custom GPTs into Skills and Plugins before they retire",
+      "description": "A step by step SOP for turning a retiring Custom GPT into a reusable Skill and a connected Plugin, so the workflow keeps working with no lost thinking.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "claude-setup",
+      "difficulty": "Beginner",
+      "meta": "35-45 min",
+      "tags": [
+        "skill",
+        "convert",
+        "custom",
+        "gpts",
+        "skills",
+        "plugins"
+      ],
+      "date_added": "2026-09-24",
+      "category_source": "auto"
+    },
+    {
+      "slug": "custom instructions",
+      "title": "Stop Claude from draining tokens mid-project",
+      "description": "A step-by-step SOP for pasting a token-efficiency custom instruction into Claude so long project sessions stop cutting off mid-deliverable.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "claude-setup",
+      "difficulty": "Beginner",
+      "meta": "5 min",
+      "tags": [
+        "claude",
+        "stop",
+        "draining",
+        "tokens",
+        "project"
+      ],
+      "date_added": "2026-09-18",
+      "category_source": "auto"
+    },
+    {
+      "slug": "comparison",
+      "title": "Choose and set up an AI agent for your small business",
+      "description": "Step-by-step SOP to choose between OpenAI Dots, Meta Muse and Grok Bot for a small business, connect it safely, and decide after a 7-day trial.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "ai-agents",
+      "difficulty": "Beginner",
+      "meta": "~1 hr",
+      "tags": [
+        "agent",
+        "choose",
+        "small",
+        "business"
+      ],
+      "date_added": "2026-10-07",
+      "category_source": "auto"
+    },
+    {
+      "slug": "codes",
+      "title": "7 codes to type before your prompts",
+      "description": "Seven codes that turn Claude into seven different specialists. Type the word, then ask your question. A quick reference cheat sheet from AI Savvy Founders.",
+      "type": "cheatsheet",
+      "label": "CHEAT SHEET",
+      "category": "prompts",
+      "difficulty": "Beginner",
+      "meta": "2 min read",
+      "tags": [
+        "claude",
+        "codes",
+        "type",
+        "before",
+        "prompts"
+      ],
+      "date_added": "2026-08-27",
+      "category_source": "auto"
+    },
+    {
+      "slug": "chatgpt-commands",
+      "title": "ChatGPT image creation commands",
+      "description": "A standard operating procedure for using slash-style image creation commands in ChatGPT to generate product photography, lifestyle shots, technical visuals, and ad creative fast.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "prompts",
+      "difficulty": "Beginner",
+      "meta": "10 min",
+      "tags": [
+        "chatgpt",
+        "image",
+        "creation",
+        "commands"
+      ],
+      "date_added": "2026-09-01",
+      "category_source": "auto"
+    },
+    {
+      "slug": "brand-support",
+      "title": "Branded truck video with Google Flow",
+      "description": "Simple SOP for making a 6-second vertical dashcam brand video in Google Flow. One prompt to copy, one negative prompt, five steps.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "content-social",
+      "difficulty": "Beginner",
+      "meta": "15-20 min",
+      "tags": [
+        "prompt",
+        "video",
+        "brand",
+        "google flow",
+        "branded",
+        "truck"
+      ],
+      "date_added": "2026-09-28",
+      "category_source": "auto"
+    },
+    {
+      "slug": "Four Plugins",
+      "title": "Let your coding agent set up 4 Claude Code plugins",
+      "description": "A plain-English SOP for setting up four Claude Code plugins (Graphify, Ponytail, OmniRoute, Agent Skills). Paste one instruction per step and your coding agent does the work.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "claude-code",
+      "difficulty": "Beginner",
+      "meta": "30 min",
+      "tags": [
+        "claude code",
+        "agent",
+        "coding",
+        "plugins"
+      ],
+      "date_added": "2026-10-08",
+      "category_source": "auto"
+    },
+    {
+      "slug": "28-tools",
+      "title": "28 Claude tools every founder needs",
+      "description": "Complete setup guide for the 28 essential Claude skills, plugins, and connectors that turn you into a top 1% AI power user. Step-by-step installation, use cases, and sources.",
+      "type": "guide",
+      "label": "SETUP GUIDE",
+      "category": "claude-setup",
+      "difficulty": "Beginner",
+      "meta": "90 min",
+      "tags": [
+        "claude",
+        "tools",
+        "every",
+        "founder",
+        "needs"
+      ],
+      "date_added": "2026-08-21",
+      "category_source": "auto"
+    },
+    {
+      "slug": "masterclass",
+      "title": "Masterclass replay",
+      "description": "Watch the Claude for Founders Masterclass",
+      "type": "guide",
+      "label": "REPLAY",
+      "category": "learning",
+      "difficulty": "All levels",
+      "meta": "Video",
+      "tags": [
+        "claude",
+        "masterclass",
+        "replay"
+      ],
+      "date_added": "2026-08-18",
+      "category_source": "auto",
+      "url": "https://aisavvyfounders.com/masterclass"
+    },
+    {
+      "slug": "google-flow",
+      "title": "Eleven hooks that stop the scroll, Google Flow",
+      "description": "Eleven scroll-stopping visual effects you can make from one photo and one prompt inside Google Flow. Full prompts and tips for each hook.",
+      "type": "cheatsheet",
+      "label": "CHEAT SHEET",
+      "category": "content-social",
+      "difficulty": "Beginner",
+      "meta": "5 min read",
+      "tags": [
+        "prompt",
+        "google flow",
+        "eleven",
+        "hooks",
+        "stop",
+        "scroll"
+      ],
+      "date_added": "2026-06-30",
+      "category_source": "auto"
+    },
+    {
+      "slug": "web-design-guide",
+      "title": "Elite web design with Claude Code",
+      "description": "Gives Claude a full design vocabulary, typography, color, spacing, layout, and 44 deterministic anti-pattern rules, for interfaces that don't look AI-generated.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "design-web",
+      "difficulty": "Intermediate",
+      "meta": "30 min",
+      "tags": [
+        "claude code",
+        "design",
+        "elite"
+      ],
+      "date_added": "2026-06-24",
+      "category_source": "auto"
+    },
+    {
+      "slug": "talk-to-crm",
+      "title": "Talk to your CRM like a person",
+      "description": "Use Claude to read your CRM in plain English. Pull contact histories, find stale deals, draft follow-ups, and tidy your pipeline without clicking through screens.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "automation",
+      "difficulty": "Beginner",
+      "meta": "10 min",
+      "tags": [
+        "claude",
+        "crm",
+        "talk",
+        "like",
+        "person"
+      ],
+      "date_added": "2026-07-11",
+      "category_source": "auto"
+    },
+    {
+      "slug": "masterclass/claude-in-slack",
+      "title": "Set up and use Claude Tag in Slack",
+      "description": "A step-by-step SOP for pairing Claude Tag with your Slack workspace, granting tool access, setting spend limits, and rolling it out to your team.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "automation",
+      "difficulty": "Beginner",
+      "meta": "25 min",
+      "tags": [
+        "claude",
+        "slack",
+        "pairing"
+      ],
+      "date_added": "2026-06-30",
+      "category_source": "auto"
+    },
+    {
+      "slug": "how to schedule a task in cowork",
+      "title": "Set up a scheduled task in Claude Cowork",
+      "description": "Set up a recurring scheduled task in Claude Cowork that automatically repurposes your transcripts into reel scripts, LinkedIn posts, Facebook posts, and carousels.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "automation",
+      "difficulty": "Beginner",
+      "meta": "20 min",
+      "tags": [
+        "claude",
+        "cowork",
+        "linkedin",
+        "reel",
+        "scheduled",
+        "task"
+      ],
+      "date_added": "2026-07-22",
+      "category_source": "auto"
+    },
+    {
+      "slug": "content-calendar",
+      "title": "Research-driven content calendar",
+      "description": "Build a full month of Instagram content grounded in competitor research using Claude and the Apify connector.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "content-social",
+      "difficulty": "Intermediate",
+      "meta": "25 min",
+      "tags": [
+        "claude",
+        "apify",
+        "instagram",
+        "content",
+        "research",
+        "driven"
+      ],
+      "date_added": "2026-07-11",
+      "category_source": "auto"
+    },
+    {
+      "slug": "remotion",
+      "title": "Create motion graphics with Claude Code and Remotion",
+      "description": "No terminal, no video editor. Describe the graphic, preview it, render it, render-quality motion graphics with Claude Code (Desktop) plus Remotion.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "design-web",
+      "difficulty": "Beginner",
+      "meta": "15 min",
+      "tags": [
+        "claude code",
+        "video",
+        "remotion",
+        "create",
+        "graphics"
+      ],
+      "date_added": "2026-07-03",
+      "category_source": "auto"
+    },
+    {
+      "slug": "magnific",
+      "title": "Claude + Magnific MCP",
+      "description": "Standard operating procedure for connecting Claude to Magnific MCP and generating production-grade images, videos, and creative assets directly from chat.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "design-web",
+      "difficulty": "Intermediate",
+      "meta": "20 min",
+      "tags": [
+        "claude",
+        "mcp",
+        "magnific"
+      ],
+      "date_added": "2026-06-28",
+      "category_source": "auto"
+    },
+    {
+      "slug": "loops",
+      "title": "Claude Code Loop Pack, /goal and /loop",
+      "description": "A step-by-step SOP for running /goal and /loop inside Claude Code. Stop prompting one task at a time and start building autonomous loops that finish the job while you step away.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "claude-code",
+      "difficulty": "Intermediate",
+      "meta": "20 min",
+      "tags": [
+        "claude code",
+        "loop",
+        "pack",
+        "goal"
+      ],
+      "date_added": "2026-06-29",
+      "category_source": "auto"
+    },
+    {
+      "slug": "landing-page",
+      "title": "Build a landing page from nothing with Claude Code",
+      "description": "Use Claude Code to build a complete, branded landing page from a short brief. No page builder, no developer, no templates.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "design-web",
+      "difficulty": "Intermediate",
+      "meta": "15 min",
+      "tags": [
+        "claude code",
+        "landing page",
+        "nothing"
+      ],
+      "date_added": "2026-07-11",
+      "category_source": "auto"
+    },
+    {
+      "slug": "find skills",
+      "title": "Install the Find Skills skill for Claude Code",
+      "description": "Step-by-step SOP for installing and using Vercel Labs' Find Skills skill in Claude Code. Search, discover, and install community-built skills from your terminal.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "claude-code",
+      "difficulty": "Beginner",
+      "meta": "5 min",
+      "tags": [
+        "claude code",
+        "skill",
+        "install",
+        "find",
+        "skills"
+      ],
+      "date_added": "2026-07-24",
+      "category_source": "auto"
+    },
+    {
+      "slug": "higgsfield",
+      "title": "Generate UGC video ads with Claude + Higgsfield",
+      "description": "Step-by-step SOP for connecting Claude to Higgsfield and generating UGC-style video ads from a single product photo. Includes MCP setup, skill method, and ready-to-use prompts.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "content-social",
+      "difficulty": "Beginner",
+      "meta": "15 min",
+      "tags": [
+        "claude",
+        "mcp",
+        "skill",
+        "higgsfield",
+        "video",
+        "generate"
+      ],
+      "date_added": "2026-07-04",
+      "category_source": "auto"
+    },
+    {
+      "slug": "fable5",
+      "title": "Fable 5 operating procedure",
+      "description": "A repeatable operating procedure for getting first-shot, reliable output from Claude Fable 5. Six shifts that change how the model works for solo founders and service businesses.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "claude-setup",
+      "difficulty": "Beginner",
+      "meta": "15 min",
+      "tags": [
+        "claude",
+        "fable",
+        "operating",
+        "procedure"
+      ],
+      "date_added": "2026-07-05",
+      "category_source": "auto"
+    },
+    {
+      "slug": "carousel",
+      "title": "Design Instagram carousels with Claude Design",
+      "description": "Build branded Instagram carousels from scratch using Claude Design. Create a design system from screenshots, generate slides, and export ready-to-post images.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "content-social",
+      "difficulty": "Beginner",
+      "meta": "15 min",
+      "tags": [
+        "claude",
+        "instagram",
+        "design",
+        "carousels"
+      ],
+      "date_added": "2026-07-11",
+      "category_source": "auto"
+    },
+    {
+      "slug": "how to create a brand design skill",
+      "title": "Create a brand-specific design skill for Claude",
+      "description": "Package your brand design system into a custom Claude skill so every page, deck, and document comes out on-brand automatically.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "design-web",
+      "difficulty": "Intermediate",
+      "meta": "45 min",
+      "tags": [
+        "claude",
+        "skill",
+        "design",
+        "brand",
+        "create",
+        "specific"
+      ],
+      "date_added": "2026-07-22",
+      "category_source": "auto"
+    },
+    {
+      "slug": "meta",
+      "title": "Connect Meta Ads to Claude via MCP",
+      "description": "Manage campaigns, check ROAS, and optimise ad spend from a single chat interface using the Meta Ads MCP connector.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "automation",
+      "difficulty": "Beginner",
+      "meta": "10 min",
+      "tags": [
+        "claude",
+        "mcp",
+        "meta ads",
+        "connect"
+      ],
+      "date_added": "2026-07-21",
+      "category_source": "auto"
+    },
+    {
+      "slug": "ghl-mcp",
+      "title": "Connect GoHighLevel MCP to Claude Co-Work",
+      "description": "Set up scheduled agents to automate contacts, conversations, leads, and daily operations inside your CRM directly from Claude Desktop.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "automation",
+      "difficulty": "Beginner",
+      "meta": "20 min",
+      "tags": [
+        "claude",
+        "mcp",
+        "gohighlevel",
+        "crm",
+        "connect",
+        "work"
+      ],
+      "date_added": "2026-07-17",
+      "category_source": "auto"
+    },
+    {
+      "slug": "composio",
+      "title": "Connect Composio to Claude via custom connector",
+      "description": "A step-by-step SOP for connecting your Composio account to Claude as a custom MCP connector, giving Claude access to over 1000 apps through one connection.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "automation",
+      "difficulty": "Beginner",
+      "meta": "10 min",
+      "tags": [
+        "claude",
+        "mcp",
+        "composio",
+        "connect",
+        "custom",
+        "connector"
+      ],
+      "date_added": "2026-08-06",
+      "category_source": "auto"
+    },
+    {
+      "slug": "apify",
+      "title": "Competitor intelligence with Claude and Apify",
+      "description": "Run full competitor teardowns and build lead lists using Claude connected to Apify. Connect the tool once, then get an intelligence brief in minutes.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "marketing-sales",
+      "difficulty": "Beginner",
+      "meta": "10 min",
+      "tags": [
+        "claude",
+        "apify",
+        "lead",
+        "competitor",
+        "intelligence"
+      ],
+      "date_added": "2026-07-07",
+      "category_source": "auto"
+    },
+    {
+      "slug": "ai-sales-prep",
+      "title": "AI sales call prep",
+      "description": "Walk into every discovery call already knowing your lead. Claude pulls their CRM record, researches them online, and hands you a one-page call brief.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "marketing-sales",
+      "difficulty": "Beginner",
+      "meta": "10 min",
+      "tags": [
+        "claude",
+        "crm",
+        "lead",
+        "sales",
+        "call",
+        "prep"
+      ],
+      "date_added": "2026-07-11",
+      "category_source": "auto"
+    },
+    {
+      "slug": "email-skill",
+      "title": "Winning email copy, free Claude skill",
+      "description": "A free Claude skill that turns what you're selling into a story-driven email. Install it in minutes and stop staring at a blank screen.",
+      "type": "guide",
+      "label": "SETUP GUIDE",
+      "category": "marketing-sales",
+      "difficulty": "All levels",
+      "meta": "2 min",
+      "tags": [
+        "claude",
+        "skill",
+        "email",
+        "free",
+        "winning",
+        "copy"
+      ],
+      "date_added": "2026-07-01",
+      "category_source": "auto"
+    },
+    {
+      "slug": "carousel-design",
+      "title": "Pro-level carousel design with Claude",
+      "description": "Step-by-step guide to designing on-brand Instagram carousels using Claude Code. Set up your brand system, generate slides, and post in minutes.",
+      "type": "guide",
+      "label": "SETUP GUIDE",
+      "category": "content-social",
+      "difficulty": "Beginner",
+      "meta": "15 min",
+      "tags": [
+        "claude code",
+        "instagram",
+        "carousel",
+        "design",
+        "brand",
+        "level"
+      ],
+      "date_added": "2026-06-25",
+      "category_source": "auto"
+    },
+    {
+      "slug": "linkedin-leads-sourcing",
+      "title": "LinkedIn Lead Engine, setup & run guide",
+      "description": "Connect Apify, build voice.md and icp.md, create the Project, and run repeatable batches that find, score, and draft outreach to LinkedIn leads.",
+      "type": "guide",
+      "label": "SETUP GUIDE",
+      "category": "marketing-sales",
+      "difficulty": "Intermediate",
+      "meta": "25 min",
+      "tags": [
+        "apify",
+        "linkedin",
+        "lead",
+        "voice",
+        "icp",
+        "engine"
+      ],
+      "date_added": "2026-07-11",
+      "category_source": "auto"
+    },
+    {
+      "slug": "file-sorter",
+      "title": "AI File Sorter: sort photos and videos with local AI",
+      "description": "Download the AI Savvy Sorter, a single HTML file that uses an AI model on your laptop to sort photos and videos into folders. Nothing is uploaded.",
+      "type": "guide",
+      "label": "SETUP GUIDE",
+      "category": "free-tools",
+      "difficulty": "Beginner",
+      "meta": "15 min",
+      "tags": [
+        "file",
+        "sorter",
+        "photos",
+        "videos",
+        "local"
+      ],
+      "date_added": "2026-10-30",
+      "category_source": "auto"
+    },
+    {
+      "slug": "whatsapp-agent",
+      "title": "Build a WhatsApp AI agent with Claude Code + Kapso",
+      "description": "Connect Claude Code to Kapso, build an AI agent for your business and deploy it to answer customer messages on WhatsApp. Nine copy-and-paste prompts, no terminal.",
+      "type": "guide",
+      "label": "SETUP GUIDE",
+      "category": "ai-agents",
+      "difficulty": "Intermediate",
+      "meta": "2 hrs",
+      "tags": [
+        "claude code",
+        "agent",
+        "whatsapp",
+        "kapso"
+      ],
+      "date_added": "2026-11-02",
+      "category_source": "auto"
+    },
+    {
+      "slug": "claude-cheat-codes",
+      "title": "Claude cheat codes: 5 prompt shortcuts for sharper output",
+      "description": "Set up /brutal, /steelman, /eli5, /what am i missing? and /10x this so Claude gives honest critique, stronger counterarguments and bigger ideas on demand.",
+      "type": "guide",
+      "label": "SETUP GUIDE",
+      "category": "claude-setup",
+      "difficulty": "Beginner",
+      "meta": "30 min",
+      "tags": [
+        "claude",
+        "prompt",
+        "cheat",
+        "codes",
+        "shortcuts",
+        "sharper"
+      ],
+      "date_added": "2026-11-02",
+      "category_source": "auto"
+    },
+    {
+      "slug": "sorter",
+      "title": "Image Sorter: build a photo sorter with one Claude Code prompt",
+      "description": "Paste one prompt into Claude Code to build a one-page photo and video sorter with a flying-photos animation, real folder sorting and an Undo button.",
+      "type": "guide",
+      "label": "SETUP GUIDE",
+      "category": "free-tools",
+      "difficulty": "Beginner",
+      "meta": "30 min",
+      "tags": [
+        "claude code",
+        "prompt",
+        "animation",
+        "video",
+        "image",
+        "sorter"
+      ],
+      "date_added": "2026-11-02",
+      "category_source": "auto"
+    },
+    {
+      "slug": "how to create a icp.md file",
+      "title": "How to create an icp.md file",
+      "description": "Step-by-step guide to building an icp.md file: a single ideal customer profile document your AI reads before writing any marketing, sales, or content piece.",
+      "type": "guide",
+      "label": "SETUP GUIDE",
+      "category": "claude-setup",
+      "difficulty": "Beginner",
+      "meta": "60 min",
+      "tags": [
+        "marketing",
+        "sales",
+        "content",
+        "icp",
+        "create",
+        "file"
+      ],
+      "date_added": "2026-07-22",
+      "category_source": "auto"
+    },
+    {
+      "slug": "how to create a skill",
+      "title": "How to create a Claude skill, step by step",
+      "description": "A general step-by-step guide to creating a custom Claude skill: choosing the task, writing SKILL.md, structuring the folder, uploading, and testing.",
+      "type": "guide",
+      "label": "SETUP GUIDE",
+      "category": "claude-setup",
+      "difficulty": "Beginner",
+      "meta": "30 min",
+      "tags": [
+        "claude",
+        "skill",
+        "create"
+      ],
+      "date_added": "2026-07-22",
+      "category_source": "auto"
+    },
+    {
+      "slug": "creating a voice skill",
+      "title": "Create a voice skill from your own writing",
+      "description": "A step-by-step voice extraction workflow: mine your own emails, blogs, and social posts for your real writing voice, then package it into a custom Claude skill.",
+      "type": "guide",
+      "label": "SETUP GUIDE",
+      "category": "content-social",
+      "difficulty": "Intermediate",
+      "meta": "90 min",
+      "tags": [
+        "claude",
+        "skill",
+        "voice",
+        "create",
+        "writing"
+      ],
+      "date_added": "2026-07-22",
+      "category_source": "auto"
+    },
+    {
+      "slug": "yt-skill",
+      "title": "Claude-YouTube skill setup",
+      "description": "Install a Claude Code skill that turns your terminal into a YouTube growth consultant, grounded in platform benchmarks and your channel's real data.",
+      "type": "guide",
+      "label": "SETUP GUIDE",
+      "category": "content-social",
+      "difficulty": "Beginner",
+      "meta": "15 min",
+      "tags": [
+        "claude code",
+        "skill",
+        "youtube",
+        "setup"
+      ],
+      "date_added": "2026-06-24",
+      "category_source": "auto"
+    },
+    {
+      "slug": "content intel system",
+      "title": "Build your content intel system",
+      "description": "Set up a research-first content system in Claude that mines what works in your niche, then creates content across 4 platforms in your voice.",
+      "type": "guide",
+      "label": "SETUP GUIDE",
+      "category": "content-social",
+      "difficulty": "Intermediate",
+      "meta": "45 min",
+      "tags": [
+        "claude",
+        "voice",
+        "content",
+        "intel",
+        "system"
+      ],
+      "date_added": "2026-07-24",
+      "category_source": "auto"
+    },
+    {
+      "slug": "30-things-claude",
+      "title": "30 things I'd install first in Claude",
+      "description": "The complete beginner's setup guide for Claude. 7 skills, 8 MCPs, 8 plugins, and 7 built-in features, with step-by-step instructions for installing each one.",
+      "type": "guide",
+      "label": "SETUP GUIDE",
+      "category": "claude-setup",
+      "difficulty": "Beginner",
+      "meta": "30-45 min",
+      "tags": [
+        "claude",
+        "things",
+        "install",
+        "first"
+      ],
+      "date_added": "2026-08-11",
+      "category_source": "auto"
+    },
+    {
+      "slug": "claude-ai-employees",
+      "title": "Your 6 Claude AI employees: roles + copy-paste prompts",
+      "description": "Meet Ana, Alex, Sam, Felix, Kim and Rhea: Chief of Staff, Content, Outreach, Funnel Builder, Repurposer and Reporting. What each does, what it needs, and the prompt to build it.",
+      "type": "guide",
+      "label": "SETUP GUIDE",
+      "category": "ai-agents",
+      "difficulty": "Intermediate",
+      "meta": "3 hrs",
+      "tags": [
+        "claude",
+        "prompt",
+        "content",
+        "employees",
+        "roles",
+        "copy"
+      ],
+      "date_added": "2026-11-05",
+      "category_source": "auto"
+    },
+    {
+      "slug": "claude-business-agents",
+      "title": "SOP: Build 10 business agents inside Claude (no code)",
+      "description": "One build framework, ten approval-based agents: WhatsApp booking, inbox, follow-up, chief of staff, sales, content, invoices, proposals, FAQ and reporting. Copy-paste skills and scheduled prompts included.",
+      "type": "guide",
+      "label": "SOP",
+      "category": "ai-agents",
+      "difficulty": "Intermediate",
+      "meta": "2-4 hrs / agent",
+      "tags": [
+        "claude",
+        "whatsapp",
+        "sales",
+        "content",
+        "business",
+        "agents"
+      ],
+      "date_added": "2026-11-06",
+      "category_source": "auto"
+    },
+    {
+      "slug": "repos",
+      "title": "SOP: 7 free open-source tools for lead gen and automation",
+      "description": "A free, self-hosted pipeline to find leads, enrich them, verify emails, reach out, automate monitoring and handle replies: Google Maps Scraper, Scout, Crawl4AI, check-if-email-exists, OpenOutreach, Huginn and Chatwoot.",
+      "type": "guide",
+      "label": "SOP",
+      "category": "automation",
+      "difficulty": "Intermediate",
+      "meta": "15 min read",
+      "tags": [
+        "email",
+        "free",
+        "automation",
+        "lead",
+        "open",
+        "source"
+      ],
+      "date_added": "2026-11-06",
+      "category_source": "auto"
+    },
+    {
+      "slug": "instagram-skills",
+      "title": "Run your Instagram with Claude: 13 free skills",
+      "description": "Install a free pack of Claude skills for hooks, reel scripts, captions, carousels, your weekly plan and comment replies, all in your voice. Includes a week-on-autopilot routine and prompt cheat sheet.",
+      "type": "guide",
+      "label": "SETUP GUIDE",
+      "category": "content-social",
+      "difficulty": "Beginner",
+      "meta": "10 min",
+      "tags": [
+        "claude",
+        "prompt",
+        "instagram",
+        "free",
+        "reel",
+        "voice"
+      ],
+      "date_added": "2026-11-07",
+      "category_source": "auto"
+    },
+    {
+      "slug": "ai-photo-prompt-shortcuts",
+      "title": "46 AI photo prompt shortcuts: turn one photo into a whole shoot",
+      "description": "Fashion, camera, cinematic, surreal and unusual looks. Upload a photo to ChatGPT, type a shortcut like /high-fashion or /fisheye, and see what it creates.",
+      "type": "guide",
+      "label": "PROMPT LIST",
+      "category": "prompts",
+      "difficulty": "Beginner",
+      "meta": "2 min",
+      "tags": [
+        "prompt",
+        "chatgpt",
+        "photo",
+        "shortcuts",
+        "turn",
+        "whole"
+      ],
+      "date_added": "2026-11-09",
+      "category_source": "auto"
+    },
+    {
+      "slug": "second brain",
+      "title": "SOP: Save Claude and ChatGPT chats to GitHub",
+      "description": "Set up one private repo that remembers every useful chat from both apps. Then use three commands in any chat: save to repo, show [date] and open [date] [file].",
+      "type": "guide",
+      "label": "SOP",
+      "category": "claude-setup",
+      "difficulty": "Intermediate",
+      "meta": "30 min",
+      "tags": [
+        "claude",
+        "github",
+        "chatgpt",
+        "save",
+        "chats"
+      ],
+      "date_added": "2026-11-09",
+      "category_source": "auto"
+    },
+    {
+      "slug": "detailed-prompt",
+      "title": "The deeper prompt: get better results from Claude on any task",
+      "description": "One prompt to paste in front of any task so Claude works out what an expert would do, then rewrites your request to match. Includes a detailed version and example use cases.",
+      "type": "guide",
+      "label": "SOP",
+      "category": "claude-setup",
+      "difficulty": "Beginner",
+      "meta": "1 min",
+      "tags": [
+        "claude",
+        "prompt",
+        "deeper",
+        "better",
+        "results",
+        "task"
+      ],
+      "date_added": "2026-11-09",
+      "category_source": "auto"
+    },
+    {
+      "slug": "stanford",
+      "title": "How LLMs are built: a step-by-step SOP",
+      "description": "From raw internet text to a working assistant: tokenizers, data, scaling laws, cost, fine-tuning, RLHF and DPO, evaluation and GPU systems. Based on a Stanford lecture.",
+      "type": "guide",
+      "label": "SOP",
+      "category": "learning",
+      "difficulty": "Beginner",
+      "meta": "30 min read",
+      "tags": [
+        "llms",
+        "built",
+        "internet"
+      ],
+      "date_added": "2026-11-09",
+      "category_source": "auto"
+    },
+    {
+      "slug": "claude-code-starter",
+      "title": "Claude Code starter: set up in 10 minutes, plus 8 use cases",
+      "description": "Set up Claude Code in the Claude desktop app with no coding. Includes a CLAUDE.md template and eight ready-to-use projects: landing page, file sorting, quote calculator, image resizing and more.",
+      "type": "guide",
+      "label": "SETUP GUIDE",
+      "category": "claude-code",
+      "difficulty": "Beginner",
+      "meta": "10 min",
+      "tags": [
+        "claude code",
+        "landing page",
+        "template",
+        "starter",
+        "minutes",
+        "plus"
+      ],
+      "date_added": "2026-11-10",
+      "category_source": "auto"
+    },
+    {
+      "slug": "claude-roadmap",
+      "title": "Claude roadmap: from beginner to pro in 10 steps",
+      "description": "Turn saved AI tutorials into something you use. Ten steps from real tasks and better prompting to Projects, connectors, tiny tools, Claude Code, your first agent and demos.",
+      "type": "guide",
+      "label": "SOP",
+      "category": "claude-setup",
+      "difficulty": "Beginner",
+      "meta": "10 steps",
+      "tags": [
+        "claude code",
+        "agent",
+        "roadmap",
+        "beginner",
+        "steps"
+      ],
+      "date_added": "2026-11-10",
+      "category_source": "auto"
+    },
+    {
+      "slug": "fridge-chef",
+      "title": "Fridge Chef: turn a fridge photo into a week of meals",
+      "description": "Download the Fridge Chef app and publish it as your own Claude artifact. Photograph your fridge, pick a cuisine, and get a week of breakfast, lunch and dinner ideas with a shopping list.",
+      "type": "guide",
+      "label": "FREE APP",
+      "category": "free-tools",
+      "difficulty": "Beginner",
+      "meta": "5 min",
+      "tags": [
+        "claude",
+        "fridge",
+        "chef",
+        "turn",
+        "photo",
+        "week"
+      ],
+      "date_added": "2026-11-11",
+      "category_source": "auto"
+    },
+    {
+      "slug": "ball-swinging",
+      "title": "Ball swinging: make a 15-second reel with one prompt",
+      "description": "Paste one prompt into Claude or Claude Code (Opus 5.5 for best results) to build a 15-second vertical reel with bold text, smooth motion and sound effects for your business.",
+      "type": "guide",
+      "label": "PROMPT",
+      "category": "prompts",
+      "difficulty": "Beginner",
+      "meta": "15 min",
+      "tags": [
+        "claude code",
+        "prompt",
+        "reel",
+        "ball",
+        "swinging",
+        "second"
+      ],
+      "date_added": "2026-11-11",
+      "category_source": "auto"
+    },
+    {
+      "slug": "six-skills",
+      "title": "6 free AI courses to take before 2027",
+      "description": "Prompting, AI fluency, Claude Code, MCP, skills and agents. Every course link in one place, what each covers, and a seven-week plan to work through them one at a time.",
+      "type": "guide",
+      "label": "LEARNING PATH",
+      "category": "learning",
+      "difficulty": "Beginner",
+      "meta": "6 courses",
+      "tags": [
+        "claude code",
+        "mcp",
+        "free",
+        "course",
+        "plan",
+        "courses"
+      ],
+      "date_added": "2026-11-12",
+      "category_source": "auto"
+    },
+    {
+      "slug": "color-grade",
+      "title": "Color grade: match any movie look with one prompt",
+      "description": "Give Claude Code your clip and a still from a movie. It measures the colours, builds the grade, renders your graded video, and saves a .cube LUT you can reuse in CapCut, Premiere or DaVinci.",
+      "type": "guide",
+      "label": "PROMPT",
+      "category": "prompts",
+      "difficulty": "Beginner",
+      "meta": "10 min",
+      "tags": [
+        "claude code",
+        "prompt",
+        "video",
+        "color",
+        "grade",
+        "match"
+      ],
+      "date_added": "2026-11-13",
+      "category_source": "auto"
+    },
+    {
+      "slug": "2027",
+      "title": "Plan your 2027 with Claude: one prompt, one page",
+      "description": "Claude interviews you one question at a time, then writes your year on a single page: goals with numbers and dates, monthly steps, the numbers to check and what to do this Monday.",
+      "type": "guide",
+      "label": "PROMPT",
+      "category": "planning",
+      "difficulty": "Beginner",
+      "meta": "20-30 min",
+      "tags": [
+        "claude",
+        "prompt",
+        "plan",
+        "2027",
+        "page"
+      ],
+      "date_added": "2026-11-14",
+      "category_source": "auto"
+    },
+    {
+      "slug": "website-legal-check",
+      "title": "Website legal check: one prompt to find the gaps",
+      "description": "Claude goes through your site and drafts a privacy policy, terms and refund policy, checks cookie and form consent, flags claims and testimonials you can't back up, and marks what a lawyer should review.",
+      "type": "guide",
+      "label": "PROMPT",
+      "category": "prompts",
+      "difficulty": "Beginner",
+      "meta": "30 min",
+      "tags": [
+        "claude",
+        "prompt",
+        "website",
+        "legal",
+        "check",
+        "find"
+      ],
+      "date_added": "2026-11-14",
+      "category_source": "auto"
+    },
+    {
+      "slug": "build-ai-team",
+      "title": "Build your AI team in Claude Code: one interview prompt",
+      "description": "Claude interviews you about your business, then writes a team of AI employees as subagent files for marketing, sales, research, content, support and operations, usable from any project.",
+      "type": "guide",
+      "label": "PROMPT",
+      "category": "ai-agents",
+      "difficulty": "Intermediate",
+      "meta": "30-60 min",
+      "tags": [
+        "claude code",
+        "prompt",
+        "marketing",
+        "sales",
+        "content",
+        "team"
+      ],
+      "date_added": "2026-11-14",
+      "category_source": "auto"
+    },
+    {
+      "slug": "fable",
+      "title": "The Fable 5.2 setup: 3 things to make before you pay",
+      "description": "Build a chief of staff, a plan for your whole 2027 and an Opus cheat sheet over three days, with a copy-and-paste prompt for every step.",
+      "type": "guide",
+      "label": "SOP",
+      "category": "planning",
+      "difficulty": "Beginner",
+      "meta": "3 days",
+      "tags": [
+        "prompt",
+        "plan",
+        "fable",
+        "setup",
+        "things",
+        "before"
+      ],
+      "date_added": "2026-11-15",
+      "category_source": "auto"
+    },
+    {
+      "slug": "fable-interview",
+      "title": "Fable 5.2 interview: your custom instructions and 12-month plan",
+      "description": "Pick Fable 5.2 and paste one prompt. It interviews you about your business, then writes the custom instructions Claude reads before every chat and a step-by-step 12-month plan.",
+      "type": "guide",
+      "label": "PROMPT",
+      "category": "planning",
+      "difficulty": "Beginner",
+      "meta": "30-45 min",
+      "tags": [
+        "claude",
+        "prompt",
+        "plan",
+        "fable",
+        "interview",
+        "custom"
+      ],
+      "date_added": "2026-11-16",
+      "category_source": "auto"
+    },
+    {
+      "slug": "declutter",
+      "title": "Declutter: 6 Claude prompts to clean up before January",
+      "description": "Clean up your desktop, folders, inbox, receipts, Google Drive and subscriptions. Every prompt shows a plan first and deletes or moves nothing until you say yes.",
+      "type": "guide",
+      "label": "PROMPTS",
+      "category": "planning",
+      "difficulty": "Beginner",
+      "meta": "6 prompts",
+      "tags": [
+        "claude",
+        "prompt",
+        "plan",
+        "declutter",
+        "prompts",
+        "clean"
+      ],
+      "date_added": "2026-11-16",
+      "category_source": "auto"
+    },
+    {
+      "slug": "animations",
+      "title": "10 Claude animation styles: a prompt pack",
+      "description": "Ten ready-to-paste prompts that animate any subject in pixel art, chalkboard, neon, PS2, comic, flat vector, Lego and more. Replace [SUBJECT], paste into Claude, and get a looping 9:16 animation.",
+      "type": "guide",
+      "label": "PROMPT PACK",
+      "category": "prompts",
+      "difficulty": "Beginner",
+      "meta": "10 prompts",
+      "tags": [
+        "claude",
+        "prompt",
+        "animation",
+        "styles",
+        "pack"
+      ],
+      "date_added": "2026-11-16",
+      "category_source": "auto"
+    },
+    {
+      "slug": "marketing",
+      "title": "Marketing skills repo: install 53 free marketing skills for your AI agent",
+      "description": "Install a free GitHub repo that turns Claude Code into your copywriter, SEO lead, ads manager and CRO analyst. Five install methods, every skill with a prompt, and ready-made workflows.",
+      "type": "guide",
+      "label": "SOP",
+      "category": "marketing-sales",
+      "difficulty": "Intermediate",
+      "meta": "5 min setup",
+      "tags": [
+        "claude code",
+        "skill",
+        "prompt",
+        "agent",
+        "seo",
+        "github"
+      ],
+      "date_added": "2026-11-17",
+      "category_source": "auto"
+    },
+    {
+      "slug": "landing-page-workflow",
+      "title": "Build a landing page with Claude: the full workflow",
+      "description": "Ten steps from one clear goal to a live page on your own domain: brand folder, first prompt, section plan, plain-language edits, testing, hosting, tracking and a prompt library.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "design-web",
+      "difficulty": "Beginner",
+      "meta": "60-90 min",
+      "tags": [
+        "claude",
+        "prompt",
+        "landing page",
+        "brand",
+        "plan",
+        "full"
+      ],
+      "date_added": "2026-11-18",
+      "category_source": "auto"
+    },
+    {
+      "slug": "claude-youtube-videos",
+      "title": "3 YouTube videos to master Claude",
+      "description": "Three free videos that take you from Claude basics to building AI agents and using Claude Code, no coding needed. Direct links and a suggested watch order.",
+      "type": "guide",
+      "label": "VIDEO LIST",
+      "category": "learning",
+      "difficulty": "Beginner",
+      "meta": "3 videos",
+      "tags": [
+        "claude code",
+        "youtube",
+        "free",
+        "videos",
+        "master"
+      ],
+      "date_added": "2026-11-19",
+      "category_source": "auto"
+    },
+    {
+      "slug": "lauren-tan",
+      "title": "AI agents talk: SpaceX AI engineer Lauren Tan",
+      "description": "A 55-minute talk on getting reliable results from AI agents: building trust, verification, skills, cloud agents and ROI. Video link with chapter jump links.",
+      "type": "guide",
+      "label": "VIDEO",
+      "category": "learning",
+      "difficulty": "Intermediate",
+      "meta": "55 min video",
+      "tags": [
+        "video",
+        "agents",
+        "talk",
+        "spacex",
+        "engineer",
+        "lauren"
+      ],
+      "date_added": "2026-11-19",
+      "category_source": "auto"
+    },
+    {
+      "slug": "claude-academy-courses",
+      "title": "3 free Claude courses from Anthropic you can finish this weekend",
+      "description": "Claude 101, AI Fluency and Claude Code in Action: about 7.5 hours in total, each ending with a short quiz and a completion badge. All three links in one place.",
+      "type": "guide",
+      "label": "FREE COURSES",
+      "category": "learning",
+      "difficulty": "Beginner",
+      "meta": "7.5 hrs",
+      "tags": [
+        "claude code",
+        "free",
+        "courses",
+        "anthropic",
+        "finish",
+        "weekend"
+      ],
+      "date_added": "2026-11-20",
+      "category_source": "auto"
+    },
+    {
+      "slug": "free-stack",
+      "title": "Replace 9 paid apps with free open-source twins",
+      "description": "Swap Notion, Calendly, Asana, Loom, Intercom, Semrush and more for free, self-hosted GitHub twins. All 9 repo links, install paths, a migration checklist and a savings tracker.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "free-tools",
+      "difficulty": "Intermediate",
+      "meta": "20 min / app",
+      "tags": [
+        "github",
+        "free",
+        "checklist",
+        "replace",
+        "paid",
+        "apps"
+      ],
+      "date_added": "2026-11-20",
+      "category_source": "auto"
+    },
+    {
+      "slug": "cancel-canva",
+      "title": "Cancel Canva: let Claude design your carousels",
+      "description": "Build a Claude Project that knows your brand and designs every carousel for you. Extract your design system once, then build on-brand carousels in 5 to 10 minutes with six fixed prompts.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "design-web",
+      "difficulty": "Beginner",
+      "meta": "20 min setup",
+      "tags": [
+        "claude",
+        "carousel",
+        "design",
+        "brand",
+        "canva",
+        "cancel"
+      ],
+      "date_added": "2026-11-22",
+      "category_source": "auto"
+    },
+    {
+      "slug": "scroll-genius",
+      "title": "ScrollGenius: turn saved Instagram reels into Claude skills",
+      "description": "Download the ScrollGenius skill, set it up once in Claude Code, then drop in the tutorial reels you saved. Claude turns them into skills it can run for you.",
+      "type": "sop",
+      "label": "SOP + DOWNLOAD",
+      "category": "content-social",
+      "difficulty": "Beginner",
+      "meta": "10 min setup",
+      "tags": [
+        "claude code",
+        "skill",
+        "instagram",
+        "scrollgenius",
+        "turn",
+        "saved"
+      ],
+      "date_added": "2026-11-23",
+      "category_source": "auto"
+    },
+    {
+      "slug": "reverse",
+      "title": "Reverse engineer your competitor's marketing strategy with Claude Code",
+      "description": "Install 53 free marketing skills and Agent Reach in Claude Code, then run one prompt that maps a competitor's dated moves and ranks your top 3 plays.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "marketing-sales",
+      "difficulty": "Intermediate",
+      "meta": "SOP",
+      "tags": [
+        "claude code",
+        "prompt",
+        "agent",
+        "free",
+        "marketing",
+        "reverse"
+      ],
+      "date_added": "2026-11-23",
+      "category_source": "auto"
+    },
+    {
+      "slug": "content",
+      "title": "Content Globe Planner: plan and schedule a month of posts with Claude",
+      "description": "Download the planner and its setup guide, drag them into a Claude chat with one prompt, and get a working artifact that researches Reddit, plans posts, writes captions and can schedule them.",
+      "type": "guide",
+      "label": "FREE APP",
+      "category": "content-social",
+      "difficulty": "Beginner",
+      "meta": "10 min setup",
+      "tags": [
+        "claude",
+        "prompt",
+        "content",
+        "plan",
+        "globe",
+        "planner"
+      ],
+      "date_added": "2026-11-24",
+      "category_source": "auto"
+    },
+    {
+      "slug": "instagram-manager",
+      "title": "Claude Instagram Manager: setup SOP",
+      "description": "Download the free skill and set it up step by step: connect Instagram, schedule daily agents and use ten jobs from research and reel editing to comments and DMs. It drafts, you approve.",
+      "type": "sop",
+      "label": "SOP + DOWNLOAD",
+      "category": "automation",
+      "difficulty": "Beginner",
+      "meta": "30-45 min setup",
+      "tags": [
+        "claude",
+        "skill",
+        "instagram",
+        "free",
+        "reel",
+        "manager"
+      ],
+      "date_added": "2026-11-29",
+      "category_source": "auto"
+    },
+    {
+      "slug": "apps",
+      "title": "Turn Claude artifacts into desktop apps: SOP + 10 apps to build",
+      "description": "Install any Claude artifact as a Mac or Windows app with its own icon and window. Step-by-step setup, permissions, safety, fixes and 10 copy-paste apps to build today.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "free-tools",
+      "difficulty": "Beginner",
+      "meta": "2 min install",
+      "tags": [
+        "claude",
+        "turn",
+        "artifacts",
+        "desktop",
+        "apps"
+      ],
+      "date_added": "2026-12-02",
+      "category_source": "auto"
+    },
+    {
+      "slug": "mod",
+      "title": "Prompt Builder mod: build it yourself in under a minute",
+      "description": "Add a Prompt Builder button to the Claude desktop app by describing it. Paste one prompt in the Code tab and get a one-click tool that rewrites rough prompts into role, task, context and format.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "free-tools",
+      "difficulty": "Beginner",
+      "meta": "1 min build",
+      "tags": [
+        "claude",
+        "prompt",
+        "builder",
+        "yourself",
+        "under",
+        "minute"
+      ],
+      "date_added": "2026-12-02",
+      "category_source": "auto"
+    },
+    {
+      "slug": "files",
+      "title": "Stop saving Claude prompts. Create these 5 files instead.",
+      "description": "Free templates for CLAUDE.md, icp.md, offers.md, voice.md and decisions.md. Set Claude up with your business context once and keep your prompts short.",
+      "type": "sop",
+      "label": "SOP + DOWNLOAD",
+      "category": "claude-setup",
+      "difficulty": "Beginner",
+      "meta": "About 2 hrs",
+      "tags": [
+        "claude",
+        "free",
+        "voice",
+        "icp",
+        "stop",
+        "saving"
+      ],
+      "date_added": "2026-12-04",
+      "category_source": "auto"
+    },
+    {
+      "slug": "starter",
+      "title": "Claude for Founders: four SOPs, with screenshots",
+      "description": "Build a Business DNA project, your first skill, connected tools and a scheduled morning brief, one SOP a week, with prompts to copy and fixes for common problems.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "claude-setup",
+      "difficulty": "Beginner",
+      "meta": "4 weeks",
+      "tags": [
+        "claude",
+        "skill",
+        "founders",
+        "four",
+        "sops",
+        "screenshots"
+      ],
+      "date_added": "2026-12-04",
+      "category_source": "auto"
+    },
+    {
+      "slug": "claude-wrapped",
+      "title": "Claude Wrapped: turn your chats into an animated recap",
+      "description": "One prompt that reads your last 12 months of chat titles and builds eight animated story cards for a reel. Includes the reference image to download.",
+      "type": "guide",
+      "label": "PROMPT + IMAGE",
+      "category": "content-social",
+      "difficulty": "Beginner",
+      "meta": "One prompt",
+      "tags": [
+        "claude",
+        "prompt",
+        "reel",
+        "wrapped",
+        "turn",
+        "chats"
+      ],
+      "date_added": "2026-12-09",
+      "category_source": "auto"
+    },
+    {
+      "slug": "motion-blur",
+      "title": "Cinematic motion blur portrait prompt",
+      "description": "Stay sharp while the crowd blurs past. One copy-and-paste prompt for Nano Banana Pro, plus three quick tips.",
+      "type": "guide",
+      "label": "PROMPT GUIDE",
+      "category": "prompts",
+      "difficulty": "Beginner",
+      "meta": "One prompt",
+      "tags": [
+        "prompt",
+        "cinematic",
+        "motion",
+        "blur",
+        "portrait"
+      ],
+      "date_added": "2026-12-10",
+      "category_source": "auto"
+    },
+    {
+      "slug": "30-repos",
+      "title": "Claude skills and tools: the link list",
+      "description": "31 GitHub links for Claude Code, grouped by use: official skills, design, memory, browser tools and more, plus how to install any of them.",
+      "type": "guide",
+      "label": "LINK LIST",
+      "category": "claude-code",
+      "difficulty": "Beginner",
+      "meta": "31 links",
+      "tags": [
+        "claude code",
+        "github",
+        "design",
+        "skills",
+        "tools",
+        "link"
+      ],
+      "date_added": "2026-12-10",
+      "category_source": "auto"
+    },
+    {
+      "slug": "handoff",
+      "title": "The handoff template: start a fresh chat without losing your place",
+      "description": "One prompt that turns a long chat into a six-part handoff file, and one line to pick up where you left off.",
+      "type": "guide",
+      "label": "TEMPLATE",
+      "category": "claude-setup",
+      "difficulty": "Beginner",
+      "meta": "2 prompts",
+      "tags": [
+        "prompt",
+        "template",
+        "handoff",
+        "start",
+        "fresh",
+        "chat"
+      ],
+      "date_added": "2026-12-10",
+      "category_source": "auto"
+    },
+    {
+      "slug": "apple-design-skills",
+      "title": "Apple design skills for Claude Code",
+      "description": "Two skills for layout, type, colour, spacing and motion. Install both with one paste, then build or review your website.",
+      "type": "guide",
+      "label": "SETUP GUIDE",
+      "category": "design-web",
+      "difficulty": "Beginner",
+      "meta": "2 skills",
+      "tags": [
+        "claude code",
+        "design",
+        "website",
+        "apple",
+        "skills"
+      ],
+      "date_added": "2026-12-10",
+      "category_source": "auto"
+    },
+    {
+      "slug": "arena",
+      "title": "Arena: make Claude agents compete for the best answer",
+      "description": "A free Claude Code skill for when you do not like an answer. Set it up with one paste, then use /arena or the lighter /arena --quick.",
+      "type": "guide",
+      "label": "SETUP GUIDE",
+      "category": "claude-code",
+      "difficulty": "Beginner",
+      "meta": "Free skill",
+      "tags": [
+        "claude code",
+        "skill",
+        "free",
+        "arena",
+        "agents",
+        "compete"
+      ],
+      "date_added": "2026-12-10",
+      "category_source": "auto"
+    },
+    {
+      "slug": "motion-prompt-libraries",
+      "title": "The 5 Claude motion prompt libraries",
+      "description": "Five libraries where you can copy Claude motion graphics prompts, plus a simple way to make them yours.",
+      "type": "guide",
+      "label": "QUICK REFERENCE",
+      "category": "prompts",
+      "difficulty": "Beginner",
+      "meta": "5 libraries",
+      "tags": [
+        "claude",
+        "prompt",
+        "motion",
+        "libraries"
+      ],
+      "date_added": "2026-12-10",
+      "category_source": "auto"
+    },
+    {
+      "slug": "watch",
+      "title": "Watch: let Claude learn from any YouTube video",
+      "description": "A free skill that lets Claude watch a video and turn what it teaches into a skill you can reuse. Install steps and the exact prompt.",
+      "type": "guide",
+      "label": "SETUP GUIDE",
+      "category": "claude-code",
+      "difficulty": "Beginner",
+      "meta": "Free skill",
+      "tags": [
+        "claude",
+        "skill",
+        "prompt",
+        "youtube",
+        "free",
+        "video"
+      ],
+      "date_added": "2026-12-10",
+      "category_source": "auto"
+    },
+    {
+      "slug": "animate",
+      "title": "4 free GitHub tools for website animations",
+      "description": "GSAP, Lenis, Vanta and React Bits, with the exact prompt to have Claude Code rebuild your landing page.",
+      "type": "guide",
+      "label": "PROMPT + LINKS",
+      "category": "design-web",
+      "difficulty": "Beginner",
+      "meta": "4 links",
+      "tags": [
+        "claude code",
+        "prompt",
+        "landing page",
+        "github",
+        "free",
+        "website"
+      ],
+      "date_added": "2026-12-12",
+      "category_source": "auto"
+    },
+    {
+      "slug": "year-wrap",
+      "title": "Your 2026 with Claude: 5 Prompts to Wrap Your Year",
+      "description": "Let Claude look back through your chats and turn them into a review you can plan 2027 with.",
+      "type": "guide",
+      "label": "PROMPTS",
+      "category": "prompts",
+      "difficulty": "Beginner",
+      "meta": "5 prompts",
+      "tags": [
+        "claude",
+        "plan",
+        "2026",
+        "prompts",
+        "wrap",
+        "year"
+      ],
+      "date_added": "2026-12-14",
+      "category_source": "auto"
+    },
+    {
+      "slug": "sound",
+      "title": "Pro sound effects for your video edits with Claude Code",
+      "description": "One prompt that sets up Real SFX, earshot and free CC0 sounds, then adds sound design to your video.",
+      "type": "guide",
+      "label": "PROMPT + SETUP",
+      "category": "content-social",
+      "difficulty": "Beginner",
+      "meta": "1 prompt",
+      "tags": [
+        "claude code",
+        "prompt",
+        "free",
+        "design",
+        "video",
+        "sound"
+      ],
+      "date_added": "2026-12-15",
+      "category_source": "auto"
+    },
+    {
+      "slug": "vision-board",
+      "title": "Make your 2027 vision board yours",
+      "description": "Duplicate the board, answer up to 10 questions, and Claude builds your own 2027 vision board, goals and 3 small tasks a day. Every screen shown.",
+      "type": "guide",
+      "label": "SETUP GUIDE",
+      "category": "free-tools",
+      "difficulty": "Beginner",
+      "meta": "About 10 minutes",
+      "tags": [
+        "claude",
+        "2027",
+        "vision",
+        "board",
+        "yours"
+      ],
+      "date_added": "2026-12-15",
+      "category_source": "auto"
+    },
+    {
+      "slug": "four-repos",
+      "title": "4 free GitHub repos that give Claude Code a whole team",
+      "description": "gstack, pstack, Matt Pocock's skills and Karpathy's LLM Wiki: review, a quality bar, a playbook and a project memory, with every command ready to copy.",
+      "type": "guide",
+      "label": "SETUP GUIDE",
+      "category": "claude-code",
+      "difficulty": "Beginner",
+      "meta": "About 15 minutes",
+      "tags": [
+        "claude code",
+        "github",
+        "free",
+        "repos",
+        "give",
+        "whole"
+      ],
+      "date_added": "2026-12-17",
+      "category_source": "auto"
+    },
+    {
+      "slug": "built-humanizer",
+      "title": "Build your own humanizer skill in Claude",
+      "description": "Five steps, one chat: teach Claude the signs of AI writing and your own voice, then save it as a /human skill.",
+      "type": "guide",
+      "label": "SKILL GUIDE",
+      "category": "content-social",
+      "difficulty": "Beginner",
+      "meta": "5 steps",
+      "tags": [
+        "claude",
+        "skill",
+        "voice",
+        "humanizer"
+      ],
+      "date_added": "2026-12-17",
+      "category_source": "auto"
+    },
+    {
+      "slug": "youtube-skills-agent",
+      "title": "A YouTube skills agent for Claude",
+      "description": "11 free skills that script, package and review your YouTube videos in your voice. You copy the result and upload it yourself.",
+      "type": "guide",
+      "label": "SKILL GUIDE",
+      "category": "content-social",
+      "difficulty": "Beginner",
+      "meta": "5 steps",
+      "tags": [
+        "claude",
+        "agent",
+        "youtube",
+        "free",
+        "voice",
+        "skills"
+      ],
+      "date_added": "2026-12-17",
+      "category_source": "auto"
+    },
+    {
+      "slug": "prompting-guide",
+      "title": "A simple prompting guide for Claude",
+      "description": "Two sections of Anthropic's guide worth reading, and a four-step prompt template you fill in and paste.",
+      "type": "guide",
+      "label": "PROMPT GUIDE",
+      "category": "claude-setup",
+      "difficulty": "Beginner",
+      "meta": "4 steps",
+      "tags": [
+        "claude",
+        "prompt",
+        "template",
+        "simple",
+        "prompting",
+        "guide"
+      ],
+      "date_added": "2026-12-17",
+      "category_source": "auto"
+    }
+  ]
+}
