@@ -37,6 +37,10 @@ async function ghl(path, method, token, body) {
 }
 
 module.exports = async function handler(req, res) {
+  // Switched off: lead capture lives in GoHighLevel now. Only GHL_POPUP_ENABLED=true turns this back on.
+  // Nothing below runs, so GHL is never called and no tags are added.
+  if (process.env.GHL_POPUP_ENABLED !== 'true') return res.status(410).json({ ok: false, error: 'disabled' });
+
   const origin = allowedOrigin(req);
   res.setHeader('Vary', 'Origin');
   if (origin) {

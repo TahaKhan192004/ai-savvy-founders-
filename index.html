@@ -317,7 +317,7 @@
   <script>
     (function () {
       var c = window.AISF || {};
-      if (c.COMMUNITY_URL) { var a = document.getElementById('communityLink'); a.href = c.COMMUNITY_URL; a.hidden = false; }
+      if (c.LEAD_GATE_ENABLED === true && c.COMMUNITY_URL) { var a = document.getElementById('communityLink'); a.href = c.COMMUNITY_URL; a.hidden = false; }
       if (c.AUDIT_URL) { document.getElementById('auditLink').href = c.AUDIT_URL; document.getElementById('auditLink2').href = c.AUDIT_URL; }
     })();
   </script>

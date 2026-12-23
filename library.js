@@ -42,12 +42,14 @@
   function ago(s) { return dayNum(today) - dayNum(s); }
 
   /* ---------- visitor memory ---------- */
-  try {
+  // Visitor memory (welcome back line, new-since-last-visit) only exists while the popup is on.
+  var gateOn = CFG.LEAD_GATE_ENABLED === true;
+  if (gateOn) try {
     lastVisit = localStorage.getItem('aisf_last_visit');
     var reg = localStorage.getItem('aisf_reg_v1');
     if (reg) { var o = JSON.parse(reg); firstName = (o && o.firstName) || ''; }
   } catch (e) {}
-  window.addEventListener('pagehide', function () { try { localStorage.setItem('aisf_last_visit', today); } catch (e) {} });
+  if (gateOn) window.addEventListener('pagehide', function () { try { localStorage.setItem('aisf_last_visit', today); } catch (e) {} });
 
   function isNew(r) {
     if (ago(r.date_added) >= 0 && ago(r.date_added) <= 7) return true;
