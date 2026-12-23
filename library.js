@@ -13,7 +13,7 @@
   var els = {
     count: $('resultCount'), grid: $('grid'), search: $('searchInput'), heroLine: $('heroLine'),
     latest: $('latest'), collection: $('collection'), latestGrid: $('latestGrid'), topicGrid: $('topicGrid'),
-    allTitle: $('allTitle'), sort: $('sortControl'), types: $('typeChips'), levels: $('levelList'),
+    allTitle: $('allTitle'), sort: $('sortSelect'), types: $('typeChips'), levels: $('levelSelect'),
     active: $('activeFilters'), empty: $('emptyState'), error: $('errorState'), all: $('all')
   };
 
@@ -157,16 +157,18 @@
   function labelRow(r) {
     return '<div class="card-type"><span class="type-tile t-' + esc(r.type) + '" aria-hidden="true"><svg class="ic"><use href="#ph-' + (TYPE_ICON[r.type] || 'book-open') + '"/></svg></span>' + esc(r.label) + badges(r) + '</div>';
   }
-  function cardHtml(r, qWords) {
+  // Alternate tint like a checkerboard: two per row on desktop (alt-d), every other card in one column (alt-m).
+  function altClass(i) { return (i % 4 === 0 || i % 4 === 3 ? ' alt-d' : '') + (i % 2 === 0 ? ' alt-m' : ''); }
+  function cardHtml(r, qWords, i) {
     var inner = labelRow(r) +
       '<h3 class="card-title">' + highlight(r.title, qWords) + '</h3>' +
       '<p class="card-description">' + esc(r.description) + '</p>' +
       '<div class="card-footer"><div class="card-meta"><span>' + esc(r.meta) + '</span><span>' + esc(r.difficulty) + '</span></div>' +
       '<span class="card-arrow">' + ARROW + '</span></div>';
     if (r.status === 'coming-soon') {
-      return '<div class="resource-card t-' + esc(r.type) + ' coming-soon">' + inner.replace('<span class="card-arrow">' + ARROW + '</span>', '<span class="coming-soon-badge">Coming soon</span>') + '</div>';
+      return '<div class="resource-card t-' + esc(r.type) + altClass(i) + ' coming-soon">' + inner.replace('<span class="card-arrow">' + ARROW + '</span>', '<span class="coming-soon-badge">Coming soon</span>') + '</div>';
     }
-    return '<a class="resource-card t-' + esc(r.type) + '" href="' + esc(href(r)) + '">' + inner + '</a>';
+    return '<a class="resource-card t-' + esc(r.type) + altClass(i) + '" href="' + esc(href(r)) + '">' + inner + '</a>';
   }
   function latestHtml(r, i) {
     var cls = ['feature', 'small-a', 'small-b'][i];
@@ -201,67 +203,53 @@
       '</p><button type="button" class="collection-go" data-collection="' + esc(c.slug) + '">See all ' + collectionItems(c).length + ' ' + ARROW + '</button></div>';
   }
 
+  function pillHtml(attr, value, label, on) {
+    return '<button type="button" class="pill' + (on ? ' on' : '') + '" ' + attr + '="' + esc(value) + '" aria-pressed="' + on + '">' + esc(label) + '</button>';
+  }
   function renderTopics() {
-    var live = list.filter(visible);
-    var tiles = [{ slug: '', name: 'All resources', blurb: 'Everything in the library', n: live.length }];
+    var h = pillHtml('data-cat', '', 'All', !state.category);
     data.categories.slice().sort(function (a, b) { return a.order - b.order; }).forEach(function (c) {
-      tiles.push({ slug: c.slug, name: c.name, blurb: c.blurb, n: live.filter(function (r) { return r.category === c.slug; }).length });
+      h += pillHtml('data-cat', c.slug, c.name, state.category === c.slug);
     });
-    els.topicGrid.innerHTML = tiles.map(function (t) {
-      var on = state.category === t.slug;
-      return '<button type="button" class="topic' + (on ? ' on' : '') + '" data-cat="' + esc(t.slug) + '" aria-pressed="' + on + '">' +
-        '<span class="topic-name">' + esc(t.name) + '</span><span class="topic-count">' + t.n + '</span>' +
-        '<span class="topic-blurb">' + esc(t.blurb) + '</span></button>';
-    }).join('');
+    els.topicGrid.innerHTML = h;
   }
 
   function renderControls() {
     var order = ['newest'].concat(popularOk ? ['popular'] : [], ['az']);
-    els.sort.innerHTML = order.map(function (k) {
-      return '<button type="button" data-sort="' + k + '" aria-pressed="' + (state.sort === k) + '">' + SORTS[k] + '</button>';
-    }).join('');
+    els.sort.innerHTML = order.map(function (k) { return '<option value="' + k + '">' + SORTS[k] + '</option>'; }).join('');
+    els.sort.value = state.sort;
     els.types.innerHTML = ['', 'guide', 'sop', 'checklist', 'cheatsheet'].map(function (t) {
-      var on = state.type === t;
-      return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-type="' + t + '" aria-pressed="' + on + '">' + '<span class="chip-ic">' + (t ? '<svg class="ic" aria-hidden="true"><use href="#ph-' + TYPE_ICON[t] + '"/></svg>' : '') + (t ? TYPE_NAMES[t] : 'All types') + '</span></button>';
+      return pillHtml('data-type', t, t ? TYPE_NAMES[t] : 'All', state.type === t);
     }).join('');
-    els.levels.innerHTML = [''].concat(LEVELS).map(function (l) {
-      var on = state.difficulty === l;
-      return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-level="' + esc(l) + '" aria-pressed="' + on + '">' + (l || 'Any') + '</button>';
-    }).join('');
+    els.levels.innerHTML = [''].concat(LEVELS).map(function (l) { return '<option value="' + esc(l) + '">' + (l || 'Any level') + '</option>'; }).join('');
+    els.levels.value = state.difficulty;
     els.search.value = state.q;
 
-    var chips = [];
-    if (state.q) chips.push(['q', '"' + state.q + '"']);
-    if (state.category) chips.push(['category', (catByslug[state.category] || {}).name]);
-    if (state.collection) chips.push(['collection', collBySlug[state.collection].title]);
-    if (state.type) chips.push(['type', TYPE_NAMES[state.type]]);
-    if (state.difficulty) chips.push(['difficulty', state.difficulty]);
-    els.active.hidden = !chips.length;
-    els.active.innerHTML = chips.map(function (c) {
-      return '<button type="button" class="active-chip" data-clear="' + c[0] + '">' + esc(c[1]) + ' <svg class="ic" aria-hidden="true"><use href="#ph-x"/></svg><span class="sr">Remove filter</span></button>';
-    }).join('') + (chips.length ? '<button type="button" class="clear-all" data-clear="all">Clear all</button>' : '');
+    els.active.hidden = !state.collection;
+    els.active.innerHTML = state.collection
+      ? '<button type="button" class="active-chip" data-clear="collection">' + esc(collBySlug[state.collection].title) + ' <svg class="ic" aria-hidden="true"><use href="#ph-x"/></svg><span class="sr">Remove filter</span></button>'
+      : '';
   }
 
   function render(animate) {
     var res = filtered(), qWords = words(state.q);
     var anyFilter = !!(state.q || state.category || state.collection || state.type || state.difficulty);
     els.latest.hidden = anyFilter;
-    document.querySelector('.side-dot').classList.toggle('on', anyFilter);
     renderCollection(anyFilter);
     renderTopics();
     renderControls();
 
-    var total = list.filter(visible).length;
-    els.allTitle.innerHTML = 'All resources <span class="all-count">' + (anyFilter ? res.length : total) + '</span>';
-    els.count.textContent = anyFilter ? 'Showing ' + res.length + ' of ' + total : 'Showing ' + total + ' of ' + total;
+    var nLive = res.filter(visible).length;
+    els.count.innerHTML = 'Showing <strong>' + nLive + '</strong> ' + (nLive === 1 ? 'resource' : 'resources') +
+      (anyFilter ? ' <button type="button" class="clear-all" data-clear="all">Clear all</button>' : '');
 
-    var html = '', lastMonth = '', months = state.sort === 'newest' && !anyFilter;
+    var html = '', lastMonth = '', months = state.sort === 'newest' && !anyFilter, idx = 0;
     res.forEach(function (r) {
       if (months && r.status !== 'coming-soon') {
         var m = monthLabel(r.date_added);
-        if (m !== lastMonth) { html += '<h3 class="month-row">' + m + '</h3>'; lastMonth = m; }
+        if (m !== lastMonth) { html += '<h3 class="month-row">' + m + '</h3>'; lastMonth = m; idx = 0; }
       }
-      html += cardHtml(r, qWords);
+      html += cardHtml(r, qWords, idx++);
     });
     els.grid.innerHTML = html;
     els.grid.hidden = !res.length;
@@ -301,12 +289,10 @@
     }
   });
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-cat],[data-collection],[data-sort],[data-type],[data-level],[data-clear]');
+    var t = e.target.closest('[data-cat],[data-collection],[data-type],[data-clear]');
     if (!t) return;
-    if (t.hasAttribute('data-cat')) setState({ category: t.getAttribute('data-cat') }, true);
+    if (t.hasAttribute('data-cat')) setState({ category: t.getAttribute('data-cat') });
     else if (t.hasAttribute('data-collection')) setState({ collection: t.getAttribute('data-collection') }, true);
-    else if (t.hasAttribute('data-level')) setState({ difficulty: t.getAttribute('data-level') });
-    else if (t.hasAttribute('data-sort')) setState({ sort: t.getAttribute('data-sort') });
     else if (t.hasAttribute('data-type')) setState({ type: t.getAttribute('data-type') });
     else if (t.hasAttribute('data-clear')) {
       var k = t.getAttribute('data-clear');
@@ -315,20 +301,8 @@
     }
   });
 
-  /* ---------- collapsible sidebar ---------- */
-  var sideBtn = $('sideToggle'), rootEl = document.documentElement;
-  function syncSide() {
-    var c = rootEl.classList.contains('side-collapsed');
-    sideBtn.setAttribute('aria-expanded', String(!c));
-    sideBtn.title = c ? 'Show filters' : 'Hide filters';
-    sideBtn.querySelector('.side-toggle-label').textContent = c ? 'Filters' : 'Hide filters';
-  }
-  sideBtn.addEventListener('click', function () {
-    var c = rootEl.classList.toggle('side-collapsed');
-    try { localStorage.setItem('aisf_side', c ? '1' : '0'); } catch (e) {}
-    syncSide();
-  });
-  syncSide();
+  els.sort.addEventListener('change', function () { setState({ sort: els.sort.value }); });
+  els.levels.addEventListener('change', function () { setState({ difficulty: els.levels.value }); });
 
   /* ---------- start ---------- */
   function heroLine() {
