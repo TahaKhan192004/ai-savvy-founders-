@@ -246,6 +246,7 @@
     var res = filtered(), qWords = words(state.q);
     var anyFilter = !!(state.q || state.category || state.collection || state.type || state.difficulty);
     els.latest.hidden = anyFilter;
+    document.querySelector('.side-dot').classList.toggle('on', anyFilter);
     renderCollection(anyFilter);
     renderTopics();
     renderControls();
@@ -313,6 +314,21 @@
       else { var patch = {}; patch[k] = ''; setState(patch); }
     }
   });
+
+  /* ---------- collapsible sidebar ---------- */
+  var sideBtn = $('sideToggle'), rootEl = document.documentElement;
+  function syncSide() {
+    var c = rootEl.classList.contains('side-collapsed');
+    sideBtn.setAttribute('aria-expanded', String(!c));
+    sideBtn.title = c ? 'Show filters' : 'Hide filters';
+    sideBtn.querySelector('.side-toggle-label').textContent = c ? 'Filters' : 'Hide filters';
+  }
+  sideBtn.addEventListener('click', function () {
+    var c = rootEl.classList.toggle('side-collapsed');
+    try { localStorage.setItem('aisf_side', c ? '1' : '0'); } catch (e) {}
+    syncSide();
+  });
+  syncSide();
 
   /* ---------- start ---------- */
   function heroLine() {
