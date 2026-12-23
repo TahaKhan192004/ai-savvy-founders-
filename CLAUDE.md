@@ -55,3 +55,40 @@ You work as my [for example: operations and content assistant]. You help me with
 - Length: [for example: short unless I ask for detail]
 - Format: [for example: plain text I can paste straight in]
 - Spelling: [UK or US]
+
+## Adding a resource to the library
+
+The library page (index.html) draws everything from resources.json. Never add a card to index.html. To list a resource, add one entry to resources.json.
+
+When I give you markdown or a prompt and ask for a new resource:
+
+1. Build the HTML page.
+   - Slug: lowercase letters, digits and hyphens only, unique, no spaces. Save as `<slug>.html` in the repo root, next to the other resource pages.
+   - Before `</body>` add `<script src="/lead-capture.js?v=2" defer></script>`. If `track.js` exists in the repo root, add `<script src="/track.js" defer></script>` after it.
+   - Also keep the existing habits: the Vercel Web Analytics tag in the head, and the AI Fluent promo block (copy it from `motion-blur.html`, and check the price and start date on the live AI Fluent pages first).
+2. Write the metadata:
+   - description: 160 characters or fewer, plain words
+   - type: guide, sop, checklist or cheatsheet
+   - label: the short uppercase text on the card, for example SETUP GUIDE
+   - difficulty: Beginner, Intermediate, Advanced or All levels
+   - meta: a time or a count, for example "10 min" or "31 links"
+   - tags: 3 to 6 lowercase keywords, used only by search
+3. Category: use the one I name and set `category_source` to `manual`. If I name none, pick the single best one from the categories list in resources.json and set `category_source` to `auto`. Never create a category silently. If nothing fits, use the closest one and ask me whether to add a new one.
+4. `date_added` is today's date in Asia/Dubai. The helper fills it in.
+5. Add the entry with the helper, which appends one object to the end of the list and touches nothing else:
+   `node scripts/append-resource.mjs entry.json` (or pass the JSON as a string). Never rewrite, reorder or reformat resources.json by hand.
+6. Run `node scripts/validate-resources.mjs`. It must say OK before you report.
+7. Reply with: file name, live URL (`https://resources.aisavvyfounders.com/<slug>`), category (say if auto-picked, and offer to change it), type, difficulty, date added. Then ask before you commit or push.
+
+No em dashes or en dashes in any text you write (pages, titles, descriptions, emails).
+
+Other things I may say, and what to do:
+- "register this page": add the entry for an existing page, as above.
+- "move X to <category>": change `category` and set `category_source` to `manual`. Do not touch the HTML.
+- "schedule X for <date>": set `date_added` to that date. It appears in the library on that day with no deploy. The page itself stays reachable by its direct URL.
+- "hide X": set `status` to `hidden`.
+- "mark X coming soon": set `status` to `coming-soon`. The page does not have to exist yet.
+- "show me everything you auto-categorised": list every entry whose `category_source` is `auto`.
+- "I edited X": set `date_updated` to today. This adds an Updated badge for 7 days and does not move X into Latest.
+
+Run `node scripts/add-script-tags.mjs` if a page in the library is ever missing the popup script. It is safe to run again.
