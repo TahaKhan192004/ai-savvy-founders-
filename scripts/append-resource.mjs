@@ -3,6 +3,7 @@
 //        node scripts/append-resource.mjs '{"slug": "...", ...}'
 // date_added defaults to today's date in Asia/Dubai. Run the validator afterwards.
 import fs from 'node:fs';
+import { spawnSync } from 'node:child_process';
 
 const arg = process.argv[2];
 if (!arg) { console.error('Give the entry as a JSON file path or a JSON string.'); process.exit(1); }
@@ -26,4 +27,5 @@ const body = text.trimEnd();
 if (!body.endsWith(tail)) { console.error('resources.json does not end the way this script expects. Not changed.'); process.exit(1); }
 const block = JSON.stringify(ordered, null, 2).split('\n').map(l => '    ' + l).join(eol);
 fs.writeFileSync('resources.json', body.slice(0, -tail.length) + ',' + eol + block + tail + eol);
+if (fs.existsSync('scripts/build-noscript.mjs')) { const r = spawnSync(process.execPath, ['scripts/build-noscript.mjs'], { encoding: 'utf8' }); process.stdout.write(r.stdout || ''); }
 console.log(`Added "${ordered.slug}" (${ordered.date_added}). Now run: node scripts/validate-resources.mjs`);

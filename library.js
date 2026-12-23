@@ -11,12 +11,13 @@
   var $ = function (id) { return document.getElementById(id); };
   var els = {
     count: $('resultCount'), grid: $('grid'), search: $('searchInput'), heroLine: $('heroLine'),
-    latest: $('latest'), latestGrid: $('latestGrid'), topics: $('topics'), topicGrid: $('topicGrid'),
+    latest: $('latest'), collection: $('collection'), latestGrid: $('latestGrid'), topics: $('topics'), topicGrid: $('topicGrid'),
     allTitle: $('allTitle'), sort: $('sortControl'), types: $('typeChips'), diff: $('difficultySelect'),
     active: $('activeFilters'), empty: $('emptyState'), error: $('errorState'), all: $('all')
   };
 
-  var state = { q: '', category: '', type: '', difficulty: '', sort: 'newest' };
+  var state = { q: '', category: '', collection: '', type: '', difficulty: '', sort: 'newest' };
+  var collBySlug = {};
   var data = null, list = [], catByslug = {}, popularity = null, popularOk = false, wantPopular = false;
   var today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Dubai' });
   var lastVisit = null, firstName = '';
@@ -60,6 +61,7 @@
     var p = new URLSearchParams(location.search);
     state.q = p.get('q') || '';
     state.category = catByslug[p.get('category')] ? p.get('category') : '';
+    state.collection = collBySlug[p.get('collection')] ? p.get('collection') : '';
     state.type = TYPE_NAMES[p.get('type')] ? p.get('type') : '';
     state.difficulty = LEVELS.indexOf(p.get('difficulty')) > -1 ? p.get('difficulty') : '';
     state.sort = SORTS[p.get('sort')] ? p.get('sort') : 'newest';
@@ -69,7 +71,7 @@
   }
   function writeUrl() {
     var p = new URLSearchParams(location.search);
-    ['q', 'category', 'type', 'difficulty', 'sort'].forEach(function (k) {
+    ['q', 'category', 'collection', 'type', 'difficulty', 'sort'].forEach(function (k) {
       var v = state[k];
       if (!v || (k === 'sort' && v === 'newest')) p.delete(k); else p.set(k, v);
     });
@@ -120,6 +122,7 @@
     list.forEach(function (r) {
       if (!eligible(r)) return;
       if (state.category && r.category !== state.category) return;
+      if (state.collection && collBySlug[state.collection].resources.indexOf(r.slug) < 0) return;
       if (state.type && r.type !== state.type) return;
       if (state.difficulty && r.difficulty !== state.difficulty) return;
       var s = 0;
@@ -177,6 +180,24 @@
     els.latestGrid.innerHTML = top.map(latestHtml).join('');
   }
 
+  /* A seasonal collection shows as a banner while today is inside its dates and it has 2 or more visible resources.
+     A shared ?collection= link keeps working after the dates end. */
+  function collectionItems(c) { return list.filter(function (r) { return visible(r) && c.resources.indexOf(r.slug) > -1; }); }
+  function activeCollection() {
+    var found = null;
+    (data.collections || []).forEach(function (c) {
+      if (!found && today >= c.start && today <= c.end && collectionItems(c).length >= 2) found = c;
+    });
+    return found;
+  }
+  function renderCollection(anyFilter) {
+    var c = activeCollection();
+    els.collection.hidden = !c || anyFilter;
+    if (!c || anyFilter) return;
+    els.collection.innerHTML = '<div class="collection"><span class="eyebrow">Collection</span><h2>' + esc(c.title) + '</h2><p>' + esc(c.blurb) +
+      '</p><button type="button" class="collection-go" data-collection="' + esc(c.slug) + '">See all ' + collectionItems(c).length + ' ' + ARROW + '</button></div>';
+  }
+
   function renderTopics() {
     var live = list.filter(visible);
     var tiles = [{ slug: '', name: 'All resources', blurb: 'Everything in the library', n: live.length }];
@@ -206,6 +227,7 @@
     var chips = [];
     if (state.q) chips.push(['q', '"' + state.q + '"']);
     if (state.category) chips.push(['category', (catByslug[state.category] || {}).name]);
+    if (state.collection) chips.push(['collection', collBySlug[state.collection].title]);
     if (state.type) chips.push(['type', TYPE_NAMES[state.type]]);
     if (state.difficulty) chips.push(['difficulty', state.difficulty]);
     els.active.hidden = !chips.length;
@@ -216,10 +238,11 @@
 
   function render(animate) {
     var res = filtered(), qWords = words(state.q);
-    var anyFilter = !!(state.q || state.category || state.type || state.difficulty);
-    var collapseTopics = !!(state.q || state.type || state.difficulty);
+    var anyFilter = !!(state.q || state.category || state.collection || state.type || state.difficulty);
+    var collapseTopics = !!(state.q || state.collection || state.type || state.difficulty);
     els.latest.hidden = anyFilter;
     els.topics.hidden = collapseTopics;
+    renderCollection(anyFilter);
     renderTopics();
     renderControls();
 
@@ -274,14 +297,15 @@
     }
   });
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-cat],[data-sort],[data-type],[data-clear]');
+    var t = e.target.closest('[data-cat],[data-collection],[data-sort],[data-type],[data-clear]');
     if (!t) return;
     if (t.hasAttribute('data-cat')) setState({ category: t.getAttribute('data-cat') }, true);
+    else if (t.hasAttribute('data-collection')) setState({ collection: t.getAttribute('data-collection') }, true);
     else if (t.hasAttribute('data-sort')) setState({ sort: t.getAttribute('data-sort') });
     else if (t.hasAttribute('data-type')) setState({ type: t.getAttribute('data-type') });
     else if (t.hasAttribute('data-clear')) {
       var k = t.getAttribute('data-clear');
-      if (k === 'all') { els.search.value = ''; setState({ q: '', category: '', type: '', difficulty: '' }); }
+      if (k === 'all') { els.search.value = ''; setState({ q: '', category: '', collection: '', type: '', difficulty: '' }); }
       else { var patch = {}; patch[k] = ''; setState(patch); }
     }
   });
@@ -298,6 +322,7 @@
   function start(json) {
     data = json;
     data.categories.forEach(function (c) { catByslug[c.slug] = c; });
+    (data.collections || []).forEach(function (c) { collBySlug[c.slug] = c; });
     list = data.resources.map(function (r, i) { r._i = i; return r; });
     var total = list.filter(visible).length;
     els.search.placeholder = 'Search ' + total + ' resources';

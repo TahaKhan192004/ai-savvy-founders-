@@ -92,3 +92,6 @@ Other things I may say, and what to do:
 - "I edited X": set `date_updated` to today. This adds an Updated badge for 7 days and does not move X into Latest.
 
 Run `node scripts/add-script-tags.mjs` if a page in the library is ever missing the popup script. It is safe to run again.
+- "add X to the <name> collection" or "make a collection": collections live in the `collections` list of resources.json (slug, title, blurb, start, end, resources). The banner shows only between `start` and `end` and only with 2 or more visible resources. Edit that block by hand with a small change, then run the validator.
+- "let people close the popup": set `GATE_MODE: 'soft'` in site-config.js. `'hard'` puts it back.
+- The plain link list for visitors without JavaScript is generated into index.html. `append-resource.mjs` updates it. After any other manifest change (move, hide, schedule), run `node scripts/build-noscript.mjs`.

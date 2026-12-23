@@ -2,6 +2,7 @@
 // Usage: node scripts/validate-resources.mjs [--verbose]
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 
 const verbose = process.argv.includes('--verbose');
 const errors = [], warnings = [];
@@ -31,6 +32,7 @@ for (const c of data.categories || []) {
 }
 
 const slugs = new Set(), titles = new Map();
+const pendingCollections = data.collections || [];
 let longDesc = 0;
 (data.resources || []).forEach((r, i) => {
   const id = r.slug || `#${i}`;
@@ -86,6 +88,18 @@ const missingTags = [...registered].filter(p => fs.existsSync(p)).filter(p => {
   return !h.includes('lead-capture.js?v=2') || (fs.existsSync('track.js') && !h.includes('track.js'));
 });
 
+for (const c of pendingCollections) {
+  for (const k of ['slug', 'title', 'blurb', 'start', 'end', 'resources']) if (!c[k]) err(`collection ${c.slug || '?'}: missing ${k}`);
+  if (!/^[a-z0-9-]+$/.test(c.slug || '')) err(`collection ${c.slug}: slug must be lowercase letters, digits, hyphens`);
+  if (DASH.test((c.title || '') + (c.blurb || ''))) err(`collection ${c.slug}: dash in text`);
+  for (const k of ['start', 'end']) if (c[k] && !realDate(c[k])) err(`collection ${c.slug}: ${k} is not a real date`);
+  if (c.start && c.end && c.end < c.start) err(`collection ${c.slug}: ends before it starts`);
+  for (const s of c.resources || []) if (!slugs.has(s)) err(`collection ${c.slug}: unknown resource ${s}`);
+}
+if (fs.existsSync('index.html') && fs.readFileSync('index.html', 'utf8').includes('NOSCRIPT-LIST:START')) {
+  const r = spawnSync(process.execPath, ['scripts/build-noscript.mjs', '--check'], { encoding: 'utf8' });
+  if (r.status === 2) warn('index.html no-JS list is out of date. Run: node scripts/build-noscript.mjs');
+}
 console.log(`${(data.resources || []).length} resources, ${catSlugs.size} categories`);
 if (longDesc) console.log(`note: ${longDesc} older descriptions are over 160 characters`);
 const show = (label, list) => { if (!list.length) return; console.log(`${label} (${list.length}):`); (verbose ? list : list.slice(0, 8)).forEach(x => console.log('  ' + x)); if (!verbose && list.length > 8) console.log('  ... run with --verbose for all'); };

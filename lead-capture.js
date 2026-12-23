@@ -9,6 +9,7 @@
 
   // "hard": no way to close the popup without signing up.
   // "soft": adds a close button and remembers the dismissal for 3 days.
+  // Set GATE_MODE in site-config.js. Read when the popup starts; defaults to hard.
   var GATE_MODE = 'hard';
 
   var KEY = 'aisf_reg_v1';
@@ -281,9 +282,9 @@
     setTimeout(open, SHOW_DELAY);
   }
   function boot() {
-    if (window.AISF) { cfg = Object.assign({}, DEFAULTS, window.AISF); return init(); }
+    if (window.AISF) { cfg = Object.assign({}, DEFAULTS, window.AISF); if (cfg.GATE_MODE === 'soft') GATE_MODE = 'soft'; return init(); }
     var s = document.createElement('script'); s.src = '/site-config.js';
-    s.onload = function () { cfg = Object.assign({}, DEFAULTS, window.AISF || {}); init(); };
+    s.onload = function () { cfg = Object.assign({}, DEFAULTS, window.AISF || {}); if (cfg.GATE_MODE === 'soft') GATE_MODE = 'soft'; init(); };
     s.onerror = init;
     document.head.appendChild(s);
   }

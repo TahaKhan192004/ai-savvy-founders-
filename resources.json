@@ -67,6 +67,16 @@
       "order": 11
     }
   ],
+  "collections": [
+    {
+      "slug": "plan-your-2027",
+      "title": "Plan your 2027",
+      "blurb": "Look back at your year, then set up the next one with Claude.",
+      "start": "2026-12-01",
+      "end": "2027-01-31",
+      "resources": ["claude-wrapped", "year-wrap", "2027", "vision-board", "six-skills"]
+    }
+  ],
   "resources": [
     {
       "slug": "5-marketing-prompts",
