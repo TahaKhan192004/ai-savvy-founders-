@@ -196,6 +196,7 @@
     return found;
   }
   function renderCollection(anyFilter) {
+    return; // banner removed from the page; ?collection= links still filter
     var c = activeCollection();
     els.collection.hidden = !c || anyFilter;
     if (!c || anyFilter) return;
@@ -254,7 +255,6 @@
   function render(animate) {
     var res = filtered(), qWords = words(state.q);
     var anyFilter = !!(state.q || state.category || state.collection || state.type || state.difficulty);
-    els.latest.hidden = anyFilter;
     document.querySelector('.side-dot').classList.toggle('on', anyFilter);
     renderCollection(anyFilter);
     renderTopics();
@@ -264,14 +264,8 @@
     els.count.innerHTML = 'Showing <strong>' + nLive + '</strong> ' + (nLive === 1 ? 'resource' : 'resources') +
       (anyFilter ? ' <button type="button" class="clear-all" data-clear="all">Clear all</button>' : '');
 
-    var html = '', lastMonth = '', months = state.sort === 'newest' && !anyFilter, idx = 0;
-    res.forEach(function (r) {
-      if (months && r.status !== 'coming-soon') {
-        var m = monthLabel(r.date_added);
-        if (m !== lastMonth) { html += '<h3 class="month-row">' + m + '</h3>'; lastMonth = m; idx = 0; }
-      }
-      html += cardHtml(r, qWords, idx++);
-    });
+    var html = '', idx = 0;
+    res.forEach(function (r) { html += cardHtml(r, qWords, idx++); });
     els.grid.innerHTML = html;
     els.grid.hidden = !res.length;
     els.empty.hidden = !!res.length;
@@ -359,7 +353,6 @@
     els.search.setAttribute('aria-label', 'Search ' + total + ' resources');
     heroLine();
     readUrl();
-    renderLatest();
     render(false);
     document.body.classList.remove('loading');
     loadPopularity();
