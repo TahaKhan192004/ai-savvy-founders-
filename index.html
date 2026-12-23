@@ -182,7 +182,7 @@
     body.loading .real { display: none; }
 
     /* CTA */
-    .cta-section { background: var(--primary); padding: 96px var(--pad); text-align: center; margin-top: 80px; }
+    .cta-section { background: var(--primary); padding: 96px var(--pad); text-align: center; }
     .cta-inner { max-width: 680px; margin: 0 auto; }
     .cta-eyebrow { font-weight: 700; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--orb-peach); margin-bottom: 20px; }
     .cta-title { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(28px, 4vw, 48px); line-height: 1.05; color: var(--bg); margin-bottom: 20px; }
@@ -197,10 +197,11 @@
     /* Browse: sidebar + results */
         .browse { display: block; padding-top: 44px; }
     .shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); align-items: start; }
-    .main-col { min-width: 0; }
+    .main-col { min-width: 0; padding-bottom: 80px; }
     .main-col .wrap { max-width: 1240px; margin: 0; padding-left: 48px; padding-right: 48px; }
-        .sidebar { position: sticky; top: 64px; height: calc(100vh - 64px); overflow-y: auto; scrollbar-width: none; border-right: 2px solid var(--fg); background: var(--card); padding-bottom: 8px; }
-    .sidebar::-webkit-scrollbar { display: none; }
+            .sidebar { align-self: stretch; border-right: 2px solid var(--fg); background: var(--card); }
+    .sidebar-in { position: sticky; top: 64px; max-height: calc(100vh - 64px); overflow-y: auto; scrollbar-width: none; padding-bottom: 8px; }
+    .sidebar-in::-webkit-scrollbar { display: none; }
     @media (min-width: 901px) and (max-height: 860px) { .sidebar .side-list .topic, .sidebar .side-list .chip { padding-top: 3px; padding-bottom: 3px; font-size: 15px; } .sidebar .side-list .topic-name { font-size: 15px; } .sidebar .side-title { padding-top: 9px; padding-bottom: 3px; } .sidebar .side-block:first-child .side-title { padding-top: 12px; } .side-list.pills { padding-bottom: 8px; } }
     .side-block + .side-block { border-top: 2px solid var(--fg); }
     .side-block:first-child .side-title { padding-top: 26px; }
@@ -251,7 +252,10 @@
       .shell { grid-template-columns: minmax(0, 1fr); }
       .main-col, .browse { display: contents; }
       .main-col .wrap { max-width: var(--wrap); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
-      .sidebar { order: 4; position: static; height: auto; overflow: visible; border: 0; background: transparent; padding: 28px var(--pad) 0; }
+      .sidebar { order: 4; border: 0; background: transparent; padding: 28px var(--pad) 0; }
+      .sidebar-in { position: static; max-height: none; overflow: visible; padding: 0; }
+      .main-col { padding-bottom: 0; }
+      .cta-section { margin-top: 56px; }
       #all { order: 5; padding: 20px var(--pad) 0; }
       .side-block + .side-block { border-top: 0; }
       .side-title { padding: 10px 0 6px; }
@@ -311,6 +315,7 @@
 
     <div class="app shell">
     <aside class="sidebar real" aria-label="Filters">
+    <div class="sidebar-in">
       <div class="side-block">
         <h2 class="side-title">Topics</h2>
         <div class="side-list" id="topicGrid" role="group" aria-label="Topics"></div>
@@ -323,6 +328,7 @@
         <h2 class="side-title">Level</h2>
         <div class="side-list pills" id="levelList" role="group" aria-label="Filter by level"></div>
       </div>
+    </div>
     </aside>
 
       <div class="main-col">
