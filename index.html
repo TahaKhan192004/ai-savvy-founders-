@@ -102,12 +102,12 @@
     @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
     /* Topics */
-    .topic-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--fg); border: 2px solid var(--fg); }
-    .topic { background: var(--card); border: 0; border-radius: 0; text-align: left; padding: 20px 20px 18px; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-content: start; transition: transform .12s ease, box-shadow .12s ease; position: relative; }
+    .topic-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; background: var(--fg); border: 2px solid var(--fg); }
+    .topic { min-width: 0; background: var(--card); border: 0; border-radius: 0; text-align: left; padding: 20px 20px 18px; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-content: start; transition: transform .12s ease, box-shadow .12s ease; position: relative; }
     .topic:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--fg); z-index: 2; background: var(--secondary); }
     .topic:active { transform: none; box-shadow: none; }
     .topic.on, .topic.on:hover { background: var(--terracotta); color: var(--bg); }
-    .topic-name { font-family: var(--font-display); text-transform: uppercase; font-size: 16px; line-height: 1.15; }
+    .topic-name { overflow-wrap: anywhere; font-family: var(--font-display); text-transform: uppercase; font-size: 16px; line-height: 1.15; }
     .topic-count { font-family: var(--font-display); font-size: 16px; color: var(--terracotta); }
     .topic.on .topic-count { color: var(--orb-peach); }
     .topic-blurb { grid-column: 1 / -1; font-size: 14px; line-height: 1.4; color: var(--muted-fg); }
@@ -133,7 +133,7 @@
     .clear-all.solid { border: 2px solid var(--fg); text-decoration: none; padding: 12px 20px; margin-top: 12px; font-family: var(--font-display); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
 
     /* Grid */
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--fg); border: 2px solid var(--fg); transition: opacity .12s ease; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; background: var(--fg); border: 2px solid var(--fg); transition: opacity .12s ease; }
     .grid.swap { animation: fadein .12s ease; }
     @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
     .month-row { grid-column: 1 / -1; background: var(--bg); font-family: var(--font-display); text-transform: uppercase; font-size: 13px; letter-spacing: .12em; color: var(--terracotta); padding: 18px 20px 14px; scroll-margin-top: 80px; }
@@ -187,11 +187,11 @@
     .btn-primary:focus-visible { outline-color: var(--orb-peach); }
 
     /* Responsive */
-    @media (max-width: 1200px) { .topic-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 1200px) { .topic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (max-width: 900px) {
       :root { --pad: 32px; }
-      .grid { grid-template-columns: repeat(2, 1fr); }
-      .topic-grid { grid-template-columns: repeat(3, 1fr); }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .topic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .latest-grid { grid-template-columns: 1fr; }
       .latest-card.feature, .latest-card.small-a, .latest-card.small-b, .skeleton.s-feature, .skeleton.s-small { grid-column: 1; grid-row: auto; }
       .kbd { display: none; }
@@ -207,8 +207,11 @@
       .latest-btn { padding: 12px 14px; font-size: 11px; }
       .hero-line { font-size: 17px; }
       .search-input { font-size: 16px; height: 56px; }
-      .grid { grid-template-columns: 1fr; }
-      .topic-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid { grid-template-columns: minmax(0, 1fr); }
+      .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .topic { padding: 14px; }
+      .topic-name { font-size: 13px; }
+      .topic-count { font-size: 13px; }
       .topic-blurb { display: none; }
       .latest-card.feature { min-height: 280px; padding: 24px; }
       .resource-card { padding: 22px; }
@@ -304,5 +307,6 @@
     })();
   </script>
   <script src="/library.js" defer></script>
+  <script src="/lead-capture.js?v=2" defer></script>
 </body>
 </html>

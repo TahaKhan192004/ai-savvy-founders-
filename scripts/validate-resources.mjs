@@ -83,14 +83,14 @@ const registered = new Set((data.resources || []).filter(r => !r.url || fs.exist
 const unregistered = pages.filter(p => p !== 'index.html' && !registered.has(p));
 const missingTags = [...registered].filter(p => fs.existsSync(p)).filter(p => {
   const h = fs.readFileSync(p, 'utf8');
-  return !h.includes('lead-capture.js') || !h.includes('track.js');
+  return !h.includes('lead-capture.js?v=2') || (fs.existsSync('track.js') && !h.includes('track.js'));
 });
 
 console.log(`${(data.resources || []).length} resources, ${catSlugs.size} categories`);
 if (longDesc) console.log(`note: ${longDesc} older descriptions are over 160 characters`);
 const show = (label, list) => { if (!list.length) return; console.log(`${label} (${list.length}):`); (verbose ? list : list.slice(0, 8)).forEach(x => console.log('  ' + x)); if (!verbose && list.length > 8) console.log('  ... run with --verbose for all'); };
 show('warning: HTML pages not in resources.json', unregistered);
-show('warning: registered pages missing lead-capture.js or track.js', missingTags);
+show('warning: registered pages missing the popup or view-counter script', missingTags);
 show('warnings', warnings);
 show('ERRORS', errors);
 if (errors.length) { console.log('FAILED'); process.exit(1); }
