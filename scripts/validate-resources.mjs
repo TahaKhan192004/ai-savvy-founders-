@@ -38,7 +38,7 @@ let longDesc = 0;
   if (slugs.has(r.slug)) err(`duplicate slug ${r.slug}`);
   slugs.add(r.slug);
   if (r.slug && /[A-Z]/.test(r.slug) === false && /^[a-z0-9/ \-]+$/.test(r.slug) === false) warn(`${id}: unusual characters in slug`);
-  if (!r.url && r.slug) {
+  if (!r.url && r.slug && (r.status || 'live') === 'live') {
     const file = r.slug + '.html';
     if (!fs.existsSync(file)) err(`${id}: no file ${file} and no url`);
   }

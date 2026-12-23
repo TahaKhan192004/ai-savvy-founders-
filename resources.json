@@ -2375,6 +2375,25 @@
       ],
       "date_added": "2026-12-17",
       "category_source": "auto"
+    },
+    {
+      "slug": "post-call-proposal-generation",
+      "title": "Post-call proposal generation",
+      "description": "One sentence after a discovery call produces a complete proposal using your skill, the Fathom transcript, and the GHL intake form.",
+      "type": "sop",
+      "label": "SOP",
+      "category": "marketing-sales",
+      "difficulty": "Intermediate",
+      "meta": "Coming soon",
+      "tags": [
+        "proposal",
+        "sales calls",
+        "fathom",
+        "ghl"
+      ],
+      "date_added": "2026-12-23",
+      "status": "coming-soon",
+      "category_source": "auto"
     }
   ]
 }
