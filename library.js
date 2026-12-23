@@ -13,7 +13,7 @@
   var els = {
     count: $('resultCount'), grid: $('grid'), search: $('searchInput'), heroLine: $('heroLine'),
     latest: $('latest'), collection: $('collection'), latestGrid: $('latestGrid'), topicGrid: $('topicGrid'),
-    allTitle: $('allTitle'), sort: $('sortSelect'), types: $('typeChips'), levels: $('levelSelect'),
+    allTitle: $('allTitle'), sort: $('sortSelect'), types: $('typeChips'), levels: $('levelSelect'), sideTopics: $('sideTopics'), sideTypes: $('sideTypes'), sideLevels: $('sideLevels'),
     active: $('activeFilters'), empty: $('emptyState'), error: $('errorState'), all: $('all')
   };
 
@@ -212,6 +212,18 @@
       h += pillHtml('data-cat', c.slug, c.name, state.category === c.slug);
     });
     els.topicGrid.innerHTML = h;
+
+    // Sidebar list with counts
+    var live = list.filter(visible);
+    var tiles = [{ slug: '', name: 'All resources', blurb: 'Everything in the library', n: live.length }];
+    data.categories.slice().sort(function (a, b) { return a.order - b.order; }).forEach(function (c) {
+      tiles.push({ slug: c.slug, name: c.name, blurb: c.blurb, n: live.filter(function (r) { return r.category === c.slug; }).length });
+    });
+    els.sideTopics.innerHTML = tiles.map(function (t) {
+      var on = state.category === t.slug;
+      return '<button type="button" class="topic' + (on ? ' on' : '') + '" data-cat="' + esc(t.slug) + '" aria-pressed="' + on + '" title="' + esc(t.blurb) + '">' +
+        '<span class="topic-name">' + esc(t.name) + '</span><span class="topic-count">' + t.n + '</span></button>';
+    }).join('');
   }
 
   function renderControls() {
@@ -223,6 +235,14 @@
     }).join('');
     els.levels.innerHTML = [''].concat(LEVELS).map(function (l) { return '<option value="' + esc(l) + '">' + (l || 'Any level') + '</option>'; }).join('');
     els.levels.value = state.difficulty;
+    els.sideTypes.innerHTML = ['', 'guide', 'sop', 'checklist', 'cheatsheet'].map(function (t) {
+      var on = state.type === t;
+      return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-type="' + t + '" aria-pressed="' + on + '"><span class="chip-ic">' + (t ? '<svg class="ic" aria-hidden="true"><use href="#ph-' + TYPE_ICON[t] + '"/></svg>' : '') + (t ? TYPE_NAMES[t] : 'All types') + '</span></button>';
+    }).join('');
+    els.sideLevels.innerHTML = [''].concat(LEVELS).map(function (l) {
+      var on = state.difficulty === l;
+      return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-level="' + esc(l) + '" aria-pressed="' + on + '">' + (l || 'Any') + '</button>';
+    }).join('');
     els.search.value = state.q;
 
     els.active.hidden = !state.collection;
@@ -235,6 +255,7 @@
     var res = filtered(), qWords = words(state.q);
     var anyFilter = !!(state.q || state.category || state.collection || state.type || state.difficulty);
     els.latest.hidden = anyFilter;
+    document.querySelector('.side-dot').classList.toggle('on', anyFilter);
     renderCollection(anyFilter);
     renderTopics();
     renderControls();
@@ -289,10 +310,11 @@
     }
   });
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-cat],[data-collection],[data-type],[data-clear]');
+    var t = e.target.closest('[data-cat],[data-collection],[data-type],[data-level],[data-clear]');
     if (!t) return;
     if (t.hasAttribute('data-cat')) setState({ category: t.getAttribute('data-cat') });
     else if (t.hasAttribute('data-collection')) setState({ collection: t.getAttribute('data-collection') }, true);
+    else if (t.hasAttribute('data-level')) setState({ difficulty: t.getAttribute('data-level') });
     else if (t.hasAttribute('data-type')) setState({ type: t.getAttribute('data-type') });
     else if (t.hasAttribute('data-clear')) {
       var k = t.getAttribute('data-clear');
@@ -303,6 +325,21 @@
 
   els.sort.addEventListener('change', function () { setState({ sort: els.sort.value }); });
   els.levels.addEventListener('change', function () { setState({ difficulty: els.levels.value }); });
+
+  /* ---------- collapsible sidebar (closed by default) ---------- */
+  var sideBtn = $('sideToggle'), rootEl = document.documentElement;
+  function syncSide() {
+    var c = rootEl.classList.contains('side-collapsed');
+    sideBtn.setAttribute('aria-expanded', String(!c));
+    sideBtn.title = c ? 'Show filters' : 'Hide filters';
+    sideBtn.querySelector('.side-toggle-label').textContent = c ? 'Filters' : 'Hide filters';
+  }
+  sideBtn.addEventListener('click', function () {
+    var c = rootEl.classList.toggle('side-collapsed');
+    try { localStorage.setItem('aisf_side', c ? '1' : '0'); } catch (e) {}
+    syncSide();
+  });
+  syncSide();
 
   /* ---------- start ---------- */
   function heroLine() {
