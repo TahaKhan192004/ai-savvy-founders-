@@ -194,10 +194,63 @@
     .btn-primary:active { transform: scale(.98); }
     .btn-primary:focus-visible { outline-color: var(--orb-peach); }
 
+    /* Browse: sidebar + results */
+    .browse { display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: 36px; align-items: start; padding-top: 44px; }
+    .sidebar { position: sticky; top: 84px; max-height: calc(100vh - 104px); overflow-y: auto; scrollbar-width: thin; border: 2px solid var(--fg); background: var(--card); }
+    .side-block + .side-block { border-top: 2px solid var(--fg); }
+    .side-title { font-family: var(--font-display); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--terracotta); padding: 12px 18px 6px; }
+    .side-list { display: flex; flex-direction: column; padding-bottom: 8px; }
+    @media (min-width: 901px) {
+      .side-list.pills { flex-direction: row; flex-wrap: wrap; gap: 6px; padding: 2px 18px 14px; }
+      .side-list.pills .chip { width: auto; border: 2px solid var(--fg); border-left-width: 2px; padding: 4px 10px; font-size: 13px; }
+      .side-list.pills .chip:hover { border-color: var(--terracotta); }
+      .side-list.pills .chip.on, .side-list.pills .chip.on:hover { border-color: var(--terracotta); }
+    }
+    .side-list .topic, .side-list .chip { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 0; padding: 5px 18px; border: 0; border-left: 4px solid transparent; background: transparent; text-align: left; font-family: var(--font-body); font-weight: 600; font-size: 14.5px; letter-spacing: 0; text-transform: none; line-height: 1.25; transform: none; box-shadow: none; white-space: normal; }
+    .side-list .topic:hover, .side-list .chip:hover { background: var(--secondary); color: var(--fg); transform: none; box-shadow: none; border-left-color: var(--ring); }
+    .side-list .topic.on, .side-list .topic.on:hover, .side-list .chip.on, .side-list .chip.on:hover { background: var(--terracotta); color: var(--bg); border-left-color: var(--orb-peach); }
+    .side-list .topic-name { font-family: var(--font-body); font-weight: 600; font-size: 14.5px; text-transform: none; line-height: 1.3; }
+    .side-list .topic-count { font-family: var(--font-body); font-weight: 700; font-size: 13px; color: var(--muted-fg); }
+    .side-list .topic.on .topic-count { color: var(--orb-peach); }
+    .side-list .topic-blurb { display: none; }
+    .chip-ic { display: inline-flex; align-items: center; gap: 10px; }
+    .chip-ic .ic { font-size: 18px; }
+    .results .section-head { margin-bottom: 14px; }
+    .results .active-filters { margin-bottom: 16px; }
+
+    /* Cards: each type has its own colour bar and icon */
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .resource-card { padding: 22px 24px 20px; contain-intrinsic-size: auto 250px; --bar: var(--ring); box-shadow: inset 0 5px 0 var(--bar); padding-top: 28px; }
+    a.resource-card:hover { box-shadow: inset 0 5px 0 var(--bar), 4px 4px 0 var(--fg); }
+    a.resource-card:active { box-shadow: inset 0 5px 0 var(--bar); }
+    .resource-card.t-guide { --bar: var(--ring); }
+    .resource-card.t-sop { --bar: var(--terracotta); }
+    .resource-card.t-checklist { --bar: var(--primary); }
+    .resource-card.t-cheatsheet { --bar: var(--orb-peach); }
+    .resource-card .card-type { margin-bottom: 14px; gap: 10px; }
+    .type-tile { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+    .type-tile.t-guide { background: var(--accent); color: var(--terracotta); }
+    .type-tile.t-sop { background: var(--terracotta); color: var(--bg); }
+    .type-tile.t-checklist { background: var(--primary); color: var(--orb-peach); }
+    .type-tile.t-cheatsheet { background: var(--orb-peach); color: var(--primary); }
+    .card-title { font-size: 18px; }
+    .card-description { -webkit-line-clamp: 2; margin-bottom: 16px; }
+    .skeleton { min-height: 220px; }
+
     /* Responsive */
     @media (max-width: 1200px) { .topic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 1100px) { .browse { grid-template-columns: 220px minmax(0, 1fr); gap: 28px; } }
     @media (max-width: 900px) {
       :root { --pad: 32px; }
+      .browse { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 28px; }
+      .sidebar { position: static; max-height: none; overflow: visible; border: 0; background: transparent; }
+      .side-block + .side-block { border-top: 0; }
+      .side-title { padding: 10px 0 6px; }
+      .side-list { flex-direction: row; overflow-x: auto; gap: 8px; padding: 2px 2px 8px; scrollbar-width: none; }
+      .side-list::-webkit-scrollbar { display: none; }
+      .side-list .topic, .side-list .chip { width: auto; flex-shrink: 0; white-space: nowrap; border: 2px solid var(--fg); padding: 9px 14px; min-height: 44px; background: var(--card); gap: 8px; }
+      .side-list .topic:hover, .side-list .chip:hover { border-color: var(--terracotta); border-left-color: var(--terracotta); }
+      .side-list .topic.on, .side-list .topic.on:hover, .side-list .chip.on, .side-list .chip.on:hover { border-color: var(--terracotta); }
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .topic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .latest-grid { grid-template-columns: 1fr; }
@@ -216,11 +269,6 @@
       .hero-line { font-size: 17px; }
       .search-input { font-size: 16px; height: 56px; }
       .grid { grid-template-columns: minmax(0, 1fr); }
-      .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .topic { padding: 14px; }
-      .topic-name { font-size: 13px; }
-      .topic-count { font-size: 13px; }
-      .topic-blurb { display: none; }
       .latest-card.feature { min-height: 280px; padding: 24px; }
       .resource-card { padding: 22px; }
       .cta-section { padding: 56px var(--pad); }
@@ -236,10 +284,10 @@
   <!-- Vercel Web Analytics -->
   <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <noscript><style>body.loading .skeletons, .skeletons { display: none !important; } .hero .search-wrap, #latest, #topics, #all, #collection { display: none !important; }</style></noscript>
+  <noscript><style>body.loading .skeletons, .skeletons { display: none !important; } .hero .search-wrap, #latest, #browse, #collection { display: none !important; }</style></noscript>
 </head>
 <body class="loading">
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="ph-magnifying-glass" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol><symbol id="ph-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol><symbol id="ph-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="ph-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol></defs></svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="ph-magnifying-glass" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol><symbol id="ph-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol><symbol id="ph-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="ph-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol><symbol id="ph-book-open" viewBox="0 0 256 256"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></symbol><symbol id="ph-list-numbers" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H104a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM104,72H216a8,8,0,0,0,0-16H104a8,8,0,0,0,0,16ZM216,184H104a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16ZM43.58,55.16,48,52.94V104a8,8,0,0,0,16,0V40a8,8,0,0,0-11.58-7.16l-16,8a8,8,0,0,0,7.16,14.32ZM79.77,156.72a23.73,23.73,0,0,0-9.6-15.95,24.86,24.86,0,0,0-34.11,4.7,23.63,23.63,0,0,0-3.57,6.46,8,8,0,1,0,15,5.47,7.84,7.84,0,0,1,1.18-2.13,8.76,8.76,0,0,1,12-1.59A7.91,7.91,0,0,1,63.93,159a7.64,7.64,0,0,1-1.57,5.78,1,1,0,0,0-.08.11L33.59,203.21A8,8,0,0,0,40,216H72a8,8,0,0,0,0-16H56l19.08-25.53A23.47,23.47,0,0,0,79.77,156.72Z"/></symbol><symbol id="ph-check-square" viewBox="0 0 256 256"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM224,48V208a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32H208A16,16,0,0,1,224,48ZM208,208V48H48V208H208Z"/></symbol><symbol id="ph-lightning" viewBox="0 0 256 256"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></symbol></defs></svg>
 
   <header class="header">
     <a href="/" class="wordmark"><span class="wm-brand">AI Savvy</span> Founders<span class="dot">.</span></a>
@@ -271,32 +319,34 @@
 
       <section class="section wrap" id="collection" aria-label="Seasonal collection" hidden></section>
 
-      <section class="section wrap" id="topics" aria-labelledby="topicsTitle">
-        <div class="section-head"><h2 class="section-title" id="topicsTitle">Browse by topic</h2></div>
-        <div class="topic-grid real" id="topicGrid"></div>
-      </section>
-
-      <section class="section wrap" id="all" aria-labelledby="allTitle">
-        <div class="section-head">
-          <h2 class="section-title" id="allTitle">All resources</h2>
-          <div class="segmented real" id="sortControl" role="group" aria-label="Sort resources"></div>
-        </div>
-        <div class="controls real">
-          <div class="control-row">
-            <div class="chips" id="typeChips" role="group" aria-label="Filter by type"></div>
-            <label class="sr" for="difficultySelect">Difficulty</label>
-            <select class="select" id="difficultySelect">
-              <option value="">All levels of difficulty</option>
-              <option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>All levels</option>
-            </select>
+      <div class="browse wrap" id="browse">
+        <aside class="sidebar real" aria-label="Filters">
+          <div class="side-block">
+            <h2 class="side-title">Topics</h2>
+            <div class="side-list" id="topicGrid" role="group" aria-label="Topics"></div>
           </div>
-          <div class="active-filters" id="activeFilters" hidden></div>
-        </div>
-        <p class="sr" id="resultCount" role="status" aria-live="polite"></p>
-        <div class="grid skeletons" aria-hidden="true"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
-        <div class="grid real" id="grid"></div>
-        <div class="empty-state" id="emptyState" hidden></div>
-      </section>
+          <div class="side-block">
+            <h2 class="side-title">Type</h2>
+            <div class="side-list" id="typeChips" role="group" aria-label="Filter by type"></div>
+          </div>
+          <div class="side-block">
+            <h2 class="side-title">Level</h2>
+            <div class="side-list pills" id="levelList" role="group" aria-label="Filter by level"></div>
+          </div>
+        </aside>
+
+        <section class="results" id="all" aria-labelledby="allTitle">
+          <div class="section-head">
+            <h2 class="section-title" id="allTitle">All resources</h2>
+            <div class="segmented real" id="sortControl" role="group" aria-label="Sort resources"></div>
+          </div>
+          <div class="active-filters real" id="activeFilters" hidden></div>
+          <p class="sr" id="resultCount" role="status" aria-live="polite"></p>
+          <div class="grid skeletons" aria-hidden="true"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+          <div class="grid real" id="grid"></div>
+          <div class="empty-state" id="emptyState" hidden></div>
+        </section>
+      </div>
     </div>
   </main>
 

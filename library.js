@@ -6,13 +6,14 @@
   var TYPE_NAMES = { guide: 'Guides', sop: 'SOPs', checklist: 'Checklists', cheatsheet: 'Cheat Sheets' };
   var LEVELS = ['Beginner', 'Intermediate', 'Advanced', 'All levels'];
   var SORTS = { newest: 'Newest', popular: 'Popular', az: 'A to Z' };
+  var TYPE_ICON = { guide: 'book-open', sop: 'list-numbers', checklist: 'check-square', cheatsheet: 'lightning' };
   var ARROW = '<svg class="ic" aria-hidden="true"><use href="#ph-arrow-right"/></svg>';
 
   var $ = function (id) { return document.getElementById(id); };
   var els = {
     count: $('resultCount'), grid: $('grid'), search: $('searchInput'), heroLine: $('heroLine'),
-    latest: $('latest'), collection: $('collection'), latestGrid: $('latestGrid'), topics: $('topics'), topicGrid: $('topicGrid'),
-    allTitle: $('allTitle'), sort: $('sortControl'), types: $('typeChips'), diff: $('difficultySelect'),
+    latest: $('latest'), collection: $('collection'), latestGrid: $('latestGrid'), topicGrid: $('topicGrid'),
+    allTitle: $('allTitle'), sort: $('sortControl'), types: $('typeChips'), levels: $('levelList'),
     active: $('activeFilters'), empty: $('emptyState'), error: $('errorState'), all: $('all')
   };
 
@@ -154,7 +155,7 @@
     return b.length ? '<span class="badges">' + b.join('') + '</span>' : '';
   }
   function labelRow(r) {
-    return '<div class="card-type"><span class="card-type-dot ' + esc(r.type) + '" aria-hidden="true"></span>' + esc(r.label) + badges(r) + '</div>';
+    return '<div class="card-type"><span class="type-tile t-' + esc(r.type) + '" aria-hidden="true"><svg class="ic"><use href="#ph-' + (TYPE_ICON[r.type] || 'book-open') + '"/></svg></span>' + esc(r.label) + badges(r) + '</div>';
   }
   function cardHtml(r, qWords) {
     var inner = labelRow(r) +
@@ -163,9 +164,9 @@
       '<div class="card-footer"><div class="card-meta"><span>' + esc(r.meta) + '</span><span>' + esc(r.difficulty) + '</span></div>' +
       '<span class="card-arrow">' + ARROW + '</span></div>';
     if (r.status === 'coming-soon') {
-      return '<div class="resource-card coming-soon">' + inner.replace('<span class="card-arrow">' + ARROW + '</span>', '<span class="coming-soon-badge">Coming soon</span>') + '</div>';
+      return '<div class="resource-card t-' + esc(r.type) + ' coming-soon">' + inner.replace('<span class="card-arrow">' + ARROW + '</span>', '<span class="coming-soon-badge">Coming soon</span>') + '</div>';
     }
-    return '<a class="resource-card" href="' + esc(href(r)) + '">' + inner + '</a>';
+    return '<a class="resource-card t-' + esc(r.type) + '" href="' + esc(href(r)) + '">' + inner + '</a>';
   }
   function latestHtml(r, i) {
     var cls = ['feature', 'small-a', 'small-b'][i];
@@ -221,9 +222,12 @@
     }).join('');
     els.types.innerHTML = ['', 'guide', 'sop', 'checklist', 'cheatsheet'].map(function (t) {
       var on = state.type === t;
-      return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-type="' + t + '" aria-pressed="' + on + '">' + (t ? TYPE_NAMES[t] : 'All') + '</button>';
+      return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-type="' + t + '" aria-pressed="' + on + '">' + '<span class="chip-ic">' + (t ? '<svg class="ic" aria-hidden="true"><use href="#ph-' + TYPE_ICON[t] + '"/></svg>' : '') + (t ? TYPE_NAMES[t] : 'All types') + '</span></button>';
     }).join('');
-    els.diff.value = state.difficulty;
+    els.levels.innerHTML = [''].concat(LEVELS).map(function (l) {
+      var on = state.difficulty === l;
+      return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-level="' + esc(l) + '" aria-pressed="' + on + '">' + (l || 'Any') + '</button>';
+    }).join('');
     els.search.value = state.q;
 
     var chips = [];
@@ -241,9 +245,7 @@
   function render(animate) {
     var res = filtered(), qWords = words(state.q);
     var anyFilter = !!(state.q || state.category || state.collection || state.type || state.difficulty);
-    var collapseTopics = !!(state.q || state.collection || state.type || state.difficulty);
     els.latest.hidden = anyFilter;
-    els.topics.hidden = collapseTopics;
     renderCollection(anyFilter);
     renderTopics();
     renderControls();
@@ -266,7 +268,6 @@
     if (!res.length) {
       if (state.q && !state.category && !state.type && !state.difficulty) {
         els.empty.innerHTML = '<p>Nothing matches "' + esc(state.q) + '". Try one word, or browse a topic.</p>';
-        els.topics.hidden = false;
       } else {
         els.empty.innerHTML = '<p>No resources in this combination yet.</p><button type="button" class="clear-all solid" data-clear="all">Clear all</button>';
       }
@@ -299,10 +300,11 @@
     }
   });
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-cat],[data-collection],[data-sort],[data-type],[data-clear]');
+    var t = e.target.closest('[data-cat],[data-collection],[data-sort],[data-type],[data-level],[data-clear]');
     if (!t) return;
     if (t.hasAttribute('data-cat')) setState({ category: t.getAttribute('data-cat') }, true);
     else if (t.hasAttribute('data-collection')) setState({ collection: t.getAttribute('data-collection') }, true);
+    else if (t.hasAttribute('data-level')) setState({ difficulty: t.getAttribute('data-level') });
     else if (t.hasAttribute('data-sort')) setState({ sort: t.getAttribute('data-sort') });
     else if (t.hasAttribute('data-type')) setState({ type: t.getAttribute('data-type') });
     else if (t.hasAttribute('data-clear')) {
@@ -311,7 +313,6 @@
       else { var patch = {}; patch[k] = ''; setState(patch); }
     }
   });
-  els.diff.addEventListener('change', function () { setState({ difficulty: els.diff.value }); });
 
   /* ---------- start ---------- */
   function heroLine() {
